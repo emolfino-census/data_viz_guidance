@@ -173,9 +173,7 @@
       results.appendChild(list);
     }
     results.hidden = false;
-    status.textContent = "Checks finished: " + plural(r.violations.length, "rule", "rules") +
-      " with violations on " + plural(elements, "element", "elements") +
-      ", " + r.incomplete.length + " to review, " + r.passes.length + " passed.";
+        status.textContent = "Checks finished. Results are listed below.";
   }
 
   button.addEventListener("click", function () {
