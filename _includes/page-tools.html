@@ -6,7 +6,7 @@
 {% endcomment %}
 <aside class="page-tools" aria-label="Page tools">
   <button type="button" class="page-tools-check" id="page-check-run" data-axe-src="{{ '/assets/js/axe.min.js' | relative_url }}" hidden>Run accessibility checks on this page</button>
-  <p class="page-tools-note">Automated checks find some problems only. They are not a full Section 508 review. <a href="{{ '/508.html' | relative_url }}#test-your-pages-accessibility">Test your own pages</a>.</p>
+  <p class="page-tools-note">These automated checks run the WCAG 2.0 and 2.1 Level A and AA <a href="https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/rule-descriptions.md" target="_blank" rel="noopener">rules that axe-core can test</a> (opens in a new tab). Zero violations means none of those rules failed, not that the page is fully accessible. <a href="{{ '/508.html' | relative_url }}#test-your-pages-accessibility">Test your own pages</a>.</p>
   <div id="page-check-status" class="page-check-status" role="status" aria-live="polite"></div>
   <div id="page-check-results" class="page-check-results" hidden></div>
 
