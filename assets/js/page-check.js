@@ -126,9 +126,31 @@
     var elements = 0;
     r.violations.forEach(function (v) { elements += v.nodes.length; });
     results.textContent = "";
-    var counts = el("ul", "page-check-counts");
-    counts.appendChild(el("li", null, "Violations: " + plural(r.violations.length, "rule", "rules") + ", " + plural(elements, "element", "elements")));
-    counts.appendChild(el("li", null, "Needs review: " + plural(r.incomplete.length, "rule", "rules")));
+        var counts = el("ul", "page-check-counts");
+    counts.appendChild(el("li", null, "Violations: " + plural(r.violations.length, "rule", "rules") + " (" + plural(elements, "element", "elements") + ")"));
+    var reviewLi = el("li", null, "Needs review: " + plural(r.incomplete.length, "rule", "rules"));
+    if (r.incomplete.length) {
+      var reviewList = el("ul", "page-check-review");
+      r.incomplete.forEach(function (v) {
+        var item = el("li");
+        item.appendChild(document.createTextNode(v.help));
+        if (v.nodes && v.nodes.length) {
+          item.appendChild(document.createTextNode(" (" + plural(v.nodes.length, "element", "elements") + ")"));
+        }
+        if (v.helpUrl) {
+          item.appendChild(document.createTextNode(" "));
+          var a = el("a", null, "Learn more");
+          a.href = v.helpUrl;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("aria-label", "Learn more about: " + v.help + " (opens in a new tab)");
+          item.appendChild(a);
+        }
+        reviewList.appendChild(item);
+      });
+      reviewLi.appendChild(reviewList);
+    }
+    counts.appendChild(reviewLi);
     counts.appendChild(el("li", null, "Passed: " + plural(r.passes.length, "rule", "rules")));
     results.appendChild(counts);
     if (r.violations.length) {
