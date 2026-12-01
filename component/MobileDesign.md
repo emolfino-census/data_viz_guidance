@@ -183,6 +183,8 @@ The Census Bureau retired this tool in September 2026, according to its list of 
 
 ## Additional Resources
 
+The sources cited on this page are listed under Sources at the bottom of the page.
+
 [^1]: [Design Guidelines for U.S. Census Bureau Web Surveys and Censuses](https://uscensus.sharepoint.com/sites/DICE/Baselined%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDICE%2FBaselined%20Documents%2FISR%20%2D%20Web%20Survey%20Design%20Guidelines%2Epdf&parent=%2Fsites%2FDICE%2FBaselined%20Documents), version 1.07, October 1, 2024. Internal Census resource.
 
 [^2]: [Touch target size — Android Accessibility Help](https://support.google.com/accessibility/android/answer/7101858?hl=en).
