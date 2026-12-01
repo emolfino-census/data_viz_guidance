@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# {% raw %}
 """Rebuild Tableau Example 1, Where Irish Eyes Are Smiling, as a Plotly county map.
 
 The national view is the default. A state menu (50 states, the District of
@@ -176,3 +177,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+# {% endraw %}
