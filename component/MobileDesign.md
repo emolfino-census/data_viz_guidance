@@ -206,3 +206,5 @@ The sources cited on this page are listed under Sources at the bottom of the pag
 * [Color](color.html): contrast guidance, including text at 4.5:1 and meaningful non-text contrast.
 * [Typography](typography.html): readable type sizes when the layout reflows to a small screen.
 * [Notes](note.html): notes need to remain readable when hover is unreliable on touch devices.
+
+## Sources
