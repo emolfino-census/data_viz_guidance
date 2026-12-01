@@ -88,6 +88,59 @@ This chart is a good example of the following:
 * The DRB number is clearly displayed in the notes.
 * The visualization uses interactivity well without making it harder for the user.
 
+
+## Developer Implementation
+
+The three examples above stay as the Census Bureau Tableau Public dashboards. The scripts below rebuild those same dashboards in Python, including every tab and control the live Tableau views have, except the Census logos, shamrocks, and branding bands, which are left out. Shared work is split into short themed modules in `examples/family_d/`: `acs_stats.py` for ACS margins of error and the 90 percent significance test, `interactive_styles.py` for colors and the HTML shell, `interactive_data.py` for the saved tables, `interactive_charts.py` for the figure builders, and `interactive_pages.py` for the three dashboards. View scripts still import `interactive_helpers.py`, which brings those modules together. Each view has its own short script. Census can leave this section out without changing the Tableau examples.
+
+The Tableau workbooks themselves cannot be downloaded: Tableau Public reports that data access is turned off. The scripts use the published American Community Survey tables behind the dashboards, saved as CSVs in `examples/family_d/`. The default commands read those saved tables and do not need a Census Data API key. Leave any key out of the program, this page, and the saved tables.
+
+From the repository root, after `pip install -r examples/requirements.txt`:
+
+<pre style="white-space: pre-wrap; overflow: visible;"><code>python3 examples/family_d/make_irish_eyes_map.py
+python3 examples/family_d/make_health_coverage_2019_2023.py
+python3 examples/family_d/make_health_coverage_2022_2023.py
+python3 examples/family_d/make_health_state_matrix_2019_2023.py
+python3 examples/family_d/make_health_state_matrix_2022_2023.py
+python3 examples/family_d/make_health_coverage_by_state_2023.py
+python3 examples/family_d/make_marriage_intro.py
+python3 examples/family_d/make_marriage_map.py
+python3 examples/family_d/make_marriage_ranking.py</code></pre>
+
+`make_irish_eyes_map.py`, `make_health_coverage_2019_2023.py`, and `make_marriage_intro.py` also write the three combined HTML dashboards used on this page, with keyboard-reachable tabs, menus, and buttons, at a fixed width of 1000 pixels. Each view script writes a static PNG of that view to `assets/family-d/`.
+
+### Example 1: Where Irish Eyes Are Smiling
+
+<a href="{{ '/examples/family_d/make_irish_eyes_map.py' | relative_url }}">Download the Python script</a>. It draws a county choropleth of Irish ancestry as a percentage of the population from the 2019–2023 American Community Survey 5-Year Estimates, Table DP02, variable DP02_0136. Puerto Rico counties and the Puerto Rico statewide total come from the matching DP02PR table. A Select a state menu covers the 50 states, the District of Columbia, and Puerto Rico. Choosing Texas, for example, zooms to that state's counties and shows the header "Texas Irish ancestry: 6.0% (+/- 0.1)". Hovering on a county shows the percent and the Irish population, each with its 90 percent margin of error, the state and U.S. Irish population, the U.S. percent, and a link to the county's ACS DP02 table. The page's noted weakness — that margins of error appeared only on hover and were not labeled 90 percent — is fixed: the chart, the footer, and the data table all say 90 percent margin of error.
+
+The script saves [the interactive map]({{ '/assets/family-d/irish-eyes-ancestry.html' | relative_url }}) and [a static picture of the national view]({{ '/assets/family-d/irish-eyes-ancestry.png' | relative_url }}). The saved table is `examples/family_d/acs_dp02_irish_ancestry_2019_2023.csv`. The published table is [ACSDP5Y2023.DP02](https://data.census.gov/table/ACSDP5Y2023.DP02) on data.census.gov.
+
+![Map titled Where Irish Eyes Are Smiling showing Irish ancestry as a percentage of each county's population, from 2019 to 2023 American Community Survey 5-year estimates. Counties are shaded in five green bands from less than 5.0 percent to 20.0 percent or more. The U.S. percent is 9.4 percent, plus or minus 0.1 percent, labeled as a 90 percent margin of error. Puerto Rico is shown in an inset.]({{ '/assets/family-d/irish-eyes-ancestry.png' | relative_url }})
+
+{% include code-example.html file="irish_eyes_map.py" title="Show Python code for the Irish ancestry county map" %}
+
+### Example 2: Health Insurance Coverage and Type by State
+
+The health dashboard is built from five short scripts plus the shared modules. It includes every Tableau tab: Coverage 2019 and 2023, Coverage 2022 and 2023, the state change matrices for both year pairs, Coverage By State 2023, the Notes text, and the DRB and DMS disclosure line (CBDRB-FY24-POP001-0084, DMS P-7533841). Geography and Age menus, change-type filter buttons, and a Medicaid expansion Yes/No filter (KFF, as of January 2023) are on the matching tabs. Tooltips are written as sentences, such as "The change was statistically significant." The United States row on the ranked-bar view is light blue. Coverage types overlap and do not sum to 100 percent.
+
+Percentage-point differences are computed from the unrounded count ratios and then rounded to one decimal place. An asterisk marks a change that is significant at 90 percent, using the Census Bureau ACS test. The 2019, 2022, and 2023 1-year estimates are treated as independent.
+
+The combined dashboard is [the interactive chart]({{ '/assets/family-d/health-insurance-type.html' | relative_url }}). A static picture of the default 2019 and 2023 view is [here]({{ '/assets/family-d/health-coverage-2019-2023.png' | relative_url }}). The saved table is `examples/family_d/acs_s270_coverage_type_2019_2022_2023.csv`. The published tables are [S2701](https://data.census.gov/table/ACSST1Y2023.S2701), [S2703](https://data.census.gov/table/ACSST1Y2023.S2703), and [S2704](https://data.census.gov/table/ACSST1Y2023.S2704).
+
+![Paired bar charts of health insurance coverage types for all ages in the United States, 2019 and 2023. Any coverage is 90.8 percent in 2019 and 92.1 percent in 2023. A second panel shows percentage-point differences, with an asterisk on statistically significant changes.]({{ '/assets/family-d/health-coverage-2019-2023.png' | relative_url }})
+
+{% include code-example.html file="health_coverage_2019_2023.py" title="Show Python code for the 2019 and 2023 health insurance comparison" %}
+
+### Example 3: U.S. Marriage and Divorce Rates for Women by State
+
+Three short scripts rebuild the Introduction, Map, and Ranking Table tabs. The introduction has the definition, the worked formula 2,052,806 / 138,041,976 ≈ 0.0149 × 1,000 = 14.9, the 2021 national rates of 14.9 and 6.9, and the full "Why are the estimates only shown for women?" note, visible on the page rather than only on hover. The right side has the "Did you know?" line and U.S. bars for 2011 (teal) and 2021 (purple). There is no state dropdown on the introduction. The map is a 2021 state choropleth with Alaska, Hawaii, and Puerto Rico insets and a Marriage/Divorce toggle, colored significantly higher (orange), no difference (gray), or significantly lower (teal) versus the U.S. rate. The ranking table is a dot plot of every state, with a circle when the state's rate differs significantly from the U.S. rate and an X when it does not, plus Marriage/Divorce and sort options. The notes include CBDRB-FY23-0325 and that the U.S. rate does not include Puerto Rico.
+
+The combined dashboard is [the interactive chart]({{ '/assets/family-d/marriage-divorce-rates.html' | relative_url }}). A static picture of the introduction is [here]({{ '/assets/family-d/marriage-intro.png' | relative_url }}). The saved table is `examples/family_d/acs_b12501_b12503_marriage_divorce_2011_2021.csv`. The published tables are [B12501](https://data.census.gov/table/ACSDT1Y2021.B12501) and [B12503](https://data.census.gov/table/ACSDT1Y2021.B12503).
+
+![Introduction view of U.S. marriage and divorce rates for women, with the 2021 worked formula on the left, the why-women note in full, and paired bars for the United States in 2011 and 2021 on the right. The 2021 marriage rate is 14.9 and the divorce rate is 6.9.]({{ '/assets/family-d/marriage-intro.png' | relative_url }})
+
+{% include code-example.html file="marriage_intro.py" title="Show Python code for the marriage and divorce introduction page" %}
+
 ## Common Errors and Misinterpretations
 
 | Issue | Why It Matters | Recommended Correction |
@@ -168,8 +221,8 @@ This chart is a good example of the following:
     <details>
       <summary>Code examples have been executed and verified.</summary>
       <div class="checklist-fold-body">
-        <p>Does not apply to this page. This page has no code example. Before release, all buttons, navigation, and filters need testing, and the Recommended Practices section calls for a review of the user experience and usefulness of the visualization.</p>
-        <p><a href="#recommended-practices">Read the full section: Recommended Practices</a></p>
+        <p>The Developer Implementation section gives shared themed modules and a short Python script for each view of the three Tableau dashboards, the saved tables those scripts use so they can run offline, and the commands that run them. The three combined HTML files have keyboard-reachable tabs and menus. The Tableau examples on the page stay in place, so this code can be left out without changing them.</p>
+        <p><a href="#developer-implementation">Read the full section: Developer Implementation</a></p>
       </div>
     </details>
   </li>

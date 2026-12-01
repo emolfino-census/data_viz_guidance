@@ -1,0 +1,60 @@
+# Medicaid expansion status as of January 2023, used by the health insurance state-matrix filter.
+# Source: Kaiser Family Foundation (KFF), "Status of State Medicaid Expansion Decisions: Interactive Map," as of January 2023.
+# Archived KFF page: https://web.archive.org/web/20230115111222/https://www.kff.org/medicaid/issue-brief/status-of-state-medicaid-expansion-decisions-interactive-map/
+# KFF counted 40 states including the District of Columbia as having adopted expansion, and 11 states as not having adopted it.
+# South Dakota adopted expansion by ballot measure in November 2022; coverage began July 1, 2023. It is coded Yes (adopted) here, matching the KFF January 2023 count.
+# North Carolina had not adopted expansion as of January 2023; coverage there began December 1, 2023. It is coded No.
+# The District of Columbia is coded Yes. The United States row has no expansion status. Puerto Rico is not in the KFF state list and is left blank.
+# This file is a snapshot for the Interactive Chart Example 2 Python rebuild. It is not a KFF publication.
+state,postal,expanded
+Alabama,AL,No
+Alaska,AK,Yes
+Arizona,AZ,Yes
+Arkansas,AR,Yes
+California,CA,Yes
+Colorado,CO,Yes
+Connecticut,CT,Yes
+Delaware,DE,Yes
+District of Columbia,DC,Yes
+Florida,FL,No
+Georgia,GA,No
+Hawaii,HI,Yes
+Idaho,ID,Yes
+Illinois,IL,Yes
+Indiana,IN,Yes
+Iowa,IA,Yes
+Kansas,KS,No
+Kentucky,KY,Yes
+Louisiana,LA,Yes
+Maine,ME,Yes
+Maryland,MD,Yes
+Massachusetts,MA,Yes
+Michigan,MI,Yes
+Minnesota,MN,Yes
+Mississippi,MS,No
+Missouri,MO,Yes
+Montana,MT,Yes
+Nebraska,NE,Yes
+Nevada,NV,Yes
+New Hampshire,NH,Yes
+New Jersey,NJ,Yes
+New Mexico,NM,Yes
+New York,NY,Yes
+North Carolina,NC,No
+North Dakota,ND,Yes
+Ohio,OH,Yes
+Oklahoma,OK,Yes
+Oregon,OR,Yes
+Pennsylvania,PA,Yes
+Rhode Island,RI,Yes
+South Carolina,SC,No
+South Dakota,SD,Yes
+Tennessee,TN,No
+Texas,TX,No
+Utah,UT,Yes
+Vermont,VT,Yes
+Virginia,VA,Yes
+Washington,WA,Yes
+West Virginia,WV,Yes
+Wisconsin,WI,No
+Wyoming,WY,No
