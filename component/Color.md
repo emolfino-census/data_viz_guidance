@@ -3,6 +3,8 @@ layout: default
 title: Color 
 permalink: color.html
 description: "Guidance for selecting accessible color palettes for data visualizations, including sequential, qualitative, and diverging color schemes."
+tags:
+  - Accessibility
 ---
 
 # Color
