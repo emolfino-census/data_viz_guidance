@@ -3,6 +3,8 @@ layout: default
 title: Interactive Chart 
 permalink: interactivechart.html
 description: "Guidance for building interactive Census Bureau charts that are clear, accessible, and approved for release."
+tags:
+  - Informational
 ---
 
 # Interactive Chart
