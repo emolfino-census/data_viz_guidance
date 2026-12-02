@@ -3,6 +3,8 @@ layout: default
 title: Grids and Gridlines
 permalink: grids-visualization-type.html
 description: "How to use gridlines and map graticules to support data reading without distracting from the data."
+tags:
+  - Informational
 ---
 
 # Grids and Gridlines
