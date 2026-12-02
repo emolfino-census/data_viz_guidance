@@ -3,6 +3,8 @@ layout: default
 title: Notes 
 permalink: note.html
 description: "How to use notes and captions to explain data visualization terms, context, limitations, and sources."
+tags:
+  - Informational
 ---
 
 # Notes
