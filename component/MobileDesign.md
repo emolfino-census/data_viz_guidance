@@ -3,6 +3,8 @@ layout: default
 title: Mobile Design for Interactive Visualizations 
 permalink: mobiledesign.html
 description: "How to design interactive data visualizations for mobile screens, touch controls, and slower networks."
+tags:
+  - Informational
 ---
 
 # Mobile Design for Interactive Visualizations
