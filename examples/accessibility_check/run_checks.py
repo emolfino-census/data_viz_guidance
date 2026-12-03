@@ -276,7 +276,7 @@ def cmd_compare(a):
     def group(x, pages):
         return sum(n for k, v in x["summary"]["per_page"].items() if k.split(" ", 1)[1] in pages
                    for n in v.get("violations", {}).values())
-    L.append(f"| axe total, Family D pages | {group(b, FAMILY_D)} | {group(c, FAMILY_D)} |")
+    L.append(f"| axe total, checked pages | {group(b, FAMILY_D)} | {group(c, FAMILY_D)} |")
     L.append(f"| axe total, other pages | {group(b, SHARED)} | {group(c, SHARED)} |")
     nf = lambda x: sum(1 for v in x["summary"]["per_page"].values() if "error" in v)
     L.append(f"| Page views that did not load | {nf(b)} | {nf(c)} |")
