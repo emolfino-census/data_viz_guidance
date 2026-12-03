@@ -8,7 +8,7 @@
 - code-include parity: each file in `_includes/code/` must be identical to a script in `examples/family_d/`
 - image alt text, and images that do not load, on the checked pages
 
-It checks all ten Family D pages, in eleven files: Pie Chart, Donut Chart, Sankey Diagram, Treemap, both Grids and Gridlines files (`grids-visualization-type.html` and `grid.html`), Mobile Design, Color, Interactive Chart, Notes, and 508 Compliance. It also checks five pages that share the site layout: Home, Bar Chart, Dual Axes, Titles, and the Distribution tag page. It can save matching screenshots at both widths.
+It checks ten guidance pages, in eleven files: Pie Chart, Donut Chart, Sankey Diagram, Treemap, both Grids and Gridlines files (`grids-visualization-type.html` and `grid.html`), Mobile Design, Color, Interactive Chart, Notes, and 508 Compliance. It also checks five pages that share the site layout: Home, Bar Chart, Dual Axes, Titles, and the Distribution tag page. It can save matching screenshots at both widths.
 
 Automated checks find only part of the possible WCAG issues. The results are not a Section 508 conformance review.
 
@@ -37,8 +37,8 @@ python3 examples/accessibility_check/run_checks.py compare ~/checks/before/resul
 
 - `--branch` downloads that branch of `jjjessah/data_viz_guidance` from GitHub. Use `--repo owner/name` for another fork, or `--src .` to check the local folder.
 - Each run writes `summary.md`, `results.json`, the built site, and (with `--screenshots`) PNG files to the `--out` folder.
-- `compare` prints a Markdown table of the two runs, with totals for the Family D pages and for the other pages.
+- `compare` prints a Markdown table of the two runs, totals for the checked pages and for the other pages.
 
-The build adds `jekyll-relative-links`, which GitHub Pages turns on by default, so relative image paths behave the way they do on the live site.
+The build adds `jekyll-relative-links`, which GitHub Pages enables by default, so relative image paths behave as they do on the live site.
 
 The checker does not run the chart scripts, does not call the Census Data API, and never reads `CENSUS_API_KEY`.
