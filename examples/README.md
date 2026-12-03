@@ -1,6 +1,6 @@
 # Example chart scripts
 
-This folder holds the Python scripts and saved data tables that rebuild the Family D example charts on the guidance pages. The six earlier chart scripts, plus shared themed modules and nine Interactive Chart view scripts in `examples/family_d/`, write the images in `assets/family-d/` that those pages display. Three of the Interactive Chart scripts also write the combined HTML dashboards. A second subfolder, `examples/accessibility_check/`, is a site accessibility checker with its own README. That checker tests web pages. It does not rebuild the charts.
+This folder holds the Python scripts and saved data tables that rebuild the example charts on the guidance pages. The six earlier chart scripts, plus shared themed modules and nine Interactive Chart view scripts in `examples/family_d/`, write the images in `assets/family-d/` that those pages display. Three of the Interactive Chart scripts also write the combined HTML dashboards. A second subfolder, `examples/accessibility_check/`, is a site accessibility checker with its own README. That checker tests web pages. It does not rebuild the charts.
 
 The six earlier scripts need Python 3 and the matplotlib package. The Interactive Chart modules and view scripts also need the plotly package. This file was previously checked with Python 3.13.5 and matplotlib 3.11.2, in a new virtual environment, against `main` at commit `c4ea8d0`, where the default commands for those six scripts reproduced the committed page images byte for byte. The Interactive Chart scripts were added later and were checked with Python 3.13.5, matplotlib 3.11.2, and plotly 7.2.0. That check is not a full accessibility, statistical, or code review, and it does not guarantee that a later Census Data API vintage will still match the images on the pages.
 
@@ -144,7 +144,7 @@ Until those two scripts are changed to match the others, leave the key unset whe
 
 <!-- {% raw %} -->
 
-The Family D pages share one include, `_includes/accessible-figure.html`, that keeps the picture, the caption, the source line, and the data table together. The include does not read a file from `_data/` or from `examples/family_d/`. You type the table values into the include parameters on the page. The Pie Chart page (`visualization_type/PieChart.md`) is the working example. The other Family D chart pages still use a Markdown image, and they should be updated to this include when those figures are edited.
+The chart pages share one include, `_includes/accessible-figure.html`, that keeps the picture, the caption, the source line, and the data table together. The include does not read a file from `_data/` or from `examples/family_d/`. The table values are typed into the include parameters on the page. The Pie Chart page (`visualization_type/PieChart.md`) is the working example. The other chart pages still use a Markdown image, and they should be updated to this include when those figures are edited.
 
 1. From the repository root, run the script that builds the chart so the PNG is written under `assets/family-d/`.
 2. On the guidance page, add a `{% include accessible-figure.html %}` block. The Pie Chart Maryland example uses these parameters, which are the parameters the include accepts:
@@ -153,7 +153,7 @@ The Family D pages share one include, `_includes/accessible-figure.html`, that k
 {% include accessible-figure.html
    id="md-commute"
    src="assets/family-d/md-means-of-transportation.png"
-   alt="Pie chart of how workers in Maryland got to work in 2020 to 2024. 72.4 percent used a car, truck, or van. 19.3 percent worked from home. 4.2 percent used public transportation. 4.0 percent walked, biked, used a taxi or ride-hailing service, rode a motorcycle, or used another means. The 90 percent margins of error are 0.24 percentage points or less for each share."
+   alt="Pie chart of how workers in Maryland got to work from 2020 to 2024. 72.4 percent used a car, truck, or van. 19.3 percent worked from home. 4.2 percent used public transportation. 4.0 percent walked, biked, used a taxi or ride-hailing service, rode a motorcycle, or used another means. The 90 percent margins of error are 0.24 percentage points or less for each share."
    caption="How Maryland workers got to work, 2020–2024. Each slice is a share of workers age 16 and over. The estimates have 90 percent margins of error, listed in the data table below."
    source="U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates, Table B08301"
    source_detail="Maryland. Workers 16 years and over."
