@@ -261,6 +261,19 @@
         text-decoration: underline;
       }
 
+            /* Subtle dividers between menu links (left menu) and Page tools links (right panel).
+         Decorative lines only; they carry no meaning, so they use the light border color. */
+      .custom-sidebar .sub-menu > li,
+      .page-tools > ul > li {
+        margin: 0;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--dv-border);
+      }
+      .custom-sidebar .sub-menu > li:last-child,
+      .page-tools > ul > li:last-child { border-bottom: 0; }
+      .custom-sidebar details.menu-group,
+      .custom-sidebar .menu-group-label { border-top: 1px solid var(--dv-border); }
+      
       details.menu-group { margin: 0; }
       .menu-group-toggle {
         list-style: none;
