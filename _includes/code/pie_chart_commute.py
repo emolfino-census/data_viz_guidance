@@ -166,7 +166,7 @@ def fetch_live_rows(api_key: str):
     except urllib.error.URLError:
         raise SystemExit(
             "The Census Data API could not be reached. "
-            "Check your network connection."
+            "Check the network connection."
         )
     return rows_from_api_payload(raw)
 
