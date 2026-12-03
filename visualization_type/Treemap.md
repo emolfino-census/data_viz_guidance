@@ -100,7 +100,7 @@ The script saves [the treemap]({{ '/assets/family-d/saipe-midwest-snap-2020.png'
 
 ![Treemap of 2020 SNAP participation in 1,055 Midwest counties. Rectangle size is the number of SNAP participants. Color is the participation rate in five bins from less than 10 percent to more than 40 percent. The largest counties are Cook County, Illinois, with 946,451 participants, and Wayne County, Michigan, with 408,499 participants.]({{ '/assets/family-d/saipe-midwest-snap-2020.png' | relative_url }})
 
-The full county table is in the saved CSV. The largest counties in the 2020 file are:
+This table lists only the largest counties so the main pattern is easy to see. The full data table for all 1,055 Midwest counties with data in this example is the saved file [`examples/family_d/saipe_snap_2020_midwest.csv`]({{ '/examples/family_d/saipe_snap_2020_midwest.csv' | relative_url }}). The largest counties in the 2020 file are:
 
 | County | SNAP participants | Participation rate |
 |---|---:|---:|
