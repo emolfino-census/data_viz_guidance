@@ -35,7 +35,7 @@ In addition to this section, relevant guidance is in the 508 Compliance, Legends
 
 This palette mixes warm and cool tones. Its simple design helps users tell categories and ordered data apart more easily.
 
-We encourage everyone using these standards to reference their own agency's brand guidelines and the Text Accessibility guidance below for 508-compliant colors.
+Follow the relevant agency brand guidelines and the Text Accessibility guidance below for 508-compliant colors.
 
 ### Featured Census Colors
 

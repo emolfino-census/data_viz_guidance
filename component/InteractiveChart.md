@@ -11,7 +11,7 @@ tags:
 
 ## Purpose and Overview
 
-Interactive data visualizations have become an essential way to deliver information to the public. They allow simplified designs and responsive layouts while highlighting essential information and reducing clutter. There are many considerations when creating a new interactive visualization. Review the "Guidelines and Best Practices for Interactive Data Visualizations" located here [interactive data visualizations guidelines (Jan 2023)](https://uscensus.sharepoint.com/:b:/r/sites/adcom/data-visualization-hub/Documents/Guidelines%20%26%20Best%20Practices/interactive%20data%20visualizations%20guidelines%20(Jan%202023).pdf?csf=1&web=1&e=TuqZfW) for more information. The following recommendations come from that document, and we refer readers to the original document for further examples and clarification.
+Interactive data visualizations have become an essential way to deliver information to the public. They allow simplified designs and responsive layouts while highlighting essential information and reducing clutter. There are many considerations when creating a new interactive visualization. Review the "Guidelines and Best Practices for Interactive Data Visualizations" located here [interactive data visualizations guidelines (Jan 2023)](https://uscensus.sharepoint.com/:b:/r/sites/adcom/data-visualization-hub/Documents/Guidelines%20%26%20Best%20Practices/interactive%20data%20visualizations%20guidelines%20(Jan%202023).pdf?csf=1&web=1&e=TuqZfW) for more information. The following recommendations come from that document. See the original document for further examples and clarification.
 
 ## When This Guidance Applies
 
