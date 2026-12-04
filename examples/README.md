@@ -144,7 +144,7 @@ Until those two scripts are changed to match the others, leave the key unset whe
 
 <!-- {% raw %} -->
 
-The chart pages share one include, `_includes/accessible-figure.html`, that keeps the picture, the caption, the source line, and the data table together. The include does not read a file from `_data/` or from `examples/family_d/`. The table values are typed into the include parameters on the page. The Pie Chart page (`visualization_type/PieChart.md`) is the working example. The other chart pages still use a Markdown image, and they should be updated to this include when those figures are edited.
+The chart pages share one include, `_includes/accessible-figure.html`, that keeps the picture, the caption, the source line, and the data table together. The include does not read a file from `_data/` or from `examples/family_d/`. The table values are typed into the include parameters on the page. The Pie Chart page (`visualization_type/PieChart.md`) is the working example. The Donut Chart and Sankey Diagram pages use it for their Census examples. The other chart pages still use a Markdown image, and they should be updated to this include when those figures are edited.
 
 1. From the repository root, run the script that builds the chart so the PNG is written under `assets/family-d/`.
 2. On the guidance page, add a `{% include accessible-figure.html %}` block. The Pie Chart Maryland example uses these parameters, which are the parameters the include accepts:
