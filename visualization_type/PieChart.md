@@ -84,14 +84,14 @@ Pie charts are familiar, but readers can find it difficult to compare wedge size
 
 ### How Maryland workers got to work, 2020–2024
 
-This example is a part-to-whole chart. It uses four slices, because this page recommends staying near three or four. The smallest published ways of getting to work are added together in the last slice. The table under the chart lists each of those published numbers on its own.
+This example is a part-to-whole chart. It uses four slices, because this page recommends staying near three or four. The smallest published ways of getting to work are added together in the last slice. The table under the chart lists each of those published numbers separately.
 
 The picture description states the result. The caption names the chart. The source line is “U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates, Table B08301.” The same numbers, including margins of error for the counts and the percents, are in a table that opens from the keyboard.
 
 {% include accessible-figure.html
    id="md-commute"
    src="assets/family-d/md-means-of-transportation.png"
-   alt="Pie chart of how workers in Maryland got to work in 2020 to 2024. 72.4 percent used a car, truck, or van. 19.3 percent worked from home. 4.2 percent used public transportation. 4.0 percent walked, biked, used a taxi or ride-hailing service, rode a motorcycle, or used another means. The 90 percent margins of error are 0.24 percentage points or less for each share."
+   alt="Pie chart of how workers in Maryland got to work from 2020 to 2024. 72.4 percent used a car, truck, or van. 19.3 percent worked from home. 4.2 percent used public transportation. 4.0 percent walked, biked, used a taxi or ride-hailing service, rode a motorcycle, or used another means. The 90 percent margins of error are 0.24 percentage points or less for each share."
    caption="How Maryland workers got to work, 2020–2024. Each slice is a share of workers age 16 and over. The estimates have 90 percent margins of error, listed in the data table below."
    source="U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates, Table B08301"
    source_detail="Maryland. Workers 16 years and over."
@@ -146,7 +146,7 @@ This example uses multiple pies arranged geographically. Consider a bar chart wh
 
 ## Developer Implementation
 
-The ownership example's Python instructions appear with that example above. The following instructions reproduce the Maryland commute chart.
+The ownership example's Python instructions appear above. The following instructions reproduce the Maryland commute chart.
 
 ### Reproduce the Maryland commute example
 
