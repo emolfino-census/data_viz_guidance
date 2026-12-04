@@ -132,7 +132,7 @@ export CENSUS_API_KEY=API_KEY_VALUE
 python3 examples/family_d/make_ownership_pies.py
 ```
 
-<a href="{{ '/examples/family_d/make_ownership_pies.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the matplotlib package. Leave the key out of the program and the saved table. If `CENSUS_API_KEY` is not set, the program tries the Census Data API once and otherwise uses `examples/family_d/absnesd_2021_firms_by_sex.csv`.
+<a href="{{ '/examples/family_d/make_ownership_pies.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the `matplotlib` package. Leave the key out of the program and the saved table. If `CENSUS_API_KEY` is not set, the program tries the Census Data API once and otherwise uses `examples/family_d/absnesd_2021_firms_by_sex.csv`.
 
 {% include code-example.html file="pie_chart.py" title="Show Python code for the state pies" %}
 
