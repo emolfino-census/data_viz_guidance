@@ -91,7 +91,7 @@ The script draws the Midwest county treemap in Example 1 from the Census Bureau'
 
 No margin of error is shown. The SNAP participant counts are administrative records, not survey estimates: the Census Bureau obtains them from the U.S. Department of Agriculture's Food and Nutrition Service or from state offices, and controls each county's July count to the state's 12-month average, as described in [SAIPE: SNAP Benefits Recipients](https://www.census.gov/programs-surveys/saipe/guidance/model-input-data/snap.html).
 
-<a href="{{ '/examples/family_d/make_saipe_treemap.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the matplotlib package. No API key is required. The program uses the saved table `examples/family_d/saipe_snap_2020_midwest.csv` so it can run offline. If that file is missing, or if the `--refresh` flag is used, it downloads `snap.2020.json` from the Census SAIPE treemap tool and keeps the Midwest counties.
+<a href="{{ '/examples/family_d/make_saipe_treemap.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the `matplotlib` package. No API key is required. The program uses the saved table `examples/family_d/saipe_snap_2020_midwest.csv` so it can run offline. If that file is missing, or if the `--refresh` flag is used, it downloads `snap.2020.json` from the Census SAIPE treemap tool and keeps the Midwest counties.
 
 <pre style="white-space: pre-wrap; overflow: visible;"><code>python3 examples/family_d/make_saipe_treemap.py</code></pre>
 
