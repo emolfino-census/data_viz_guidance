@@ -6,7 +6,7 @@
 - pages that are wider than the screen, and pages that do not load
 - the checklist link check (`check_checklist_links.py`): every "Read the full section" link must reach a heading that exists, and a fold without that link must say "Does not apply to this page."
 - code-include parity: each file in `_includes/code/` must be identical to a script in `examples/family_d/`
-- image alt text, and images that do not load, on the checked pages
+- image alt text and images that do not load on the checked pages
 
 It checks ten guidance pages, in eleven files: Pie Chart, Donut Chart, Sankey Diagram, Treemap, both Grids and Gridlines files (`grids-visualization-type.html` and `grid.html`), Mobile Design, Color, Interactive Chart, Notes, and 508 Compliance. It also checks five pages that share the site layout: Home, Bar Chart, Dual Axes, Titles, and the Distribution tag page. It can save matching screenshots at both widths.
 
@@ -17,7 +17,7 @@ Automated checks find only part of the possible WCAG issues. The results are not
 - Ruby with Bundler, then the gems in this folder's `Gemfile`:
   `BUNDLE_GEMFILE=examples/accessibility_check/Gemfile bundle install`
   The `Gemfile` pins `jekyll-relative-links` to 0.6.1, the version GitHub Pages uses, so image paths, including images inside links, behave the way they do on the live site.
-- Node.js, with playwright-core and axe-core installed outside the repository so the site build does not copy them:
+- Node.js, with `playwright-core` and `axe-core` installed outside the repository so the site build does not copy them:
   `npm install --prefix ~/accessibility-check-tools playwright-core axe-core`
 - Chrome or Chromium.
 
