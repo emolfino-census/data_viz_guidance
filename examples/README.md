@@ -13,9 +13,9 @@ All of these scripts are in `examples/family_d/`, and all images go to `assets/f
 | Script | Page | Output image | `--refresh` | API key |
 | --- | --- | --- | --- | --- |
 | `make_govfin_donut.py` | [Donut Chart](../visualization_type/DonutChart.md) | `state-local-spending-2017.png` | Yes | Only with `--refresh` |
-| `make_md_commute_chart.py` | [Pie Chart](../visualization_type/PieChart.md) | `md-means-of-transportation.png` | No | Leave unset ([why](#known-differences-among-the-scripts)) |
+| `make_md_commute_chart.py` | [Pie Chart](../visualization_type/PieChart.md) | `md-means-of-transportation.png` | Yes | Only with `--refresh` |
 | `make_ny_commute_grid.py` | [Grids and Gridlines](../visualization_type/Grids.md) and [Grids component](../component/Grids.md) | `ny-commute-2016-gridlines.png`, `ny-commute-2016-recommended.png` | Yes | Only with `--refresh` |
-| `make_ownership_pies.py` | [Pie Chart](../visualization_type/PieChart.md) | `ownership-by-sex-2021.png` | No | Leave unset ([why](#known-differences-among-the-scripts)) |
+| `make_ownership_pies.py` | [Pie Chart](../visualization_type/PieChart.md) | `ownership-by-sex-2021.png` | Yes | Only with `--refresh` |
 | `make_pseo_sankey.py` | [Sankey Diagram](../visualization_type/SankeyDiagram.md) | `pseo-uva-masters-flows.png` | Yes | No |
 | `make_saipe_treemap.py` | [Treemap](../visualization_type/Treemap.md) | `saipe-midwest-snap-2020.png` | Yes | No |
 | `acs_stats.py`, `interactive_styles.py`, `interactive_data.py`, `interactive_charts.py`, `interactive_pages.py`, `interactive_helpers.py` | Shared Interactive Chart modules (not run by themselves; view scripts import `interactive_helpers.py`) | — | — | — |
@@ -84,7 +84,7 @@ $env:CENSUS_API_KEY = "YOUR_KEY_HERE"
 
 To clear the key from the current session, use `unset CENSUS_API_KEY` on macOS or Linux, or `Remove-Item Env:CENSUS_API_KEY` on Windows PowerShell.
 
-The default commands for the donut, New York commute, Sankey, treemap, and Interactive Chart scripts use the saved tables and do not need a key. A key is used when you pass `--refresh` to the donut or New York commute scripts, and when you run the Maryland commute or ownership scripts with the key still set. The Interactive Chart saved tables already include the 2022 health estimates and the statewide Irish ancestry rows.
+The default commands for the donut, Maryland commute, New York commute, ownership, Sankey, treemap, and Interactive Chart scripts use the saved tables and do not need a key. A key is used when you pass `--refresh` to the donut, Maryland commute, New York commute, or ownership scripts. The Interactive Chart saved tables already include the 2022 health estimates and the statewide Irish ancestry rows.
 
 ## How to run the scripts
 
@@ -108,37 +108,35 @@ python3 examples/family_d/make_marriage_map.py
 python3 examples/family_d/make_marriage_ranking.py
 ```
 
-Those default commands, with no `--refresh` flag, are the ones that reproduced the committed images in `assets/family-d/`. The Interactive Chart scripts also write HTML files next to those images. If the optional `kaleido` package is not installed, they still write the HTML and leave any existing PNG in place. For the Maryland commute and ownership scripts, leave `CENSUS_API_KEY` unset so they read the saved tables. On macOS or Linux, run `unset CENSUS_API_KEY` first if you already exported a key in that terminal. On Windows PowerShell, run `Remove-Item Env:CENSUS_API_KEY`.
+Those default commands, with no `--refresh` flag, are the ones that reproduced the committed images in `assets/family-d/`. The Interactive Chart scripts also write HTML files next to those images. If the optional `kaleido` package is not installed, they still write the HTML and leave any existing PNG in place. A key that is still set in the terminal does not change these default commands.
 
-In the November 28, 2026 check, running the Maryland commute and ownership scripts with a key set also produced images identical to the committed files, because the live Census Data API returned the same estimates as the saved tables. That can change if the Bureau later revises a vintage. The reliable way to rebuild the images that are already on the pages is to use the saved tables: run the default commands, and leave the key unset for those two scripts.
+In the November 28, 2026 check, the Maryland commute and ownership scripts also produced images identical to the committed files from the live Census Data API, because it returned the same estimates as the saved tables. That can change if the Bureau later revises a vintage. The reliable way to rebuild the images that are already on the pages is to run the default commands, which use the saved tables.
 
 To download the current source files and rewrite the saved tables, pass `--refresh` to the scripts that support it:
 
 ```bash
 python3 examples/family_d/make_govfin_donut.py --refresh
+python3 examples/family_d/make_md_commute_chart.py --refresh
 python3 examples/family_d/make_ny_commute_grid.py --refresh
+python3 examples/family_d/make_ownership_pies.py --refresh
 python3 examples/family_d/make_pseo_sankey.py --refresh
 python3 examples/family_d/make_saipe_treemap.py --refresh
 # The Interactive Chart view scripts in this delivery read the saved CSVs.
 # They do not rewrite those snapshots when --refresh is passed.
 ```
 
-Use a Census Data API key for the donut and New York commute `--refresh` commands. The Sankey and treemap commands do not need a key.
+Use a Census Data API key for the donut, Maryland commute, and New York commute `--refresh` commands. The ownership command uses a key when one is set, and otherwise tries the API once without one. The Sankey and treemap commands do not need a key.
 
-When the downloaded numbers are unchanged, `--refresh` still changes the source line at the bottom of three images: the donut footnote says "Census Data API" instead of "saved table `govslocalfin_2017_expenditure.csv`", the Sankey footnote says "PSEO R2023Q4 flows file" instead of "saved table `pseo_uva_masters_flows_R2023Q4.csv`", and the treemap footnote says "official SAIPE `snap.2020.json` file" instead of "saved table `saipe_snap_2020_midwest.csv`". The New York commute images do not include that phrase and stayed identical in the check. `--refresh` can also rewrite comment lines in the saved CSV, and in the SAIPE table it wrote `23.0` instead of `23` for one ratio. The Maryland commute and ownership scripts have no `--refresh` flag and do not write a new CSV when they use the live API.
+When the downloaded numbers are unchanged, `--refresh` still changes the source line at the bottom of three images: the donut footnote says "Census Data API" instead of "saved table `govslocalfin_2017_expenditure.csv`", the Sankey footnote says "PSEO R2023Q4 flows file" instead of "saved table `pseo_uva_masters_flows_R2023Q4.csv`", and the treemap footnote says "official SAIPE `snap.2020.json` file" instead of "saved table `saipe_snap_2020_midwest.csv`". The New York commute images do not include that phrase and stayed identical in the check. `--refresh` can also rewrite comment lines in the saved CSV, and in the SAIPE table it wrote `23.0` instead of `23` for one ratio. The Maryland commute and ownership scripts do not write a new CSV when `--refresh` uses the live API.
 
 ## Known differences among the scripts
 
-The donut, New York commute, Sankey, treemap, Irish ancestry, health insurance, and marriage and divorce scripts use the saved CSV when it is present, and they call the source again only if that file is missing or you pass `--refresh`.
+The donut, Maryland commute, New York commute, ownership, Sankey, treemap, Irish ancestry, health insurance, and marriage and divorce scripts use the saved CSV when it is present, and they call the source again only if that file is missing or you pass `--refresh`.
 
-The Maryland commute and ownership scripts do not follow that pattern:
+With `--refresh`, the Maryland commute and ownership scripts differ from the others in two ways:
 
-- If `CENSUS_API_KEY` is set, both scripts call the live Census Data API even when the saved CSV is present.
-- If the key is set and the API request fails, both scripts stop. They do not fall back to the saved table.
-- If no key is set, the Maryland commute script uses the saved CSV and does not call the API. The ownership script still tries the API once, then uses the saved CSV if that request does not return the table.
+- If `CENSUS_API_KEY` is set and the API request fails, both scripts stop. They do not fall back to the saved table.
 - Neither script writes an updated CSV after a live download.
-
-Until those two scripts are changed to match the others, leave the key unset when the goal is to reproduce the committed page images.
 
 ## How to add an accessible figure
 
