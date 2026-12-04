@@ -128,11 +128,10 @@ This chart draws on the Census Bureau's 2021 Nonemployer Statistics by Demograph
 
 To draw this picture again, from the project folder:
 ```
-export CENSUS_API_KEY=API_KEY_VALUE
 python3 examples/family_d/make_ownership_pies.py
 ```
 
-<a href="{{ '/examples/family_d/make_ownership_pies.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the `matplotlib` package. Leave the key out of the program and the saved table. If `CENSUS_API_KEY` is not set, the program tries the Census Data API once and otherwise uses `examples/family_d/absnesd_2021_firms_by_sex.csv`.
+<a href="{{ '/examples/family_d/make_ownership_pies.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the `matplotlib` package. Leave the key out of the program and the saved table. The program uses the saved file `examples/family_d/absnesd_2021_firms_by_sex.csv`. To download the live estimates instead, run `export CENSUS_API_KEY=API_KEY_VALUE` and add `--refresh` to the command.
 
 {% include code-example.html file="pie_chart.py" title="Show Python code for the state pies" %}
 
@@ -156,10 +155,10 @@ To download the live 2020–2024 estimates, request a free Census Data API key a
 
 ```
 export CENSUS_API_KEY=API_KEY_VALUE
-python3 examples/family_d/make_md_commute_chart.py
+python3 examples/family_d/make_md_commute_chart.py --refresh
 ```
 
-If `CENSUS_API_KEY` is not set, the program uses the saved file `examples/family_d/md_b08301_means_of_transportation.csv`. Those numbers are the published 2020–2024 ACS 5-year estimates for Maryland: 3,127,685 workers in total, 2,265,958 by car, truck, or van, 131,271 by public transportation, and 604,400 who worked from home.
+Without `--refresh`, the program uses the saved file `examples/family_d/md_b08301_means_of_transportation.csv`. Those numbers are the published 2020–2024 ACS 5-year estimates for Maryland: 3,127,685 workers in total, 2,265,958 by car, truck, or van, 131,271 by public transportation, and 604,400 who worked from home.
 
 {% include code-example.html file="pie_chart_commute.py" title="Show Python code for the commute chart" %}
 
