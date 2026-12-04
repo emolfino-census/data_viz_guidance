@@ -735,7 +735,6 @@
       .page-check-highlight-btn:focus-visible { outline: 3px solid var(--dv-focus); outline-offset: 2px; }
       .page-check-highlight { outline: 4px solid #b50909 !important; outline-offset: 2px !important; }  /* 6.9:1 on white */
       .page-tools-note { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--dv-text); }
-      .page-content > .site-footer { margin: 2rem 1rem 0; }
       @media (min-width: 1100px) {
         .page-content {
           display: grid;
@@ -743,8 +742,7 @@
           column-gap: 2rem;
           align-items: start;
         }
-        .page-content > .tag-bar,
-        .page-content > .site-footer { grid-column: 1 / -1; }
+        .page-content > .tag-bar { grid-column: 1 / -1; }
         .page-content > main.main-content { grid-column: 1; }
         .page-tools {
           grid-column: 2;
@@ -754,7 +752,21 @@
           overflow-y: auto;
           margin: 1.75rem 0 0;
         }
-        .page-content > .site-footer { margin: 2rem 0 0; }
+      }
+      /* Footer: full window width, at the bottom of the window on short pages and
+         after the content (or an open menu) on long pages. Not fixed or sticky, so it
+         never covers content at 200% zoom. Text #1b1b1b on white = 17.2:1. */
+      body { display: flex; flex-direction: column; min-height: 100vh; }
+      .page-body { flex: 1 0 auto; padding-bottom: 1.5rem; }
+      body > .site-footer {
+        margin: 0;
+        padding: 1rem 1.25rem;
+        border-top: 1px solid var(--dv-border);
+        color: var(--dv-text);
+        text-align: center;
+      }
+      @media (max-width: 800px) {
+        body > .site-footer { margin-top: 1.5rem; }
       }
     </style>
   </head>
@@ -884,11 +896,12 @@
 
     {% include page-tools.html %}
 
-      <footer class="site-footer">
-        <span class="site-footer-owner">Site maintained by the Quality Program Staff</span>
-      </footer>
     </div>
     </div>
+
+    <footer class="site-footer">
+      <span class="site-footer-owner">Site maintained by the Quality Program Staff</span>
+    </footer>
 
     <script>
       /* Markdown tables: wrap each one so that, when it is too wide for the screen,
