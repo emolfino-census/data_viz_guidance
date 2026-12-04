@@ -117,14 +117,18 @@ No margin of error is shown. The flows are counts of graduates from partner inst
 
 The script saves [the Sankey diagram]({{ '/assets/family-d/pseo-uva-masters-flows.png' | relative_url }}).
 
-![Sankey diagram of first-year employment outcomes for University of Virginia master's graduates in Engineering, Social Sciences, and Mathematics and Statistics, from the Post-Secondary Employment Outcomes 2023Q4 release. Engineering is 67 percent, Social Sciences 21 percent, and Mathematics and Statistics 12 percent of the 1,916 selected graduates. Employed is 51 percent. No or very low earnings observed is 49 percent.]({{ '/assets/family-d/pseo-uva-masters-flows.png' | relative_url }})
-
-| Program | Employed | No or very low earnings observed | Total | Share of selected graduates |
-|---|---:|---:|---:|---:|
-| Engineering | 768 | 508 | 1,276 | 67% |
-| Social Sciences | 84 | 326 | 410 | 21% |
-| Mathematics and Statistics | 122 | 108 | 230 | 12% |
-| Total | 974 | 942 | 1,916 | 100% |
+{% include accessible-figure.html
+   id="pseo-uva-flows"
+   src="assets/family-d/pseo-uva-masters-flows.png"
+   alt="Sankey diagram of first-year employment outcomes for University of Virginia master's graduates in Engineering, Social Sciences, and Mathematics and Statistics, from the Post-Secondary Employment Outcomes 2023Q4 release. Engineering is 67 percent, Social Sciences 21 percent, and Mathematics and Statistics 12 percent of the 1,916 selected graduates. Employed is 51 percent. No or very low earnings observed is 49 percent."
+   caption="First-year employment outcomes for University of Virginia master's graduates in three programs. The data table below lists the counts behind each flow."
+   source="U.S. Census Bureau, Post-Secondary Employment Outcomes (PSEO) Flows, release 2023Q4"
+   source_detail="University of Virginia master's degrees in Engineering, Social Sciences, and Mathematics and Statistics. All graduation cohorts, first-year outcomes, all industries, nation. Counts include random noise added to protect confidentiality."
+   summary="Show the data table"
+   table_caption="First-year outcomes of 1,916 selected University of Virginia master's graduates, by program"
+   headers="Program|Employed|No or very low earnings observed|Total|Share of selected graduates"
+   rows="Engineering|768|508|1,276|67%||Social Sciences|84|326|410|21%||Mathematics and Statistics|122|108|230|12%||Total|974|942|1,916|100%"
+%}
 
 {% include code-example.html file="sankey_diagram.py" title="Show Python code for the PSEO Sankey diagram" %}
 
