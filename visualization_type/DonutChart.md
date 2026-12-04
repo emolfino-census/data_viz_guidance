@@ -12,9 +12,9 @@ description: "A donut chart shows parts of a whole as arcs around an empty cente
 
 ## Purpose and Overview
 
-The donut chart is a variant of the pie chart, with a hole in its center, and it displays categories as arcs rather than slices. Both visualize part-to-whole relationships, where each arc's length is proportional to the whole. Each arc in a donut chart represents a different data category.
+The donut chart is a variant of the pie chart with a hole in the center; it displays categories as arcs rather than slices. Both visualize part-to-whole relationships, where each arc's length is proportional to the whole. Each arc in a donut chart represents a different data category.
 
-Compared to pie charts, donut charts take up less space, and the empty middle can hold labels or other data. This makes it ideal for dashboards and other visualizations with limited space. Pie charts require viewers to assess the area of each wedge, while donut charts require them to assess arc length because the arcs are all the same width. Humans perceive differences in length better than differences in volume.
+Compared to pie charts, donut charts take up less space, and the empty middle can hold labels or other data. This makes them ideal for dashboards and other visualizations with limited space. Pie charts require viewers to assess the area of each wedge, while donut charts require them to assess arc length because the arcs are all the same width. Humans perceive differences in length better than differences in volume.
 
 ## When to Use
 
@@ -108,7 +108,7 @@ No margin of error is shown. 2017 is a census year for government finances: in y
 
 The current-vintage totals are $3,309,381,532,000 for the United States and $43,131,484,000 for Alabama. The dashboard screenshot in Example 2 shows $3,311,141,581,000 and $44,974,894,000. The Example 2 text keeps the dashboard figures; the script and the table below use the current API figures.
 
-<a href="{{ '/examples/family_d/make_govfin_donut.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the matplotlib package. The program uses the saved table `examples/family_d/govslocalfin_2017_expenditure.csv` so it can run offline. It calls the Census Data API only if that file is missing, or if the `--refresh` flag is used. To refresh the table, request a free Census Data API key at https://api.census.gov/data/key_signup.html and set it in the environment. Leave the key out of the program, this page, and the saved table:
+<a href="{{ '/examples/family_d/make_govfin_donut.py' | relative_url }}">Download the Python script</a>. It needs Python 3 and the `matplotlib` package. The program uses the saved table `examples/family_d/govslocalfin_2017_expenditure.csv` so it can run offline. It calls the Census Data API only if that file is missing, or if the `--refresh` flag is used. To refresh the table, request a free Census Data API key at https://api.census.gov/data/key_signup.html and set it as an environment variable. Leave the key out of the program, this page, and the saved table:
 
 <pre style="white-space: pre-wrap; overflow: visible;"><code>export CENSUS_API_KEY=API_KEY_VALUE
 python3 examples/family_d/make_govfin_donut.py --refresh</code></pre>
