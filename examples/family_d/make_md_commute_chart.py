@@ -7,15 +7,14 @@ workers 16 years and over.
 Published table: https://data.census.gov/table/ACSDT5Y2024.B08301?g=040XX00US24
 API: https://api.census.gov/data/2024/acs/acs5
 
-To download the live estimates, set a Census Data API key in the environment.
-Do not paste the key into this file:
+The program uses md_b08301_means_of_transportation.csv when that file is
+present so it can run offline. Those saved numbers were copied from the
+published 2024 ACS 5-year table on 2026-11-08. It calls the API if the file
+is missing, or if --refresh is passed. The API call needs a Census Data API
+key set only in the environment. Do not paste the key into this file:
 
     export CENSUS_API_KEY=API_KEY_VALUE
-    python3 examples/family_d/make_md_commute_chart.py
-
-If CENSUS_API_KEY is not set, the program uses the saved estimates in
-md_b08301_means_of_transportation.csv. Those saved numbers were copied from
-the published 2024 ACS 5-year table on 2026-11-08.
+    python3 examples/family_d/make_md_commute_chart.py --refresh
 """
 
 from __future__ import annotations
@@ -24,6 +23,7 @@ import csv
 import json
 import math
 import os
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -171,12 +171,19 @@ def fetch_live_rows(api_key: str):
     return rows_from_api_payload(raw)
 
 
-def load_rows():
-    """Use the live API when a key is set, and the saved CSV otherwise."""
+def load_rows(refresh: bool):
+    """Use the saved CSV when present, and the live API if --refresh is passed."""
+    if CSV_PATH.exists() and not refresh:
+        print(f"Using the saved table {CSV_PATH.name}.")
+        return read_published_rows(CSV_PATH)
     api_key = os.environ.get("CENSUS_API_KEY", "").strip()
     if not api_key:
-        print("No CENSUS_API_KEY set. Using the saved CSV.")
-        return read_published_rows(CSV_PATH)
+        if CSV_PATH.exists():
+            print("No CENSUS_API_KEY set. Using the saved CSV.")
+            return read_published_rows(CSV_PATH)
+        raise SystemExit(
+            "The saved CSV is missing and no CENSUS_API_KEY is set."
+        )
     print(
         "Using live 2020-2024 ACS 5-year estimates for Maryland "
         "from the Census Data API."
@@ -323,7 +330,7 @@ def draw_chart(total, total_margin, slices, out_path: Path):
 
 
 def main():
-    total, total_margin, slices = build_slices(load_rows())
+    total, total_margin, slices = build_slices(load_rows("--refresh" in sys.argv))
     draw_chart(total, total_margin, slices, OUT_PATH)
     print(f"Published total: {total:,} workers (±{total_margin:,.0f})")
     for item in slices:

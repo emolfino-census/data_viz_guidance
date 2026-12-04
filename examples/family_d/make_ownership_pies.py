@@ -11,13 +11,16 @@ Sex: 001 total, 002 female, 003 male, 004 equally male/female, 098 unclassifiabl
 The unclassifiable row is published with ethnicity 098, race 98, and veteran status 098.
 The other sex rows use ethnicity 001, race 00, and veteran status 001.
 
-Set a Census Data API key only in the environment. Do not paste it into this file:
+The program uses absnesd_2021_firms_by_sex.csv when that file is present so
+it can run offline. It calls the API if the file is missing, or if --refresh
+is passed. Set a Census Data API key only in the environment. Do not paste it
+into this file:
 
     export CENSUS_API_KEY=API_KEY_VALUE
-    python3 examples/family_d/make_ownership_pies.py
+    python3 examples/family_d/make_ownership_pies.py --refresh
 
-If CENSUS_API_KEY is not set, the program still tries the API once. If that
-does not return the table, it uses absnesd_2021_firms_by_sex.csv.
+Without a key, --refresh tries the API once. If that does not return the
+table, the program uses the saved CSV.
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ import csv
 import json
 import math
 import os
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -191,8 +195,11 @@ def fetch_live_rows(api_key):
     return collected
 
 
-def load_rows():
-    """Use the live API when it answers, and the saved CSV otherwise."""
+def load_rows(refresh: bool):
+    """Use the saved CSV when present, and the live API if --refresh is passed."""
+    if CSV_PATH.exists() and not refresh:
+        print(f"Using the saved table {CSV_PATH.name}.")
+        return read_saved_rows(CSV_PATH)
     api_key = os.environ.get("CENSUS_API_KEY", "").strip()
     if api_key:
         print("Reading live 2021 NES-D estimates from the Census Data API.")
@@ -424,7 +431,7 @@ def format_count(value):
 
 
 def main():
-    places = group_geographies(load_rows())
+    places = group_geographies(load_rows("--refresh" in sys.argv))
     draw_chart(places, OUT_PATH)
     us = next(place for place in places if place["label"] == "United States")
     print(f"United States, all firms: {us['total']:,}")
