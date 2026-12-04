@@ -119,49 +119,23 @@ Without `--refresh`, run:
 
 The script saves [the donut chart]({{ '/assets/family-d/state-local-spending-2017.png' | relative_url }}).
 
-![Two donut charts of 2017 combined state and local government expenditure for the United States and Alabama. The United States total is $3,309,381,532,000. Alabama is $43,131,484,000. The largest groups in both places are Education and Health and Welfare. Other groups are Administration, Parks and Recreation, Public Safety, Transportation, Utilities, and Other, which includes Interest on General Debt.]({{ '/assets/family-d/state-local-spending-2017.png' | relative_url }})
-
-The saved table uses these grouped amounts from the current API vintage.
-
-United States (total $3,309,381,532,000):
-
-<div class="table-scroll" role="region" tabindex="0" aria-label="United States 2017 state and local expenditure by category">
-<table>
-<thead>
-<tr><th>Category</th><th>Amount</th><th>Share of total</th></tr>
-</thead>
-<tbody>
-<tr><td>Education</td><td>$1,016,295,002,000</td><td>30.7%</td></tr>
-<tr><td>Administration</td><td>$145,904,336,000</td><td>4.4%</td></tr>
-<tr><td>Health &amp; Welfare</td><td>$974,807,244,000</td><td>29.5%</td></tr>
-<tr><td>Parks &amp; Recreation</td><td>$45,481,602,000</td><td>1.4%</td></tr>
-<tr><td>Public Safety</td><td>$257,856,617,000</td><td>7.8%</td></tr>
-<tr><td>Transportation</td><td>$215,867,058,000</td><td>6.5%</td></tr>
-<tr><td>Utilities</td><td>$232,150,474,000</td><td>7.0%</td></tr>
-<tr><td>Other</td><td>$421,019,199,000</td><td>12.7%</td></tr>
-</tbody>
-</table>
-</div>
-
-Alabama (total $43,131,484,000):
-
-<div class="table-scroll" role="region" tabindex="0" aria-label="Alabama 2017 state and local expenditure by category">
-<table>
-<thead>
-<tr><th>Category</th><th>Amount</th><th>Share of total</th></tr>
-</thead>
-<tbody>
-<tr><td>Education</td><td>$14,017,829,000</td><td>32.5%</td></tr>
-<tr><td>Administration</td><td>$1,565,766,000</td><td>3.6%</td></tr>
-<tr><td>Health &amp; Welfare</td><td>$14,259,211,000</td><td>33.1%</td></tr>
-<tr><td>Parks &amp; Recreation</td><td>$546,254,000</td><td>1.3%</td></tr>
-<tr><td>Public Safety</td><td>$2,686,153,000</td><td>6.2%</td></tr>
-<tr><td>Transportation</td><td>$2,729,585,000</td><td>6.3%</td></tr>
-<tr><td>Utilities</td><td>$3,171,810,000</td><td>7.4%</td></tr>
-<tr><td>Other</td><td>$4,154,876,000</td><td>9.6%</td></tr>
-</tbody>
-</table>
-</div>
+{% include accessible-figure.html
+   id="us-al-spending"
+   src="assets/family-d/state-local-spending-2017.png"
+   alt="Two donut charts of 2017 combined state and local government expenditure for the United States and Alabama. The United States total is $3,309,381,532,000. Alabama is $43,131,484,000. The largest groups in both places are Education and Health and Welfare. Other groups are Administration, Parks and Recreation, Public Safety, Transportation, Utilities, and Other, which includes Interest on General Debt."
+   caption="State and local government expenditure by category, 2017: United States and Alabama. Each donut shows combined state and local spending, and the data tables below list the amounts."
+   source="U.S. Census Bureau, 2017 Annual Survey of State and Local Government Finances"
+   source_detail="Census Data API, state and local governments combined, United States and Alabama."
+   source_url="https://api.census.gov/data/timeseries/govslocalfin"
+   summary="Show the data tables"
+   table_caption="United States 2017 state and local expenditure by category (total $3,309,381,532,000)"
+   headers="Category|Amount|Share of total"
+   rows="Education|$1,016,295,002,000|30.7%||Administration|$145,904,336,000|4.4%||Health & Welfare|$974,807,244,000|29.5%||Parks & Recreation|$45,481,602,000|1.4%||Public Safety|$257,856,617,000|7.8%||Transportation|$215,867,058,000|6.5%||Utilities|$232,150,474,000|7.0%||Other|$421,019,199,000|12.7%"
+   note="The saved table uses these grouped amounts from the current API vintage. The Alabama table follows."
+   table_caption_2="Alabama 2017 state and local expenditure by category (total $43,131,484,000)"
+   headers_2="Category|Amount|Share of total"
+   rows_2="Education|$14,017,829,000|32.5%||Administration|$1,565,766,000|3.6%||Health & Welfare|$14,259,211,000|33.1%||Parks & Recreation|$546,254,000|1.3%||Public Safety|$2,686,153,000|6.2%||Transportation|$2,729,585,000|6.3%||Utilities|$3,171,810,000|7.4%||Other|$4,154,876,000|9.6%"
+%}
 
 {% include code-example.html file="donut_chart.py" title="Show Python code for the state and local expenditure donuts" %}
 
