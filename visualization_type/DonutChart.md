@@ -77,7 +77,7 @@ In addition to the guidance provided in this section, relevant guidance can also
 
 ![Donut chart of percent shares of U.S. beef export markets in 2022. Total beef exports were 3.54 billion pounds. Japan 23 percent, South Korea 23 percent, China 18 percent, Mexico 8 percent, Canada 8 percent, and others 21 percent. Shares add to 101 percent because of rounding.](assets/Donutchart2.png)
 
-The original chart can be found at: https://www.ers.usda.gov/data-products/chart-gallery/gallery/chart-detail/?chartId=107281
+The original chart is in the [USDA Economic Research Service chart gallery](https://www.ers.usda.gov/data-products/chart-gallery/gallery/chart-detail/?chartId=107281).
 
 This chart demonstrates the following well:
 
@@ -88,7 +88,7 @@ This chart demonstrates the following well:
 
 ![Two donut charts of 2017 state and local government spending by category: the U.S. total of $3.3 trillion and Alabama's $45.0 billion. Arcs are colored by category, such as education, health and welfare, and transportation, with a color legend below.](assets/Donutchart3.png)
 
-The full dashboard can be found at: https://www.census.gov/library/visualizations/interactive/state-local-snapshot.html
+The full dashboard is the Census Bureau's [State & Local Government Snapshot](https://www.census.gov/library/visualizations/interactive/state-local-snapshot.html).
 
 This example demonstrates the following well:
 
