@@ -1,0 +1,37 @@
+# Change list
+
+This is the change register for the work in this fork (https://github.com/jjjessah/data_viz_guidance). Each row is a change the Census Bureau can adopt on its own. GitHub's compare view against the sponsors' `main` branch shows the exact lines for each file: https://github.com/emolfino-census/data_viz_guidance/compare/main...jjjessah:main
+
+Pull request numbers refer to this fork unless a row says the sponsors' repository. File lists come from git.
+
+Back to [HANDOFF.md](../../HANDOFF.md).
+
+## Modular changes
+
+| Change | Files | Why | How tested |
+| --- | --- | --- | --- |
+| Ten guidance pages in the team structure | `component/`: `508.md`, `Color.md`, `InteractiveChart.md`, `Note.md`, `MobileDesign.md`, `Grids.md`; `visualization_type/`: `Grids.md`, `PieChart.md`, `DonutChart.md`, `SankeyDiagram.md`, `Treemap.md` | Consistent structure, real descriptions, accessibility guidance, Census data examples | Merged by the sponsors (pull request #9 in the sponsors' repository, November 16, 2026); later edits checked on December 4, 2026 (0 axe-core failures) |
+| Accessible-figure include | `_includes/accessible-figure.html`; `visualization_type/DonutChart.md` and `visualization_type/SankeyDiagram.md` (now use it) | Builds the figure, caption, source, and keyboard-reachable data table from a few page settings | Used on four figures (two on the Pie Chart page, one on the Donut Chart page, one on the Sankey Diagram page). All three pages passed the VoiceOver, keyboard, zoom, and narrow-width checks. The include has been in the sponsors' repository since pull request #9; the Donut Chart and Sankey Diagram changes are in this fork only |
+| Shared-layout accessibility | `_layouts/default.html` | Page title, skip link, labeled menus, one main heading, phone Menu button, darker colors | Pull request #18 and later commits; December 4 build and checker; November 29 keyboard and zoom checks |
+| Page tools panel and in-browser check | `_includes/page-tools.html`; `assets/js/page-check.js`, `assets/js/axe.min.js`, `assets/js/axe-LICENSE.txt`, `assets/js/a11y-bookmarklet.js` | Lists headings and tags; optional axe-core 4.14.1 check and bookmark tool that load only on request | Pull request #21 |
+| Chart-image scripts and code panels | Six `make_*.py` scripts and saved CSV tables in `examples/family_d/`; images in `assets/family-d/`; display copies in `_includes/code/`; `_includes/code-example.html` | Rebuild each chart from public Census Bureau data and show the code on its page | Clean reruns on November 28 and December 4; 7 of 7 images identical; code panels identical |
+| Interactive Chart rebuilds | Nine `make_*.py` view scripts, six shared modules, saved ACS tables, and boundary files in `examples/family_d/`; three HTML dashboards in `assets/family-d/` | Python versions of the page's three Tableau dashboards | Pull requests #23 and #24; December 4 rerun; values compared with the Tableau dashboards |
+| Examples README and requirements | `examples/README.md`; `examples/requirements.txt` | Setup, data sources, API key needs, and how to add an accessible figure; scripts read saved tables first, so no key is needed by default | Pull request #22; followed for the December 4 rerun |
+| Automated checker | `examples/accessibility_check/`; GitHub Actions workflow on the `checker-results-on-github` branch | Repeatable build-and-check to catch regressions | Runs on November 16 and 17 and on December 4 |
+| Tags | Front matter of seven of the page files; `tags/Accessibility.md` and `tags/Informational.md` | Working tag links that match the sponsors' tags | Pull requests #20 and #26; tag pages copied unchanged from the sponsors' repository |
+| Reader guidance and wording | `component/508.md` (reuse section); `visualization_type/Treemap.md` (full-table link); wording edits on the pages and the commute script | Help readers reproduce accessible charts; neutral voice; no internal team labels | Pull requests #27 and #28 and direct commits on December 3, 2026; live pages checked |
+
+## Handoff checklist and status
+
+| Handoff item | What was provided | Status |
+| --- | --- | --- |
+| Shared page standards | The agreed page structure, front matter, tags, and navigation conventions for chart and component pages | Used on all ten pages; merged by the sponsors on November 16, 2026 (pull request #9 in the sponsors' repository) |
+| Repository orientation | The fork and pull-request workflow, file locations, and steps to preview the site | Completed: see [HANDOFF.md](../../HANDOFF.md) |
+| Change register | A list of edited files, pull requests, review decisions, and open issues | Completed: the table above lists each modular change, its files, why it was made, and how it was tested; pull-request history is in this fork |
+| Accessibility results | Lighthouse, WAVE, axe DevTools, and keyboard check results for each page | Automated: before-and-after checker report (477 to 0 findings on 11 files); final rerun with 0 axe-core failures at 1280 and 390 px and 144 of 144 checklist links; manual spot checks passed on the Pie Chart, Treemap, Donut Chart, and Sankey Diagram pages (VoiceOver, keyboard, 200% zoom, and narrow width). See [test-results.md](test-results.md) |
+| Site-wide issues | Issues found across the site, such as the duplicate `grid.html` address | Duplicate `grid.html` address resolved in this fork: the visualization-type Grids page uses `grids-visualization-type.html` (pull request #12) |
+| Reproducible examples | For each example, the Census data source, variables, packages, and steps to rerun the code | Six chart-image scripts and nine Interactive Chart view scripts that share six helper modules, plus saved data files, in `examples/family_d/`; 20 of 21 code panels identical to their scripts, and the 21st differs only by two required Jekyll lines; a rerun of all 15 scripts without an API key reproduced the seven chart images and three dashboards exactly |
+| Repository handoff | The repository and documented contributions, ready to be cloned into the U.S. Census Bureau GitHub organization | Delivered as modular changes in this fork that the Census Bureau can adopt selectively |
+| Accessible figures | Optional include, data files, captions, text descriptions, data tables, and CSV downloads | Include built (`_includes/accessible-figure.html`) and used for four figures. The Grids pages show their data tables directly; the Treemap links to its full CSV file; the Interactive Chart pages show the interactive views as the main content |
+| Examples README | Pinned Python packages; data sources, variables, geography, margins of error, rerun steps; short accessible-figure instructions | `examples/README.md` and `examples/requirements.txt` merged in this fork on November 28, 2026 (pull request #22); available to adopt |
+| 508 test checklist and report | Automated scans plus keyboard, 200% zoom, narrow-screen, and screen-reader checks; before-and-after results | The 508 page was rewritten with automated and manual test steps, a publication checklist, and a section on what can be reused from this site; the automated before-and-after report was rerun on December 4, 2026; manual spot checks passed on four pages; steps for repeating them and for a full screen-reader pass are in [manual-test-steps.md](manual-test-steps.md); the image baseline is in [image-baseline-2026-11-01.md](image-baseline-2026-11-01.md) |
