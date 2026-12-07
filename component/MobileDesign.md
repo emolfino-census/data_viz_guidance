@@ -25,23 +25,23 @@ In addition to this section, relevant guidance is in the 508 Compliance, Color, 
 
 ## Essential Requirements
 
-* Make links, buttons, search fields, and other controls large enough and sufficiently separated to avoid accidental selections. When targeting WCAG 2.2 AA, criterion 2.5.8 specifies targets of at least 24 by 24 CSS pixels, with exceptions for spacing, equivalent controls, inline links, unmodified browser controls, and essential presentations. This is a WCAG 2.2 criterion, not a WCAG 2.1 AA requirement. Do not treat CSS pixels as a fixed physical size in millimeters.[^4]
-* Maintain a contrast ratio of at least 4.5:1 between normal-sized text and its background. WCAG permits 3:1 for large text. Good contrast is especially important on mobile devices because users may be outdoors or in other environments with glare.[^3][^6]
-* Present repeated components consistently across pages at each screen size and orientation. For example, navigation buttons should stay in a consistent location across related dashboard views.[^3]
-* Order visualization elements by priority. Show essential information first and let users explore details if they wish. Keeping important information near the beginning helps users with low vision and users with cognitive impairments.[^3]
+* Make links, buttons, search fields, and other controls large enough and sufficiently separated to avoid accidental selections. When targeting WCAG 2.2 AA, criterion 2.5.8 specifies targets of at least 24 by 24 CSS pixels, with exceptions for spacing, equivalent controls, inline links, unmodified browser controls, and essential presentations. This is a WCAG 2.2 criterion, not a WCAG 2.1 AA requirement. Do not treat CSS pixels as a fixed physical size in millimeters.<sup id="cite-1"><a href="#source-1" aria-label="Source 1">1</a></sup>
+* Maintain a contrast ratio of at least 4.5:1 between normal-sized text and its background. WCAG permits 3:1 for large text. Good contrast is especially important on mobile devices because users may be outdoors or in other environments with glare.<sup id="cite-2"><a href="#source-2" aria-label="Source 2">2</a></sup><sup id="cite-3"><a href="#source-3" aria-label="Source 3">3</a></sup>
+* Present repeated components consistently across pages at each screen size and orientation. For example, navigation buttons should stay in a consistent location across related dashboard views.<sup id="cite-2-2"><a href="#source-2" aria-label="Source 2">2</a></sup>
+* Order visualization elements by priority. Show essential information first and let users explore details if they wish. Keeping important information near the beginning helps users with low vision and users with cognitive impairments.<sup id="cite-2-3"><a href="#source-2" aria-label="Source 2">2</a></sup>
 
 ## Recommended Practices
 
-* Follow the relevant Census web survey design guidance when designing controls and mobile layouts.[^1]
-* Aim for touch targets of at least 44 by 44 CSS pixels where practical, especially for frequently used controls. This is the WCAG enhanced Level AAA target-size criterion, not an AA requirement.[^5] Platform guidance, such as Android accessibility guidance, can also help with touch-target design.[^2]
-* Wrap text and adjust chart formatting to avoid unnecessary horizontal scrolling. Vertical scrolling is generally easier to discover and use on mobile devices.[^1]
-* Use responsive web design so the layout adjusts and wraps to fit the available screen size.[^1]
+* Follow the relevant Census web survey design guidance when designing controls and mobile layouts.<sup id="cite-4"><a href="#source-4" aria-label="Source 4">4</a></sup>
+* Aim for touch targets of at least 44 by 44 CSS pixels where practical, especially for frequently used controls. This is the WCAG enhanced Level AAA target-size criterion, not an AA requirement.<sup id="cite-5"><a href="#source-5" aria-label="Source 5">5</a></sup> Platform guidance, such as Android accessibility guidance, can also help with touch-target design.<sup id="cite-6"><a href="#source-6" aria-label="Source 6">6</a></sup>
+* Wrap text and adjust chart formatting to avoid unnecessary horizontal scrolling. Vertical scrolling is generally easier to discover and use on mobile devices.<sup id="cite-4-2"><a href="#source-4" aria-label="Source 4">4</a></sup>
+* Use responsive web design so the layout adjusts and wraps to fit the available screen size.<sup id="cite-4-3"><a href="#source-4" aria-label="Source 4">4</a></sup>
 * Support both portrait and landscape use rather than requiring users to turn their device to read the visualization.
-* If a dashboard scrolls, make it clear that more content is available below the screen. For example, keep part of the next section visible at the bottom.[^7]
-* Position interactive elements so they are easy to reach when the device is held in different positions.[^3]
+* If a dashboard scrolls, make it clear that more content is available below the screen. For example, keep part of the next section visible at the bottom.<sup id="cite-7"><a href="#source-7" aria-label="Source 7">7</a></sup>
+* Position interactive elements so they are easy to reach when the device is held in different positions.<sup id="cite-2-4"><a href="#source-2" aria-label="Source 2">2</a></sup>
 * Improve performance on slower mobile networks by reducing image sizes, optimizing data extracts, limiting the number of marks, and using efficient calculations.
 * Make additional information available on tap rather than relying on mouse hover. Keep essential information available without opening a tooltip.
-* Limit the number of dashboard objects and focus on the story or measure that matters most.[^3]
+* Limit the number of dashboard objects and focus on the story or measure that matters most.<sup id="cite-2-5"><a href="#source-2" aria-label="Source 2">2</a></sup>
 * Simplify navigation and filtering. Use compact controls, such as dropdowns and single-select filters, when they meet the user's needs.
 * For wide tables, consider a mobile-friendly list or chart for the main view while keeping the underlying data available.
 * Test the visualization on a range of real iOS and Android devices and browsers, including Chrome, Safari, and Firefox.
@@ -187,19 +187,6 @@ The Census Bureau retired this tool in September 2026, according to its list of 
 
 The sources cited on this page are listed under Sources at the bottom of the page.
 
-[^1]: [Design Guidelines for U.S. Census Bureau Web Surveys and Censuses](https://uscensus.sharepoint.com/sites/DICE/Baselined%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDICE%2FBaselined%20Documents%2FISR%20%2D%20Web%20Survey%20Design%20Guidelines%2Epdf&parent=%2Fsites%2FDICE%2FBaselined%20Documents), version 1.07, October 1, 2024. Internal Census resource.
-
-[^2]: [Touch target size — Android Accessibility Help](https://support.google.com/accessibility/android/answer/7101858?hl=en).
-
-[^3]: [Mobile Accessibility: How WCAG 2.0 and Other W3C/WAI Guidelines Apply to Mobile](https://www.w3.org/TR/mobile-accessibility-mapping/), February 26, 2015.
-
-[^4]: [Understanding Success Criterion 2.5.8: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), WCAG 2.2, Level AA.
-
-[^5]: [Understanding Success Criterion 2.5.5: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), Level AAA.
-
-[^6]: [Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), Level AA.
-
-[^7]: [Tips for designing device-specific dashboards that make everyone happy](https://www.tableau.com/blog/tips-designing-device-specific-dashboards-make-everyone-happy-57548), August 15, 2016.
  
 ## Related Pages
  
@@ -210,3 +197,11 @@ The sources cited on this page are listed under Sources at the bottom of the pag
 * [Notes](note.html): notes need to remain readable when hover is unreliable on touch devices.
 
 ## Sources
+
+1.  <span id="source-1"></span>[Understanding Success Criterion 2.5.8: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), WCAG 2.2, Level AA. <a href="#cite-1">&#8617;</a>
+2.  <span id="source-2"></span>[Mobile Accessibility: How WCAG 2.0 and Other W3C/WAI Guidelines Apply to Mobile](https://www.w3.org/TR/mobile-accessibility-mapping/), February 26, 2015. <a href="#cite-2">&#8617;</a> <a href="#cite-2-2" aria-label="↩2 Return to second mention of source 2">&#8617;<sup>2</sup></a> <a href="#cite-2-3" aria-label="↩3 Return to third mention of source 2">&#8617;<sup>3</sup></a> <a href="#cite-2-4" aria-label="↩4 Return to fourth mention of source 2">&#8617;<sup>4</sup></a> <a href="#cite-2-5" aria-label="↩5 Return to fifth mention of source 2">&#8617;<sup>5</sup></a>
+3.  <span id="source-3"></span>[Understanding Success Criterion 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), Level AA. <a href="#cite-3">&#8617;</a>
+4.  <span id="source-4"></span>[Design Guidelines for U.S. Census Bureau Web Surveys and Censuses](https://uscensus.sharepoint.com/sites/DICE/Baselined%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FDICE%2FBaselined%20Documents%2FISR%20%2D%20Web%20Survey%20Design%20Guidelines%2Epdf&parent=%2Fsites%2FDICE%2FBaselined%20Documents), version 1.07, October 1, 2024. Internal Census resource. <a href="#cite-4">&#8617;</a> <a href="#cite-4-2" aria-label="↩2 Return to second mention of source 4">&#8617;<sup>2</sup></a> <a href="#cite-4-3" aria-label="↩3 Return to third mention of source 4">&#8617;<sup>3</sup></a>
+5.  <span id="source-5"></span>[Understanding Success Criterion 2.5.5: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html), Level AAA. <a href="#cite-5">&#8617;</a>
+6.  <span id="source-6"></span>[Touch target size — Android Accessibility Help](https://support.google.com/accessibility/android/answer/7101858?hl=en). <a href="#cite-6">&#8617;</a>
+7.  <span id="source-7"></span>[Tips for designing device-specific dashboards that make everyone happy](https://www.tableau.com/blog/tips-designing-device-specific-dashboards-make-everyone-happy-57548), August 15, 2016. <a href="#cite-7">&#8617;</a>
