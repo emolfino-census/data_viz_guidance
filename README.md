@@ -1,11 +1,12 @@
 # Data Visualization Guidance (Draft)
 
-Welcome to the working repository for our Capstone Data Visualization Guidance. This space is used to explore ideas, test components, and develop draft guidance as part of our ongoing capstone projects.
+Welcome to the working repository for our Capstone Data Visualization Guidance. This space is for exploring ideas, testing components, and developing draft guidance as part of our ongoing capstone projects.
 
 Important:
 This repository and any related content are for draft, exploratory, and internal development purposes only.
 It is not an official U.S. government site and should not be treated as finalized Census Bureau guidance.
 
+Continuing this work? Start with [HANDOFF.md](HANDOFF.md)
 ---
 
 ## 🎯 Purpose
@@ -22,7 +23,7 @@ Each draft guidance page may include:
 This is a living workspace—content will evolve as our capstone projects progress.
 
 ## 🛠 Management
-This repository with capstone project contributors along side of support and review from subject‑matter mentors. Because this is an exploratory environment, content may shift rapidly as ideas are tested, refined, or replaced.
+This repository includes capstone project contributors alongside support and review from subject‑matter mentors. Because this is an exploratory environment, content may shift rapidly as ideas are tested, refined, or replaced.
 
 ## 🤝 Contributing
 Feedback and contributions are welcome as part of the official capstone development process.
