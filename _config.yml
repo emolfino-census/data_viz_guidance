@@ -1,6 +1,6 @@
 
 #### IMPORTANT #####
-# You will need to change the URL and potentially the base URL after cloning the repository and trying to run the site from your account. Remember to change back to the original URL and base URL before pushing revisions.
+# After cloning the repository, you may need to change the URL and potentially the base URL to run the site from your account. Remember to change back to the original URL and base URL before pushing revisions.
 
 title:  Data Visualization Guidance
 description: Draft guidance developed to help developers create high-quality data visualization.
@@ -14,6 +14,17 @@ plugins:
 # This ensures Jekyll looks for your local /_layouts folder first
 include: [_layouts]
 
+exclude:
+  - HANDOFF.md
+  - docs/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  
 # Custom navigation data
 
 navigation:
