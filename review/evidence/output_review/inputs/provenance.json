@@ -1,0 +1,44 @@
+{
+  "run_id": "validation_20261201_034300_389013_UTC",
+  "inputs": [
+    {
+      "original_path": "outputs/bubble_chart/bubble_chart_data.csv",
+      "saved_filename": "bubble_chart_data.csv",
+      "sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322"
+    },
+    {
+      "original_path": "outputs/scatter_plot/scatter_plot_data.csv",
+      "saved_filename": "scatter_plot_data.csv",
+      "sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322"
+    },
+    {
+      "original_path": "outputs/nested_categories/nested_categories_acs.csv",
+      "saved_filename": "nested_categories_acs.csv",
+      "sha256": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31"
+    },
+    {
+      "original_path": "outputs/stacked_area/stacked_area_acs_data.csv",
+      "saved_filename": "stacked_area_acs_data.csv",
+      "sha256": "68847dd2adccca05eb41dd62b6b6fd41bfa04ae3e76666cbe801d6c7683b2643"
+    }
+  ],
+  "legacy_metadata_findings": [
+    {
+      "job": "bubble_chart",
+      "original_manifest_sha256": "2a7e303f062604f50c3ee9276b0bdedc95c75fd6eae194342810d35ede623c8b",
+      "original_api_used": true,
+      "original_input_mode": "api",
+      "original_live_census_api_execution": "requires analyst run",
+      "review_interpretation": "Supplied original run used API; legacy phrase is stale. Current correction replays saved data and makes no API request."
+    },
+    {
+      "job": "scatter_plot",
+      "original_manifest_sha256": "2fbd4c6d4eff15a26203925aac3d964c31b0074cf43246203602fa3d063e8684",
+      "original_api_used": true,
+      "original_input_mode": "api",
+      "original_live_census_api_execution": "requires analyst run",
+      "review_interpretation": "Supplied original run used API; legacy phrase is stale. Current correction replays saved data and makes no API request."
+    }
+  ],
+  "original_records_modified": false
+}

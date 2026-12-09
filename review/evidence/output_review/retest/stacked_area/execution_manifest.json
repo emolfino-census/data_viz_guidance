@@ -1,0 +1,28 @@
+{
+  "source": "U.S. Census Bureau ACS 1-Year Detailed Table B01001",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "states": [
+    "Florida",
+    "Georgia"
+  ],
+  "categories": "male/female; exclusive, exhaustive partition of total",
+  "total_reconciliation": "passed",
+  "unit": "population count, millions for chart",
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8",
+  "run_utc": "2026-12-07T20:50:12.474876+00:00",
+  "api_key_saved": false,
+  "input_metadata": {
+    "input_mode": "csv",
+    "local_input": "/workspace/scratch/ff63353393c4/week8_output_review/final_retest/stacked_input.csv",
+    "credentials_saved": false,
+    "source_provenance": "Analyst-provided; verify metadata for local inputs"
+  },
+  "note": "All outputs require source and accessibility review before publication."
+}

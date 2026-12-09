@@ -169,7 +169,19 @@ Inspect `toolkit_runs/population_pyramid/outputs/population_pyramid/` and `execu
 
 ### 8.3 R
 
-The analytical definitions and output checks on this page also specify the requirements for an R counterpart. A verified R implementation is not bundled in this combined package. Retain R execution and Python/R agreement as outstanding validation tasks; do not describe them as completed.
+The [R Population Pyramid implementation]({{ '/ACS_Examples_Builder/examples/r/03_components/population_pyramid.R' | relative_url }}) runs independently of Python on the same saved Census inputs and analytical definitions. It writes matching output filenames in its selected folder: PNG/SVG figures, CSV data, an HTML table, a draft description, and a manifest. Keep the complete repository, including the shared R helpers.
+
+From the repository root, with R installed:
+
+```bash
+Rscript ACS_Examples_Builder/examples/r/03_components/population_pyramid.R --source csv --input-file ACS_Examples_Builder/examples/r/data/population_pyramid.csv --states Florida,Georgia --mode percent --out toolkit_runs/r_population_pyramid
+```
+
+Use the [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}) for dependencies, input schemas, data.frame examples, and the all-example runner. Inspect the [saved R figure]({{ '/assets/examples/population_pyramid/r/population_pyramid_acs.png' | relative_url }}), [R data table]({{ '/assets/examples/population_pyramid/r/population_pyramid_acs.html' | relative_url }}), and [R CSV]({{ '/assets/examples/population_pyramid/r/population_pyramid_acs.csv' | relative_url }}). These are additional R results; the existing Python illustrations remain available.
+
+`review/verify_r_toolkit.py` executes Python and R, compares CSV values and shared manifest fields, and checks the R HTML values and invalid-input behavior. The recorded local run passed 71 check groups across these nine examples; Histogram has a separate 19-group verifier. Read the actual `toolkit-r-parity` Actions result for the checked-out commit. Figure styling and runtime metadata may differ.
+
+R supports saved CSV and R data.frame inputs. R API/Excel acquisition is not implemented. Fresh retrieval, independent user reproduction, full Section 508 evaluation, and sponsor acceptance remain separate activities.
 
 ### 8.4 Reproducibility and Adaptation
 

@@ -35,3 +35,7 @@ The [repository-root guide](../../../REPRODUCE_TOOLKIT.md) specifies the selecte
 ## Review status
 
 Saved-data numerical checks, fresh API execution, independent maintainer use, Python/R parity, and manual accessibility review are separate evidence categories. Generated tables and descriptions support review; they do not certify Section 508 conformance. Record the actual environment, outcomes, and limitations in the [readiness record](../../../../review/TOOLKIT_READINESS.md).
+
+## Matching R examples
+
+The [ten-page R guide](../../r/README.md) provides verified saved-CSV/data.frame R counterparts for Area Chart, Line Graph, and Stacked Area, including matching analytical values, outputs, and invalid-input checks. Small Multiples remains outside this ten-page scope.

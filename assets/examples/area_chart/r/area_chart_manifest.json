@@ -1,0 +1,29 @@
+{
+  "dataset": "ACS 1-year Detailed Tables",
+  "table": "B17001",
+  "measure": "B17001_002E",
+  "moe": "B17001_002M",
+  "states": [
+    "Florida",
+    "Georgia",
+    "Virginia"
+  ],
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "output_directory": "assets/examples/area_chart",
+  "credentials_included": false,
+  "execution_mode": "csv",
+  "input_metadata": {
+    "input_mode": "csv",
+    "local_input": "ACS_Examples_Builder/examples/r/data/area_chart.csv",
+    "credentials_saved": false,
+    "source_provenance": "Analyst-provided; verify metadata for local inputs"
+  },
+  "manual_508_testing": "not performed by code",
+  "r": "R version 4.5.0 (2025-04-11)",
+  "publication_metadata_note": "Runtime input/output paths are presented relative to the repository; analytical values are unchanged."
+}

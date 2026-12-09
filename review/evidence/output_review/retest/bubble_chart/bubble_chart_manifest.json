@@ -1,0 +1,40 @@
+{
+  "source": "analyst-provided dataset (metadata must be verified)",
+  "year": 2024,
+  "variables": [
+    "NAME",
+    "B19013_001E",
+    "B19013_001M",
+    "B17001_001E",
+    "B17001_002E",
+    "B17001_002M",
+    "B01003_001E"
+  ],
+  "states": [
+    "Florida",
+    "Georgia",
+    "Texas",
+    "Virginia"
+  ],
+  "point_estimate_definition": "100 * B17001_002E / B17001_001E",
+  "size_encoding": "bubble marker area in points squared proportional to B01003_001E",
+  "moe_note": "No derived poverty percentage MOE computed; published count and income MOEs retained.",
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "matplotlib": "3.10.8",
+  "checks": {
+    "required_state_rows": true,
+    "one_row_per_state": true,
+    "nonnegative_population": true,
+    "valid_poverty_fraction": true,
+    "population_proportional_bubble_area": true,
+    "moe_for_derived_ratio_claimed": false
+  },
+  "manual_accessibility_verification": "NOT PERFORMED",
+  "live_census_api_execution": "not requested (local input)",
+  "input_mode": "csv",
+  "source_file": "bubble_chart_data.csv",
+  "api_used": false,
+  "user_provided_data": true,
+  "input_schema": "Census raw or normalized"
+}

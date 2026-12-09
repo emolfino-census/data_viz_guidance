@@ -1,0 +1,1 @@
+2024 ACS category examples: B03002 Hispanic and non-Hispanic origin groups partition total population; race groups are nested within non-Hispanic origin. DP03 private and public coverage overlap and must not be stacked or summed as a partition. The CSV/HTML retain all original counts, denominators, shares and derived overlap for review.

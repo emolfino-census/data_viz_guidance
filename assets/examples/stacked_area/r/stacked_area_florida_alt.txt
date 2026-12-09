@@ -1,0 +1,1 @@
+Florida ACS 1-Year B01001 population counts: male and female form an exclusive and exhaustive partition. Male is the lower solid area; female is the upper hatched area. Panels share a zero-based population scale. Published sex MOEs are in the table; changes are not significance-tested.

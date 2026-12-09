@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": {
+    "saved_counties_width_5000_all_outputs_and_parity": true,
+    "saved_counties_width_10000_all_outputs_and_parity": true,
+    "saved_counties_width_20000_all_outputs_and_parity": true,
+    "tidy_schema_sentinels_missing_values_moe_flags_identifiers_html": true,
+    "raw_acs_schema_and_nondefault_bin_width": true,
+    "exact_edges_adjacent_floats_and_final_upper_endpoint": true,
+    "reject_duplicate_geoid_both_languages": true,
+    "reject_missing_year_both_languages": true,
+    "reject_wrong_release_year_both_languages": true,
+    "reject_malformed_geoid_both_languages": true,
+    "reject_missing_name_both_languages": true,
+    "reject_missing_state_both_languages": true,
+    "reject_fewer_than_five_valid_both_languages": true,
+    "reject_zero_width_both_languages": true,
+    "reject_negative_width_both_languages": true,
+    "reject_nan_width_both_languages": true,
+    "reject_infinite_width_both_languages": true,
+    "reject_excessive_bins_both_languages": true,
+    "r_dataframe_entry_point": true
+  },
+  "check_groups_passed": 19,
+  "check_groups_expected": 19,
+  "timestamp_utc": "2026-12-07T17:01:04.423679+00:00",
+  "git_head": "c99a9ae1c117509cc8f9bd68ed7aae5e59418d08",
+  "git_worktree_dirty": true,
+  "source_sha256": {
+    "ACS_Examples_Builder/examples/python/04_distributions/histogram.py": "2946a2cdf571cbe69aac438886d93df5c119a1ccf7c354492aa325efccc47d95",
+    "ACS_Examples_Builder/examples/python/04_distributions/common/county_income.py": "a295fe9dab93496515c73b016de29802fbcaea7cebcc913941d3b972e151b692",
+    "ACS_Examples_Builder/examples/r/04_distributions/histogram.R": "82c8d11c2893cec97d1b0724ecfcfc624b2b02e443fc11d4a9268b791b04217f",
+    "assets/examples/histogram/histogram_county_data.csv": "079f9f81de52913a0411a9d9ba6555666ea3abd622dec55372c988d5fd28cd3c",
+    "review/verify_histogram_r.py": "dbc1b87d8e10b47d00783ea9855b54a2f44bfcf0df71397f6e6fe997ac4450bc"
+  },
+  "environment": {
+    "r": "R version 4.5.0 (2025-04-11)",
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "limits": [
+    "Saved-data and synthetic edge/error cases; no Census API retrieval or source-value audit.",
+    "This verifier covers Histogram only; review/verify_r_toolkit.py covers the other nine examples.",
+    "CSV values and common manifest fields match; image styling and runtime metadata may differ.",
+    "No independent participant study, full Section 508 review, deployment, or sponsor acceptance."
+  ]
+}

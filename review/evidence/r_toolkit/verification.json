@@ -1,0 +1,495 @@
+{
+  "passed": true,
+  "scope": "nine additional examples; Histogram is verified separately",
+  "smoke_only": false,
+  "check_groups_passed": 71,
+  "checks": {
+    "area_chart/saved_csv": {
+      "passed": true,
+      "files": [
+        "area_chart.png",
+        "area_chart.svg",
+        "area_chart_alt_text.txt",
+        "area_chart_data.csv",
+        "area_chart_manifest.json",
+        "area_chart_table.html"
+      ]
+    },
+    "boxplot/saved_csv": {
+      "passed": true,
+      "files": [
+        "boxplot_acs.png",
+        "boxplot_acs.svg",
+        "boxplot_alt_text_draft.txt",
+        "boxplot_county_data.csv",
+        "boxplot_data_table.html",
+        "boxplot_manifest.json",
+        "boxplot_summary.csv"
+      ]
+    },
+    "bubble_chart/saved_csv": {
+      "passed": true,
+      "files": [
+        "bubble_chart.png",
+        "bubble_chart.svg",
+        "bubble_chart_alt_text_draft.txt",
+        "bubble_chart_data.csv",
+        "bubble_chart_manifest.json",
+        "bubble_chart_table.html"
+      ]
+    },
+    "line_graph/saved_csv": {
+      "passed": true,
+      "files": [
+        "linegraph_accessible_table.html",
+        "linegraph_acs_income.png",
+        "linegraph_acs_income.svg",
+        "linegraph_acs_income_2024_dollars.csv",
+        "linegraph_alt_text.txt",
+        "linegraph_manifest.json"
+      ]
+    },
+    "population_pyramid/saved_csv": {
+      "passed": true,
+      "files": [
+        "population_pyramid_acs.csv",
+        "population_pyramid_acs.html",
+        "population_pyramid_acs.png",
+        "population_pyramid_acs.svg",
+        "population_pyramid_acs_alt_text_draft.txt",
+        "population_pyramid_acs_manifest.json"
+      ]
+    },
+    "scatter_plot/saved_csv": {
+      "passed": true,
+      "files": [
+        "scatter_plot.png",
+        "scatter_plot.svg",
+        "scatter_plot_alt_text_draft.txt",
+        "scatter_plot_data.csv",
+        "scatter_plot_manifest.json",
+        "scatter_plot_table.html"
+      ]
+    },
+    "stacked_area/saved_csv": {
+      "passed": true,
+      "files": [
+        "execution_manifest.json",
+        "stacked_area_acs_data.csv",
+        "stacked_area_data_table.html",
+        "stacked_area_florida.png",
+        "stacked_area_florida.svg",
+        "stacked_area_florida_alt.txt",
+        "stacked_area_georgia.png",
+        "stacked_area_georgia.svg",
+        "stacked_area_georgia_alt.txt"
+      ]
+    },
+    "uncertainty/saved_csv": {
+      "passed": true,
+      "files": [
+        "uncertainty_acs.csv",
+        "uncertainty_acs.html",
+        "uncertainty_acs.png",
+        "uncertainty_acs.svg",
+        "uncertainty_acs_alt_text_draft.txt",
+        "uncertainty_acs_manifest.json"
+      ]
+    },
+    "nested_categories/saved_csv": {
+      "passed": true,
+      "files": [
+        "nested_b03002.png",
+        "nested_b03002.svg",
+        "nested_categories_acs.csv",
+        "nested_categories_acs.html",
+        "nested_categories_acs_alt_text_draft.txt",
+        "nested_categories_acs_manifest.json",
+        "nested_dp03.png",
+        "nested_dp03.svg"
+      ]
+    },
+    "area_chart/dataframe": {
+      "passed": true,
+      "files": [
+        "area_chart.png",
+        "area_chart.svg",
+        "area_chart_alt_text.txt",
+        "area_chart_data.csv",
+        "area_chart_manifest.json",
+        "area_chart_table.html"
+      ]
+    },
+    "area_chart/reject_missing_geography_column": {
+      "passed": true
+    },
+    "area_chart/reject_duplicate_observation": {
+      "passed": true
+    },
+    "boxplot/dataframe": {
+      "passed": true,
+      "files": [
+        "boxplot_acs.png",
+        "boxplot_acs.svg",
+        "boxplot_alt_text_draft.txt",
+        "boxplot_county_data.csv",
+        "boxplot_data_table.html",
+        "boxplot_manifest.json",
+        "boxplot_summary.csv"
+      ]
+    },
+    "boxplot/reject_missing_geography_column": {
+      "passed": true
+    },
+    "boxplot/reject_duplicate_observation": {
+      "passed": true
+    },
+    "bubble_chart/dataframe": {
+      "passed": true,
+      "files": [
+        "bubble_chart.png",
+        "bubble_chart.svg",
+        "bubble_chart_alt_text_draft.txt",
+        "bubble_chart_data.csv",
+        "bubble_chart_manifest.json",
+        "bubble_chart_table.html"
+      ]
+    },
+    "bubble_chart/reject_missing_geography_column": {
+      "passed": true
+    },
+    "bubble_chart/reject_duplicate_observation": {
+      "passed": true
+    },
+    "line_graph/dataframe": {
+      "passed": true,
+      "files": [
+        "linegraph_accessible_table.html",
+        "linegraph_acs_income.png",
+        "linegraph_acs_income.svg",
+        "linegraph_acs_income_2024_dollars.csv",
+        "linegraph_alt_text.txt",
+        "linegraph_manifest.json"
+      ]
+    },
+    "line_graph/reject_missing_geography_column": {
+      "passed": true
+    },
+    "line_graph/reject_duplicate_observation": {
+      "passed": true
+    },
+    "population_pyramid/dataframe": {
+      "passed": true,
+      "files": [
+        "population_pyramid_acs.csv",
+        "population_pyramid_acs.html",
+        "population_pyramid_acs.png",
+        "population_pyramid_acs.svg",
+        "population_pyramid_acs_alt_text_draft.txt",
+        "population_pyramid_acs_manifest.json"
+      ]
+    },
+    "population_pyramid/reject_missing_geography_column": {
+      "passed": true
+    },
+    "population_pyramid/reject_duplicate_observation": {
+      "passed": true
+    },
+    "scatter_plot/dataframe": {
+      "passed": true,
+      "files": [
+        "scatter_plot.png",
+        "scatter_plot.svg",
+        "scatter_plot_alt_text_draft.txt",
+        "scatter_plot_data.csv",
+        "scatter_plot_manifest.json",
+        "scatter_plot_table.html"
+      ]
+    },
+    "scatter_plot/reject_missing_geography_column": {
+      "passed": true
+    },
+    "scatter_plot/reject_duplicate_observation": {
+      "passed": true
+    },
+    "stacked_area/dataframe": {
+      "passed": true,
+      "files": [
+        "execution_manifest.json",
+        "stacked_area_acs_data.csv",
+        "stacked_area_data_table.html",
+        "stacked_area_florida.png",
+        "stacked_area_florida.svg",
+        "stacked_area_florida_alt.txt",
+        "stacked_area_georgia.png",
+        "stacked_area_georgia.svg",
+        "stacked_area_georgia_alt.txt"
+      ]
+    },
+    "stacked_area/reject_missing_geography_column": {
+      "passed": true
+    },
+    "stacked_area/reject_duplicate_observation": {
+      "passed": true
+    },
+    "uncertainty/dataframe": {
+      "passed": true,
+      "files": [
+        "uncertainty_acs.csv",
+        "uncertainty_acs.html",
+        "uncertainty_acs.png",
+        "uncertainty_acs.svg",
+        "uncertainty_acs_alt_text_draft.txt",
+        "uncertainty_acs_manifest.json"
+      ]
+    },
+    "uncertainty/reject_missing_geography_column": {
+      "passed": true
+    },
+    "uncertainty/reject_duplicate_observation": {
+      "passed": true
+    },
+    "nested_categories/dataframe": {
+      "passed": true,
+      "files": [
+        "nested_b03002.png",
+        "nested_b03002.svg",
+        "nested_categories_acs.csv",
+        "nested_categories_acs.html",
+        "nested_categories_acs_alt_text_draft.txt",
+        "nested_categories_acs_manifest.json",
+        "nested_dp03.png",
+        "nested_dp03.svg"
+      ]
+    },
+    "nested_categories/reject_missing_geography_column": {
+      "passed": true
+    },
+    "nested_categories/reject_duplicate_observation": {
+      "passed": true
+    },
+    "bubble_chart/reject_zero_denominator": {
+      "passed": true
+    },
+    "bubble_chart/reject_negative_estimate": {
+      "passed": true
+    },
+    "bubble_chart/reject_numerator_above_universe": {
+      "passed": true
+    },
+    "bubble_chart/reject_wrong_release": {
+      "passed": true
+    },
+    "bubble_chart/raw_census_schema": {
+      "passed": true,
+      "files": [
+        "bubble_chart.png",
+        "bubble_chart.svg",
+        "bubble_chart_alt_text_draft.txt",
+        "bubble_chart_data.csv",
+        "bubble_chart_manifest.json",
+        "bubble_chart_table.html"
+      ]
+    },
+    "scatter_plot/reject_zero_denominator": {
+      "passed": true
+    },
+    "scatter_plot/reject_negative_estimate": {
+      "passed": true
+    },
+    "scatter_plot/reject_numerator_above_universe": {
+      "passed": true
+    },
+    "scatter_plot/reject_wrong_release": {
+      "passed": true
+    },
+    "scatter_plot/raw_census_schema": {
+      "passed": true,
+      "files": [
+        "scatter_plot.png",
+        "scatter_plot.svg",
+        "scatter_plot_alt_text_draft.txt",
+        "scatter_plot_data.csv",
+        "scatter_plot_manifest.json",
+        "scatter_plot_table.html"
+      ]
+    },
+    "boxplot/reject_insufficient_counties": {
+      "passed": true
+    },
+    "boxplot/reject_malformed_identifier": {
+      "passed": true
+    },
+    "boxplot/type7_quantiles_exclusions_moe": {
+      "passed": true,
+      "files": [
+        "boxplot_acs.png",
+        "boxplot_acs.svg",
+        "boxplot_alt_text_draft.txt",
+        "boxplot_county_data.csv",
+        "boxplot_data_table.html",
+        "boxplot_manifest.json",
+        "boxplot_summary.csv"
+      ]
+    },
+    "uncertainty/reject_negative_moe": {
+      "passed": true
+    },
+    "uncertainty/reject_zero_estimate": {
+      "passed": true
+    },
+    "uncertainty/unclipped_negative_endpoint": {
+      "passed": true,
+      "files": [
+        "uncertainty_acs.csv",
+        "uncertainty_acs.html",
+        "uncertainty_acs.png",
+        "uncertainty_acs.svg",
+        "uncertainty_acs_alt_text_draft.txt",
+        "uncertainty_acs_manifest.json"
+      ]
+    },
+    "population_pyramid/reject_nonadditive_total": {
+      "passed": true
+    },
+    "population_pyramid/reject_unreconciled_age_bin": {
+      "passed": true
+    },
+    "population_pyramid/count_mode": {
+      "passed": true,
+      "files": [
+        "population_pyramid_acs.csv",
+        "population_pyramid_acs.html",
+        "population_pyramid_acs.png",
+        "population_pyramid_acs.svg",
+        "population_pyramid_acs_alt_text_draft.txt",
+        "population_pyramid_acs_manifest.json"
+      ]
+    },
+    "nested_categories/reject_origin_partition": {
+      "passed": true
+    },
+    "nested_categories/reject_nested_race_partition": {
+      "passed": true
+    },
+    "nested_categories/reject_insured_partition": {
+      "passed": true
+    },
+    "nested_categories/reject_coverage_containment": {
+      "passed": true
+    },
+    "nested_categories/reject_negative_overlap": {
+      "passed": true
+    },
+    "area_chart/reject_nonconsecutive_years": {
+      "passed": true
+    },
+    "area_chart/reject_unsupported_2020": {
+      "passed": true
+    },
+    "stacked_area/reject_nonconsecutive_years": {
+      "passed": true
+    },
+    "stacked_area/reject_unsupported_2020": {
+      "passed": true
+    },
+    "area_chart/reject_poverty_numerator": {
+      "passed": true
+    },
+    "area_chart/display_lower_bound_zero": {
+      "passed": true,
+      "files": [
+        "area_chart.png",
+        "area_chart.svg",
+        "area_chart_alt_text.txt",
+        "area_chart_data.csv",
+        "area_chart_manifest.json",
+        "area_chart_table.html"
+      ]
+    },
+    "line_graph/reject_unsupported_2020": {
+      "passed": true
+    },
+    "line_graph/sentinel_and_gap": {
+      "passed": true,
+      "files": [
+        "linegraph_accessible_table.html",
+        "linegraph_acs_income.png",
+        "linegraph_acs_income.svg",
+        "linegraph_acs_income_2024_dollars.csv",
+        "linegraph_alt_text.txt",
+        "linegraph_manifest.json"
+      ]
+    },
+    "stacked_area/reject_nonadditive_partition": {
+      "passed": true
+    },
+    "stacked_area/reject_negative_moe": {
+      "passed": true
+    },
+    "graphical_helpers/area_proportionality_and_missing_year_break": {
+      "passed": true
+    }
+  },
+  "error": null,
+  "timestamp_utc": "2026-12-07T17:01:56.374580+00:00",
+  "git_head": "c99a9ae1c117509cc8f9bd68ed7aae5e59418d08",
+  "git_worktree_dirty": true,
+  "environment": {
+    "r": "R version 4.5.0 (2025-04-11)",
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-08
+  },
+  "source_sha256": {
+    "ACS_Examples_Builder/examples/python/01_bubble_scatter/bubble_chart.py": "d31d6231ea3e67c7b3f901afbad09435d69330aab24959cb551fb2ef945877c4",
+    "ACS_Examples_Builder/examples/python/01_bubble_scatter/scatter_plot.py": "16913e2596d64c6252aaa75b985ca6fc5e520f847454d182284e56db25e6535f",
+    "ACS_Examples_Builder/examples/python/02_time_series/area_chart.py": "6df3de893c697fdb571d751715ae6aef0330c4d5d6cc23ac918f7ddad78908b5",
+    "ACS_Examples_Builder/examples/python/02_time_series/common/__init__.py": "4843ead41493c71294b4fb3d075cac8f94a6ace18a887a80749ba696aadb8c51",
+    "ACS_Examples_Builder/examples/python/02_time_series/common/data_input.py": "673efda2abd4a6b51da60363b8559f412f86ef37e5e57e5fac2f84856662b610",
+    "ACS_Examples_Builder/examples/python/02_time_series/line_graph.py": "b925ceabf87034b15fa9718c55945a66a6d512aa0e37197d2f77a141e932b877",
+    "ACS_Examples_Builder/examples/python/02_time_series/stacked_area.py": "bf2bd6be7e7ae74a350d5c0935a854d0d18e40d871a4317a1cff44fb9b3fa516",
+    "ACS_Examples_Builder/examples/python/03_components/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ACS_Examples_Builder/examples/python/03_components/common/data_input.py": "7ebb6acd75dd9624121cd5b61afb4ea82ef5f83333aa0a0433b615be250ede37",
+    "ACS_Examples_Builder/examples/python/03_components/common/publish.py": "f687cb0912d5e486096d4e9811460c308fb1614ef37d442173fd13b3dcbc0bea",
+    "ACS_Examples_Builder/examples/python/03_components/nested_categories.py": "a41fec95151b79235e60ec8da82b32a0bdf38a56836ce00f83aabb8ed27f0046",
+    "ACS_Examples_Builder/examples/python/03_components/population_pyramid.py": "1946e6a157d8d0b45fb18cce6652d019ba25f3f1acc03c291c99a7bc372bb8d8",
+    "ACS_Examples_Builder/examples/python/03_components/uncertainty.py": "74eda52f0b26c819961748e48827560af644a0405712c6dea45cd72e48bd78ba",
+    "ACS_Examples_Builder/examples/python/04_distributions/boxplot.py": "0b0d13ed9be43e0c584dad894ef66255ded7950eab2ba19b4be6c2ebda52ad12",
+    "ACS_Examples_Builder/examples/python/04_distributions/common/__init__.py": "afcceef095fdd7a181a43c96cf8cc5934f8ac978d44e663ed0e6cb9aed948d29",
+    "ACS_Examples_Builder/examples/python/04_distributions/common/county_income.py": "a295fe9dab93496515c73b016de29802fbcaea7cebcc913941d3b972e151b692",
+    "ACS_Examples_Builder/examples/r/01_bubble_scatter/bubble_chart.R": "d0292446056cf05768ece60fc8b0a993eed9d14187bc47468a092d9751ca7045",
+    "ACS_Examples_Builder/examples/r/01_bubble_scatter/scatter_plot.R": "c9a1faa3b405a6e36fdfd64ebdb3839cc5425632a3d1d8e0cf7a368df41ea9ef",
+    "ACS_Examples_Builder/examples/r/02_time_series/area_chart.R": "092fda3920bd3f543604379472b3ab7a6ff4430c04a7f4cf85b770c75d89345e",
+    "ACS_Examples_Builder/examples/r/02_time_series/line_graph.R": "e77b4b515858532a8d176e38a3b364125a737d05a43e19e4baacec7b51703a3e",
+    "ACS_Examples_Builder/examples/r/02_time_series/stacked_area.R": "0a75272fb293250a1a975880469916e4ebc6efce0c3a53e701a8c11995846223",
+    "ACS_Examples_Builder/examples/r/03_components/nested_categories.R": "e7dff0a1bfd3ca44847eb16eb4e70f15d1b08f1b73561f026b3be17c6feb37f0",
+    "ACS_Examples_Builder/examples/r/03_components/population_pyramid.R": "6e9f02c411e1e14bbc464aa3758137d56fbfa04107c90c257960603e90d61637",
+    "ACS_Examples_Builder/examples/r/03_components/uncertainty.R": "a471659afd6573fbf5a34e226de8e6bd7d7f0cef8b1603a3e47224021fbc3390",
+    "ACS_Examples_Builder/examples/r/04_distributions/boxplot.R": "0072ec6e47caa6903be85e2ea2a857fc9f90fffc3821242d64ebd33d30a6724c",
+    "ACS_Examples_Builder/examples/r/04_distributions/histogram.R": "82c8d11c2893cec97d1b0724ecfcfc624b2b02e443fc11d4a9268b791b04217f",
+    "ACS_Examples_Builder/examples/r/common/toolkit.R": "ee60a2304d0b0abd52cd8e2e774f69f596b6fd7fe33ef4de3fa1ff7d8eb268b0",
+    "ACS_Examples_Builder/examples/r/data/area_chart.csv": "703219a655f5378833b9936592d63e7bb7fbbaaca092cf0d2bf20871ccd7169d",
+    "ACS_Examples_Builder/examples/r/data/line_graph.csv": "175e9179c3896b93d6befad520bfe577b6f700e14f7a500d444bc7db86219d7f",
+    "ACS_Examples_Builder/examples/r/data/nested_categories.csv": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31",
+    "ACS_Examples_Builder/examples/r/data/population_pyramid.csv": "f0fb2be8a6cd7425481b1f8c4dc0234c5eb8ab69ef73b5657c4a9bf11a1c2920",
+    "ACS_Examples_Builder/examples/r/data/provenance.json": "77c7e01ff286ca278d287147d0933d485f2427487c604c823a9d054d56d84ebc",
+    "ACS_Examples_Builder/examples/r/data/relationships.csv": "e1452b7cfe8851c88a140bfaee10b4b913f04e080159d5a0e3b30396ca826264",
+    "ACS_Examples_Builder/examples/r/data/stacked_area.csv": "6135dd112b179527a5764bc840d54fe03dd7bc4740b4d714c535f82207648a11",
+    "ACS_Examples_Builder/examples/r/data/uncertainty.csv": "5e37e4351611eab1eef7149e31fca8c148777182edce0008a860afc35c74893f",
+    "ACS_Examples_Builder/examples/r/run_all.R": "cbdcf63d6c382d4b522d237960077f65ab2134cfeaf3c9602e18cc1ec23c42a5",
+    "assets/examples/boxplot/boxplot_county_data.csv": "0fe01696ebade1bbe3f4509a12b5be21c590b0e7826e535c00707b3f0a512933",
+    "review/r_example_contracts.json": "7359f254b951552751d42e9fc2f5ab6dfb2e4d47a9c360e64175b060c7b8d0e9",
+    "review/verify_histogram_r.py": "dbc1b87d8e10b47d00783ea9855b54a2f44bfcf0df71397f6e6fe997ac4450bc",
+    "review/verify_r_toolkit.py": "2091dce82556577ae9e2b6703aa93bf516dc68ce78aa57fbc5a40fd284305e28"
+  },
+  "limits": [
+    "Executed CSV and data.frame routes; no R API/Excel implementation or fresh authenticated Census API run.",
+    "Inputs include the official B01001 bulk extract and supplied saved exports; see data/provenance.json.",
+    "Computational and file checks do not establish independent participant success, full Section 508 conformance, deployment, or sponsor acceptance."
+  ]
+}

@@ -156,7 +156,7 @@ def save_outputs(df, out, states):
               'python':platform.python_version(),'pandas':pd.__version__,
               'matplotlib':matplotlib.__version__,'checks':checks,
               'manual_accessibility_verification':'NOT PERFORMED',
-              'live_census_api_execution':'requires analyst run'}
+              'live_census_api_execution':'not recorded; use run() for input provenance'}
     (out/'scatter_plot_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return checks
 
@@ -242,6 +242,8 @@ def run(*, source='csv', input_file=None, dataframe=None, states=None,
                      'input_mode': source,
                      'source_file': str(Path(input_file).name) if input_file else None,
                      'api_used': source == 'api',
+                     'live_census_api_execution': ('completed in this execution' if source == 'api'
+                                                   else 'not requested (local input)'),
                      'user_provided_data': source != 'api',
                      'input_schema': 'Census raw or normalized',
                      'manual_accessibility_verification': 'NOT PERFORMED'})

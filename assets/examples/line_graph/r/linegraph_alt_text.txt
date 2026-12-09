@@ -1,0 +1,1 @@
+Median household income by state in 2024 dollars. Separate ACS 1-Year releases use the same adjacent-year R-CPI-U-RS comparison multipliers as Python. Missing values and skipped releases break the line. The table retains original and converted estimates/MOEs; no significance test is performed.

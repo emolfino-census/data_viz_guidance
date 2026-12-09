@@ -2,7 +2,7 @@ name: Validate ten-page ACS toolkit
 
 on:
   push:
-    branches: ["maya-toolkit-week7-readiness"]
+    branches: ["maya-toolkit-week7-readiness", "maya-week8-final-handoff"]
   pull_request:
     paths:
       - "ACS_Examples_Builder/**"
@@ -18,6 +18,59 @@ permissions:
   contents: read
 
 jobs:
+  histogram-r-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: false
+      - name: Record R version
+        run: Rscript --version
+      - name: Install Histogram Python dependencies
+        run: python -m pip install -r ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
+      - name: Execute and compare Python and R Histograms
+        run: python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
+      - name: Retain Histogram parity evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: histogram-r-parity-${{ github.run_id }}
+          path: toolkit_runs/histogram_r_validation/
+          if-no-files-found: warn
+          retention-days: 30
+
+  toolkit-r-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: false
+      - name: Record R and Python versions
+        run: |
+          Rscript --version
+          python --version
+      - name: Install comparison dependencies
+        run: python -m pip install -r ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
+      - name: Execute and compare the other nine Python and R examples
+        run: python review/verify_r_toolkit.py --output-root toolkit_runs/r_toolkit_validation
+      - name: Replay all ten saved-data R examples
+        run: Rscript ACS_Examples_Builder/examples/r/run_all.R --output-root toolkit_runs/r_all
+      - name: Retain R toolkit execution and parity evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: toolkit-r-parity-${{ github.run_id }}
+          path: toolkit_runs/
+          if-no-files-found: warn
+          retention-days: 30
+
   saved-data-and-code:
     runs-on: ubuntu-latest
     steps:
@@ -34,6 +87,16 @@ jobs:
         run: python review/check_supplied_acs_data.py
       - name: Check complete nested exports and invalid-input handling
         run: python -m unittest discover -s review/tests -p "test_*.py"
+      - name: Replay corrected layouts and execution metadata
+        run: python review/replay_output_review.py --output-root toolkit_runs/output_review
+      - name: Retain generated-output retest evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: generated-output-review-${{ github.run_id }}
+          path: toolkit_runs/output_review/
+          if-no-files-found: warn
+          retention-days: 30
 
   site-build:
     runs-on: ubuntu-latest

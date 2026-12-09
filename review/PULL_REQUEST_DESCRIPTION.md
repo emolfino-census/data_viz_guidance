@@ -1,25 +1,42 @@
-# Sponsor pull request submission
+# Sponsor pull request #17
 
-Creating the sponsor pull request through the connected app returned GitHub HTTP 403 (resource not accessible by integration). The changes are committed to Maya's fork. Open the comparison below while signed into GitHub and create a **draft pull request** for sponsor review.
+[Open PR #17](https://github.com/emolfino-census/data_viz_guidance/pull/17)
 
-[Open sponsor comparison](https://github.com/emolfino-census/data_viz_guidance/compare/main...MJacksDON:maya-toolkit-week7-readiness?expand=1)
+Base: `emolfino-census/data_viz_guidance:main`. Head: `MJacksDON/data_viz_guidance:maya-week8-final-handoff`.
 
-- Base repository: `emolfino-census/data_viz_guidance`
-- Base branch: `main`
-- Head repository: `MJacksDON/data_viz_guidance`
-- Compare branch: `maya-toolkit-week7-readiness`
-- Title: **Document and validate reproduction across the ten ACS guidance pages**
+The PR is already submitted. Use the existing PR for review; do not create another PR for these branch updates.
 
-## Description to copy
+## Current description
 
-Developers following the ten ACS guidance pages now get page-specific run commands and a shared guide with working directories, inputs, expected outputs, and review limits. Corrects stale README paths and references to unbundled files, requires each runner job's expected PNG outputs, and preserves raw B03002/DP03 counts in new Nested Categories exports.
+## Contribution
 
-Validation: [Actions run 46556820110](https://github.com/MJacksDON/data_viz_guidance/actions/runs/46556820110) passed Python compilation, ten page/reference and CLI-startup checks, all 16 existing saved-data checks, two category export/replay and invalid-input tests, and the Jekyll build. Follow-up validation on the branch also checks generated page and delivery-link existence.
+This contribution helps analysts and developers move from the Census Data Visualization Guidance website to a reproducible ACS example: choose a chart, follow the guidance, run the matching code, and check the result.
 
-Remaining: regenerate and review the older published Nested Categories export/table; independently rerun all ten API jobs; complete rendered-page and assistive-technology review; resolve required R coverage and maintainer tasks. Histogram and Uncertainty interactions remain separate enhancements.
+It connects the ten assigned guidance pages with Python and R examples, supporting data and tables, execution instructions, and validation records. Original illustrations and saved website figures remain available; generator corrections and their outputs are documented separately.
 
-## Review evidence
+## Start the review
 
-The initial validated implementation commit is `106341ccf9f6cdc20df81878646a4fe3a8af3d1b`. Subsequent documentation and built-link checks are recorded in this branch's [Actions history](https://github.com/MJacksDON/data_viz_guidance/actions?query=branch%3Amaya-toolkit-week7-readiness). Use the latest completed run and accepted commit in the final handoff.
+1. [Census visualization guidance website](https://emolfino-census.github.io/data_viz_guidance/) — current sponsor baseline.
+2. [Toolkit delivery and review package](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/DELIVERY_PACKAGE.md) — proposed guidance, source/data download, code, evidence, and continuation roadmap.
+3. [Guided demonstration instructions](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) — prepared walkthrough and optional live Histogram rerun.
+4. [Open the guided notebook in Colab](https://colab.research.google.com/github/MJacksDON/data_viz_guidance/blob/3e94cba04a17f1433588cfff838709224d3ad352/review/demo/Census_Polished_Demo.ipynb).
 
-A pushed branch is not a submitted or merged sponsor pull request. Record the actual PR number, URL, review decision, and merged commit after submission and review.
+## Validation and versions
+
+- Historical correction/implementation evidence: `38ba6f544876217705d201ee3f8a0e5d28c74bd4`, linked from the delivery index.
+- Guided-demo analytical code/data: `f1bebfbee484bf35100a82a25cb0ebbffe5e5f2e`.
+- Guided notebook wrapper: `3e94cba04a17f1433588cfff838709224d3ad352`; [validation run 48078361032](https://github.com/MJacksDON/data_viz_guidance/actions/runs/48078361032) completed successfully for that commit.
+- Recorded comparisons include 19 Histogram check groups and 71 groups for the other nine examples. These are technical checks, not participant counts.
+- Later documentation changes have their own [branch checks](https://github.com/MJacksDON/data_viz_guidance/actions?query=branch%3Amaya-week8-final-handoff); older passes do not validate a later commit.
+
+The Histogram uses 2020–2024 ACS 5-Year B19013 county estimates. The Uncertainty example uses separate 2024 ACS 1-Year state estimates and published 90% margins of error. The demo keeps these products and geographies distinct.
+
+## Review boundaries and requested feedback
+
+R reproduces saved CSV/data.frame inputs; R API/Excel acquisition is outside this implementation. The prepared viewer is a presentation aid, and the optional notebook rerun is separate from deployed website functionality.
+
+Human source/method review, rendered-page accessibility evaluation, an unfamiliar-user task session, and sponsor acceptance/publication remain separate activities. Automated checks do not establish Section 508 conformance or independent user success.
+
+Please review the reproduction instructions, proposed page changes, correction evidence, and next-cohort priorities. The narrated presentation and cumulative academic report are companion materials shared separately with authorized course and sponsor recipients; they are not bundled as public recordings in this repository.
+
+Earlier guidance and readiness contributions were merged through PRs #11 and #15. This PR requests review of the current proposed additions; it does not claim they are already published.

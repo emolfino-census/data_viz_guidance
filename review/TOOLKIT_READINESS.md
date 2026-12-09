@@ -6,7 +6,57 @@ permalink: toolkit-readiness.html
 
 # Ten-page toolkit readiness and handoff
 
-## Version and scope
+## Current integration status
+
+The initial ten-page contribution was merged into the sponsor repository
+through PR #11. The Week 7 readiness improvements were subsequently
+merged through PR #15.
+
+Earlier execution results below describe the versions and environments
+identified in those records. At implementation commit
+`8eb3762d90b6d7b9a1a28ed9be79936c860759dc`,
+[fork run 47875861841](https://github.com/MJacksDON/data_viz_guidance/actions/runs/47875861841)
+and [sponsor PR run 47875883587](https://github.com/emolfino-census/data_viz_guidance/actions/runs/47875883587)
+passed all four jobs: `toolkit-r-parity`, `histogram-r-parity`,
+`saved-data-and-code`, and `site-build`. The fork run tests the submitted
+head directly; the sponsor run tests a temporary PR merge checkout.
+For a later documentation commit, read its actual workflow result rather
+than assigning these earlier passes to it. Sponsor acceptance and website
+publication remain separate from validation.
+
+Remaining acceptance work includes independent reproduction, rendered
+accessibility testing, review of the delivered R scope, and review
+of refreshed outputs.
+
+The December 7 [generated-output follow-up](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/GENERATED_OUTPUT_REVIEW.md) corrects and retests the four recorded generator layout findings and stale Bubble/Scatter execution wording. It preserves the supplied analytical values and original execution records. These AI-assisted checks do not record human author approval or close the remaining acceptance activities.
+
+## R coverage for all ten assigned pages
+
+PR #17's handoff branch now includes independently executable base-R counterparts
+for Histogram and the other nine assigned pages. The [ten-page R guide]({{ '/toolkit-r.html' | relative_url }})
+links all sources, saved Census inputs, commands, results, and the all-example
+runner. R supports CSV and data.frame input; R API/Excel acquisition is not
+implemented. Existing Python sources and published illustrations are retained.
+
+Local execution with R 4.5.0 and Python 3.12.16 passed **71 check groups** for the
+nine additions and **19 Histogram check groups**. Both languages actually ran;
+checks compare analytical CSV values, shared manifest fields, and R HTML values,
+then exercise independent invariants and selected edge/error cases. All ten R
+jobs also execute together through the saved-data runner. See the
+[nine-example report]({{ '/review/evidence/r_toolkit/verification.json' | relative_url }})
+and [Histogram report]({{ '/review/evidence/histogram_r/verification.json' | relative_url }}).
+Local records identify the parent commit, uncommitted tree, source hashes, and
+runtime. The `toolkit-r-parity` and `histogram-r-parity` Actions jobs separately
+record results for their actual checked-out commit and retain generated outputs.
+
+The complete Nested Categories export is preserved as a new R replay input;
+Pyramid detailed age cells come from the official B01001 bulk table, with source
+hashes in the input provenance record. Saved-data comparisons do not establish
+fresh authenticated API retrieval, independent participant success, full
+Section 508 conformance, deployment, or sponsor acceptance. PR merge and site
+publication remain sponsor actions.
+
+## Historical foundation version and scope
 
 This follow-up starts from sponsor commit `1d863434f33b825ba02692e64f8bd2b9ac9ac2af`. Maya's initial ten-page contribution was merged in [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11), merge commit `5df855a2766f2af6838538b3865b163b86e733a0`. All ten assigned page blobs at the inspected sponsor baseline match the merged contribution. Newer shared site/team changes are retained by starting from sponsor main.
 
@@ -43,20 +93,22 @@ Thirteen fresh grouped arithmetic checks over the current GitHub CSV contents pa
 
 This evidence checks saved-file arithmetic. It does not execute the Python scripts, independently authenticate Census values, verify the source inflation factors, or demonstrate participant understanding. See [TOOLKIT_SOURCE_AUDIT.json](TOOLKIT_SOURCE_AUDIT.json) for the source blob identities and check names. The existing 16-check Python verifier is retained for actual execution in CI or the maintainer environment.
 
-## Executed validation
+## Historical Week 7 executed validation
 
 [Actions run 46556820110](https://github.com/MJacksDON/data_viz_guidance/actions/runs/46556820110), implementation commit `106341ccf9f6cdc20df81878646a4fe3a8af3d1b`, passed Python compilation, ten-page references and CLI startup, all 16 existing saved-data checks, two Nested Categories export/replay and invalid-partition tests, and the Jekyll build. The branch adds generated-page/link checks as a follow-up; consult its latest Actions result. Automated replay does not establish independent human use, fresh API retrieval, or accessibility conformance.
 
-The sponsor PR creation attempt returned GitHub HTTP 403. [Submission text and the comparison link](PULL_REQUEST_DESCRIPTION.md) are prepared; sponsor PR submission remains pending.
+An earlier submission attempt returned GitHub HTTP 403. The Week 7 readiness contribution was subsequently submitted and
+merged through [PR #15](https://github.com/emolfino-census/data_viz_guidance/pull/15).
+The earlier submission blocker is resolved.
 
 ## Priority acceptance work
 
 | Priority | Item | Required completion evidence |
 |---|---|---|
-| 1 | Regenerate Nested Categories raw counts | A fresh export with complete raw fields; partition, denominator, and overlap checks; reviewed figure/table agreement before replacing published assets |
+| 1 | Review Nested Categories raw-count replay | Complete supplied raw export and Python/R partition, denominator, and overlap checks are delivered; review figure/table agreement and refresh provenance before replacing original published assets |
 | 1 | Independently run all ten assigned jobs | Actual environment and commit, ten-job status/logs, failures, review and corrections; API key excluded |
 | 1 | Review all ten rendered pages | Figures, meaningful alternatives, tables/downloads, source period/units, noncolor distinctions, contrast, zoom/reflow and screen-reader findings; keyboard checks where applicable |
-| 1 | Resolve required R coverage | Sponsor decision, required scripts, actual execution and numerical comparison; other contributors' R files do not establish parity for these examples |
+| 1 | Review delivered R scope | Ten CSV/data.frame implementations with executed parity evidence; confirm whether sponsor needs additional API/Excel acquisition routes |
 | 2 | Observe maintainer use | Locate guidance, retrieve matching data/source definitions, run and check one example; record attempts, assistance and outcomes |
 | 2 | Close sponsor comments | Actual PR decision, accepted commit, remaining issue owners and handoff responsibilities |
 | Later bounded enhancement | Histogram/Uncertainty interaction integration | Separate reviewed component, full-site behavior and accessibility evidence before claiming deployment |

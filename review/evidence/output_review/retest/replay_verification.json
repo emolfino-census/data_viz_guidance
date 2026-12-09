@@ -1,0 +1,91 @@
+{
+  "timestamp_utc": "2026-12-07T20:50:12.589642+00:00",
+  "review_type": "AI-assisted saved-data correction and retest; no human approval implied",
+  "parent_commit": "a87d9490c0d0d13489ea6f266c4ae93102810ff9",
+  "worktree_dirty": true,
+  "python": "3.12.16",
+  "pandas": "2.2.3",
+  "original_run_id": "validation_20261201_034300_389013_UTC",
+  "original_execution_status": "generated_unreviewed (preserved)",
+  "api_requests_made": false,
+  "jobs": [
+    {
+      "job": "bubble_chart",
+      "input": "review/evidence/output_review/inputs/bubble_chart_data.csv",
+      "input_sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322",
+      "source": "01_bubble_scatter/bubble_chart.py",
+      "source_sha256": "843a4d3714efe2421c00a5ec34aefe2700a578d9ce5ed16078ae4449d57c0b5d",
+      "analytical_values_unchanged": true,
+      "local_execution_metadata_consistent": true,
+      "output_hashes": {
+        "bubble_chart.png": "55a8bad15c943dc68dd0e344fe899382a7278a2847e1c70685fa71eb03e872ea",
+        "bubble_chart.svg": "762aef7f951f39acdd3165ffac2263e9179582c84e32fb3bbc5ca09cc3b75630",
+        "bubble_chart_alt_text_draft.txt": "a9e80c46cd73638e38622befc8833a7b07cb3bcba2378f9cc6c1309db6d6fafd",
+        "bubble_chart_data.csv": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322",
+        "bubble_chart_manifest.json": "9e6be04aa2c6dbad6c7912cc63dfa4e58f819005f4b6e9787d19ec082e71a91e",
+        "bubble_chart_table.html": "527e35ca05bc12d652dcf0b6b5d415e9735aa5f2e332e52051cc0cce8de1e7d6"
+      }
+    },
+    {
+      "job": "scatter_plot",
+      "input": "review/evidence/output_review/inputs/scatter_plot_data.csv",
+      "input_sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322",
+      "source": "01_bubble_scatter/scatter_plot.py",
+      "source_sha256": "35c954b3717164f646226be31e3d1a13c4692ce184dcf73c550ecdc5dd2a8831",
+      "analytical_values_unchanged": true,
+      "local_execution_metadata_consistent": true,
+      "output_hashes": {
+        "scatter_plot.png": "c2a7c0859e22388a1052d3c378cb61baa89663313435f0c91a92bd82f40d4239",
+        "scatter_plot.svg": "d7fbc64fa65ca7291358b48367573ec1e5c5e7ffcca89723a8408ca9216e23c7",
+        "scatter_plot_alt_text_draft.txt": "fc2a592f1268d71b0c949d5fd2626371425be250e20785a391e6fafaaef7cedb",
+        "scatter_plot_data.csv": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322",
+        "scatter_plot_manifest.json": "aa6f6b8724479b3ae276bf9c39a1537ee116bcfbe99507909e4a104bfdd3d994",
+        "scatter_plot_table.html": "127965c6fcaa06c1f4d488e55d61f714c8bb3e24200e91d822304ad268c148aa"
+      }
+    },
+    {
+      "job": "nested_categories",
+      "input": "review/evidence/output_review/inputs/nested_categories_acs.csv",
+      "input_sha256": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31",
+      "source": "03_components/nested_categories.py",
+      "source_sha256": "9af6bdeb0ac0d7864852dbe6aa7e74881398a163d26df0d1e8fdf50ff8bc8d2c",
+      "analytical_values_unchanged": true,
+      "local_execution_metadata_consistent": null,
+      "output_hashes": {
+        "nested_b03002.png": "5cf87c3c12bc4008cd288fcbaf5b1f5e1103f4aad63e03545682a71164cf9481",
+        "nested_b03002.svg": "540ac2726d4fce4a414d8ff6157f5b4a01e68811298e2219142c928f42eb136a",
+        "nested_categories_acs.csv": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31",
+        "nested_categories_acs.html": "7a9cd5038764fed6f0c591ff022d66fd187b3f25967012c50d38d7a54832cf0b",
+        "nested_categories_acs_alt_text_draft.txt": "09bc451f6a730fa62d4dd450ed1fda725c39c83ec9a18069a5e1050088a1a732",
+        "nested_categories_acs_manifest.json": "17a1242b41fd7a53e8bf488325d6a7a47c1822e89d3ecb3e9902260b5e3c7fc6",
+        "nested_dp03.png": "7d239766832b3aae6da6123189afb414e4e599430cc80433773e0f0e89a9e17f",
+        "nested_dp03.svg": "4bbdda0b469909dbf56b41ce7b01142bcbb6c56daa5fd9fbfa7ef5bc6c37c5c4"
+      }
+    },
+    {
+      "job": "stacked_area",
+      "input": "review/evidence/output_review/inputs/stacked_area_acs_data.csv",
+      "input_sha256": "68847dd2adccca05eb41dd62b6b6fd41bfa04ae3e76666cbe801d6c7683b2643",
+      "source": "02_time_series/stacked_area.py",
+      "source_sha256": "b15f5f74ab19ed2798d4a8ce3eda8e63cfaa15f00d4f8c850df11d7e2b0673ee",
+      "analytical_values_unchanged": true,
+      "local_execution_metadata_consistent": null,
+      "output_hashes": {
+        "execution_manifest.json": "415f37799a55ab33499b756679f6131b5c6564e99e1ed5e0aa931070396b9d00",
+        "stacked_area_acs_data.csv": "b09a1eaee0f123444daac1c13e7e6b1d2207986b74dbe3bd5a279dca9164e2e2",
+        "stacked_area_data_table.html": "3f9a9cbd142f3ba595cea25435b493fcc0ac9f9090d8ce2206c21c77bd24e857",
+        "stacked_area_florida.png": "a2b21465eb1fa8ca165ba52b7de83c584b9cf9ecc46593ba8e675aad24436160",
+        "stacked_area_florida.svg": "b70741bd8b8133b449a17a58283559e96e0709b72b93c39f41f9fed4cd970d17",
+        "stacked_area_florida_alt.txt": "8086f0127a786bd1fb9833bc1791c9d51c64a92b8cddca8cdb9ed43208226dfa",
+        "stacked_area_georgia.png": "cae5189ae8a6170707f634cb453f30f663e21b651a2bd8b8cd115ccd2bfc7fc1",
+        "stacked_area_georgia.svg": "be4e9135937d8af24936ea07ccc4760d270b0c14249c94eab10fa3ed73b07de5",
+        "stacked_area_georgia_alt.txt": "1eb59f9f264ea573a002a8cc1d228037f7feb56dbecd804a0a6b2b3ea809b8a5"
+      }
+    }
+  ],
+  "limitations": [
+    "No independent participant or human author review is claimed.",
+    "Full rendered-site accessibility, source audit and sponsor acceptance remain pending.",
+    "The replay does not replace historical outputs or publish new website assets."
+  ]
+}

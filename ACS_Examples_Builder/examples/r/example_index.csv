@@ -1,0 +1,11 @@
+chart,r,input,states,years,mode
+area_chart,ACS_Examples_Builder/examples/r/02_time_series/area_chart.R,ACS_Examples_Builder/examples/r/data/area_chart.csv,Florida;Georgia;Virginia,2021;2022;2023;2024,
+boxplot,ACS_Examples_Builder/examples/r/04_distributions/boxplot.R,assets/examples/boxplot/boxplot_county_data.csv,Florida;Georgia;Texas;Virginia,,
+bubble_chart,ACS_Examples_Builder/examples/r/01_bubble_scatter/bubble_chart.R,ACS_Examples_Builder/examples/r/data/relationships.csv,Florida;Georgia;Texas;Virginia,,
+line_graph,ACS_Examples_Builder/examples/r/02_time_series/line_graph.R,ACS_Examples_Builder/examples/r/data/line_graph.csv,Florida;Georgia;Texas;Virginia,2021;2022;2023;2024,
+population_pyramid,ACS_Examples_Builder/examples/r/03_components/population_pyramid.R,ACS_Examples_Builder/examples/r/data/population_pyramid.csv,Florida;Georgia,,percent
+scatter_plot,ACS_Examples_Builder/examples/r/01_bubble_scatter/scatter_plot.R,ACS_Examples_Builder/examples/r/data/relationships.csv,Florida;Georgia;Texas;Virginia,,
+stacked_area,ACS_Examples_Builder/examples/r/02_time_series/stacked_area.R,ACS_Examples_Builder/examples/r/data/stacked_area.csv,Florida;Georgia,2021;2022;2023;2024,
+uncertainty,ACS_Examples_Builder/examples/r/03_components/uncertainty.R,ACS_Examples_Builder/examples/r/data/uncertainty.csv,Florida;Georgia;Texas;Virginia,,
+nested_categories,ACS_Examples_Builder/examples/r/03_components/nested_categories.R,ACS_Examples_Builder/examples/r/data/nested_categories.csv,Florida;Georgia,,
+histogram,ACS_Examples_Builder/examples/r/04_distributions/histogram.R,assets/examples/histogram/histogram_county_data.csv,Florida;Georgia;Virginia,,

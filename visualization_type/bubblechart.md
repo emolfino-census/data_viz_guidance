@@ -169,7 +169,19 @@ Inspect `toolkit_runs/bubble_chart/outputs/bubble_chart/` and `execution_status.
 
 ### 8.3 R
 
-The analytical definitions and output checks on this page also specify the requirements for an R counterpart. A verified R implementation is not bundled in this combined package. Retain R execution and Python/R agreement as outstanding validation tasks; do not describe them as completed.
+The [R Bubble Chart implementation]({{ '/ACS_Examples_Builder/examples/r/01_bubble_scatter/bubble_chart.R' | relative_url }}) runs independently of Python on the same saved Census inputs and analytical definitions. It writes matching output filenames in its selected folder: PNG/SVG figures, CSV data, an HTML table, a draft description, and a manifest. Keep the complete repository, including the shared R helpers.
+
+From the repository root, with R installed:
+
+```bash
+Rscript ACS_Examples_Builder/examples/r/01_bubble_scatter/bubble_chart.R --source csv --input ACS_Examples_Builder/examples/r/data/relationships.csv --states Florida,Georgia,Texas,Virginia --out toolkit_runs/r_bubble_chart
+```
+
+Use the [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}) for dependencies, input schemas, data.frame examples, and the all-example runner. Inspect the [saved R figure]({{ '/assets/examples/bubble_chart/r/bubble_chart.png' | relative_url }}), [R data table]({{ '/assets/examples/bubble_chart/r/bubble_chart_table.html' | relative_url }}), and [R CSV]({{ '/assets/examples/bubble_chart/r/bubble_chart_data.csv' | relative_url }}). These are additional R results; the existing Python illustrations remain available.
+
+`review/verify_r_toolkit.py` executes Python and R, compares CSV values and shared manifest fields, and checks the R HTML values and invalid-input behavior. The recorded local run passed 71 check groups across these nine examples; Histogram has a separate 19-group verifier. Read the actual `toolkit-r-parity` Actions result for the checked-out commit. Figure styling and runtime metadata may differ.
+
+R supports saved CSV and R data.frame inputs. R API/Excel acquisition is not implemented. Fresh retrieval, independent user reproduction, full Section 508 evaluation, and sponsor acceptance remain separate activities.
 
 ### 8.4 Reproducibility and Adaptation
 

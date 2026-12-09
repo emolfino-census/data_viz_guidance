@@ -9,6 +9,7 @@ import json
 import os
 import platform
 from pathlib import Path
+from matplotlib.ticker import StrMethodFormatter
 
 import matplotlib
 matplotlib.use('Agg')
@@ -86,7 +87,8 @@ def prepare(data, states):
 
 
 def draw_chart(frame, out):
-    fig, ax = plt.subplots(figsize=(10.5, 7.3))
+    fig = plt.figure(figsize=(11.5, 7.8))
+    ax = fig.add_axes([.10, .23, .62, .60])
     values = frame.sort_values('total_population', ascending=False)
     population = values['total_population'].to_numpy(float)
     # Matplotlib scatter s=MARKER AREA in points^2. Thus s is LINEAR in population.
@@ -99,23 +101,31 @@ def draw_chart(frame, out):
                     xytext=(5, 5),textcoords='offset points',fontsize=9,color='#162c3c')
     ax.set(xlabel='Median household income (2024 dollars)',
            ylabel='People below poverty threshold (% of poverty-status universe)',
-           title='State median household income, poverty percentage, and population (2024 ACS)')
+           title='')
+    ax.xaxis.set_major_formatter(StrMethodFormatter('${x:,.0f}'))
+    fig.suptitle('State median household income, poverty percentage,\nand population — 2024 ACS 1-Year', y=.96)
     ax.grid(alpha=.23, linestyle=':')
     ax.set_axisbelow(True)
     ax.set_xlim(left=max(0, values['median_household_income_usd'].min()*.86))
     ax.set_ylim(bottom=0, top=max(1, values['poverty_percent'].max()*1.27))
     # A quantitative size key based on the same marker-area mapping.
-    sizes = [5_000_000, 15_000_000, 30_000_000]
-    for size in sizes:
-        ax.scatter([], [], s=size / population.max() * max_marker_area,
+    sizes = ([5_000_000, 15_000_000, 30_000_000] if population.max() >= 30_000_000
+             else [population.max()/4, population.max()/2, population.max()])
+    # A separate size-key panel prevents marker overlap and covers no data marks.
+    key_ax = fig.add_axes([.77, .30, .22, .43])
+    key_ax.set(xlim=(0, 1), ylim=(0, 1))
+    key_ax.axis('off')
+    key_ax.set_title('Bubble area represents\ntotal population', fontsize=10, pad=16)
+    for size, y in zip(sizes, [.82, .50, .18]):
+        key_ax.scatter([.14], [y], s=size / population.max() * max_marker_area,
                    facecolor='#b9d8e7',edgecolor='#173c59',alpha=.75,
-                   label=f'{size/1_000_000:g} million people')
-    ax.legend(title='Bubble area represents total population', loc='upper right',
-              frameon=True, labelspacing=1.3, borderpad=1)
-    fig.text(.5, .012,'2024 ACS 1-year B19013, B17001, B01003. Poverty percentage is a derived point estimate; '
-             'see accompanying table for published estimate MOEs. Correlation is not causation.',
-             ha='center',fontsize=8,wrap=True)
-    fig.tight_layout(rect=[0,.05,1,1])
+                   clip_on=False)
+        key_ax.text(.38, y, f'{size/1_000_000:.3g} million people', va='center', fontsize=9)
+    fig.text(.10, .055,
+             'Source: U.S. Census Bureau, 2024 ACS 1-Year, B19013, B17001 and B01003.\n'
+             'Poverty percentage is a derived point estimate; published income/count MOEs are in the table.\n'
+             'Bubble area is proportional to population. No ratio MOE is calculated; correlation is not causation.',
+             fontsize=9)
     fig.savefig(out/'bubble_chart.png', dpi=180, bbox_inches='tight')
     fig.savefig(out/'bubble_chart.svg', bbox_inches='tight')
     plt.close(fig)
@@ -161,7 +171,7 @@ def save_outputs(df, out, states):
               'python':platform.python_version(),'pandas':pd.__version__,
               'matplotlib':matplotlib.__version__,'checks':checks,
               'manual_accessibility_verification':'NOT PERFORMED',
-              'live_census_api_execution':'requires analyst run'}
+              'live_census_api_execution':'not recorded; use run() for input provenance'}
     (out/'bubble_chart_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return checks
 
@@ -247,6 +257,8 @@ def run(*, source='csv', input_file=None, dataframe=None, states=None,
                      'input_mode': source,
                      'source_file': str(Path(input_file).name) if input_file else None,
                      'api_used': source == 'api',
+                     'live_census_api_execution': ('completed in this execution' if source == 'api'
+                                                   else 'not requested (local input)'),
                      'user_provided_data': source != 'api',
                      'input_schema': 'Census raw or normalized',
                      'manual_accessibility_verification': 'NOT PERFORMED'})

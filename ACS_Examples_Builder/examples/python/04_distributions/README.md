@@ -40,4 +40,13 @@ Choose `--source api` and omit the input filename. Supply your own `CENSUS_API_K
 - The 2024 ACS 5-Year release represents 2020–2024, expressed in 2024 dollars.
 - Generated tables and alt text are drafts requiring rendered-page accessibility review.
 
-The earlier per-chart notebook paths and `internal/run_offline_tests.py` are not bundled in this directory. Use the repository-level notebook or the documented checks in [TOOLKIT_READINESS.md](../../../../review/TOOLKIT_READINESS.md). Independent reproduction, R parity, and Section 508 conformance remain separate review tasks.
+The earlier per-chart notebook paths and `internal/run_offline_tests.py` are not bundled in this directory. Use the repository-level notebook or the documented checks in [TOOLKIT_READINESS.md](../../../../review/TOOLKIT_READINESS.md). Executed Python/R parity is recorded separately from independent participant reproduction and Section 508 evaluation; see the [ten-page R guide](../../r/README.md).
+
+## Matching R Histogram
+
+The R counterpart and its input/output contract are documented in
+[the R guide](../../r/04_distributions/README.md). It uses the same saved county
+CSV and parameters. From the repository root, run
+`python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation`
+with Rscript installed to execute both languages and compare the results.
+Boxplot now also has a verified saved-CSV/data.frame R counterpart. The [ten-page R guide](../../r/README.md) links its source, input, outputs, and separate verifier.

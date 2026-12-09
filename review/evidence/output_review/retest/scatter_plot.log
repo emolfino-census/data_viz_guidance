@@ -1,0 +1,1 @@
+Created outputs in /workspace/scratch/ff63353393c4/week8_output_review/final_retest/scatter_plot from csv; checks: {'required_state_rows': True, 'one_row_per_state': True, 'nonnegative_population': True, 'valid_poverty_fraction': True, 'uniform_point_size': True, 'moe_for_derived_ratio_claimed': False}

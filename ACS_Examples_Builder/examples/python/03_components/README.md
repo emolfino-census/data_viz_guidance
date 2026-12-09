@@ -32,4 +32,4 @@ A `run(...)` function is available in each script. For API retrieval, use `--sou
 - **Population Pyramid:** age/sex groups must reconcile to total population; percentages of both sexes together sum to 100%. Published sex categories describe the source table's definitions.
 - Generated figures, tables, and text require statistical and accessibility review.
 
-Per-chart notebooks are not bundled in this folder. The repository-level [RUN_ALL_ACS_EXAMPLES.ipynb](../../../RUN_ALL_ACS_EXAMPLES.ipynb) runs the packaged API workflow. R counterparts and Python/R agreement for these examples remain to be verified. See the [readiness record](../../../../review/TOOLKIT_READINESS.md) for evidence and outstanding work.
+Per-chart notebooks are not bundled in this folder. The repository-level [RUN_ALL_ACS_EXAMPLES.ipynb](../../../RUN_ALL_ACS_EXAMPLES.ipynb) runs the packaged API workflow. Saved-CSV/data.frame R counterparts and executed Python/R comparisons for all three examples are documented in the [ten-page R guide](../../r/README.md). See the [readiness record](../../../../review/TOOLKIT_READINESS.md) for evidence and outstanding work.

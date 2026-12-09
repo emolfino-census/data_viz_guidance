@@ -32,7 +32,7 @@ def main():
         text = (ROOT / page["page"]).read_text(encoding="utf-8")
         permalink = re.search(r"^permalink:\s*(.+)$", text, re.M).group(1).strip().strip("'\"")
         outputs.append(SITE / permalink.lstrip("/"))
-    outputs += [SITE / "toolkit-reproduction.html", SITE / "toolkit-readiness.html"]
+    outputs += [SITE / "toolkit-reproduction.html", SITE / "toolkit-readiness.html", SITE / "histogram-r.html", SITE / "toolkit-r.html"]
     checked = 0
     problems = []
     for output in outputs:
@@ -56,7 +56,7 @@ def main():
             target = SITE / path.lstrip("/") if path.startswith("/") else output.parent / path
             selected = any(part in path for part in (
                 "assets/examples/", "visualization_type/assets/", "component/assets/",
-                "ACS_Examples_Builder/", "review/", "toolkit-reproduction", "toolkit-readiness"))
+                "ACS_Examples_Builder/", "review/", "toolkit-reproduction", "toolkit-readiness", "histogram-r", "toolkit-r"))
             if not selected:
                 continue
             checked += 1

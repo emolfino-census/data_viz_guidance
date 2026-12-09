@@ -1,0 +1,1 @@
+2024 ACS 1-Year B19013 county-independent state estimates with published 90% MOEs. Dots show estimates; each interval is estimate minus/plus MOE. A negative lower endpoint is retained, not silently clipped. Intervals alone do not establish significance.

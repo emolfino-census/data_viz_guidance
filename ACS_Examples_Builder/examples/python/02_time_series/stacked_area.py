@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import requests
 import argparse
+import math
 from common.data_input import yearly_frames, source_description
 
 STATES = {'Alabama':'01','Alaska':'02','Arizona':'04','Arkansas':'05','California':'06',
@@ -104,16 +105,22 @@ def draw_and_save(df, state, out):
     years=d.year.to_numpy(dtype=int)
     male=d.B01001_002E.to_numpy(dtype=float)/1e6
     female=d.B01001_026E.to_numpy(dtype=float)/1e6
-    fig,ax=plt.subplots(figsize=(9.5,5.8),layout='constrained')
+    fig,ax=plt.subplots(figsize=(10,6.5))
+    fig.subplots_adjust(left=.11,right=.97,top=.78,bottom=.24)
     ax.fill_between(years,0,male,color='#23607B',alpha=0.95,label='Male')
     ax.fill_between(years,male,male+female,color='#E2B26B',alpha=0.95,hatch='//',edgecolor='#71512C',linewidth=0.8,label='Female (hatched)')
     ax.plot(years,male+female,color='#252525',linewidth=1.7,label='Total population')
-    ax.set(xlabel='ACS 1-year release year',ylabel='Estimated population (millions)',title=f'{state}: population by sex, {years.min()}–{years.max()}')
-    ax.set_ylim(bottom=0)
+    ax.set(xlabel='ACS 1-year release year',ylabel='Estimated population (millions)')
+    fig.suptitle(f'{state}: population by sex — {years.min()}–{years.max()} ACS 1-Year',y=.96)
+    # Compare all selected states on the same zero-based population scale.
+    upper = math.ceil(df.B01001_001E.max()/1e6*1.05/5)*5
+    ax.set_ylim(0,upper)
     ax.set_xticks(years)
     ax.grid(axis='y',alpha=0.26)
-    ax.legend(loc='upper left',frameon=True)
-    fig.text(0.01,0.01,'Source: U.S. Census Bureau, ACS 1-Year B01001. Counts are estimates; see accompanying MOE table.',fontsize=8)
+    ax.legend(loc='lower left',bbox_to_anchor=(0,1.03),ncol=3,fontsize=10)
+    fig.text(.11,.06,'Source: U.S. Census Bureau, ACS 1-Year B01001. Counts are estimates; see the MOE table.\n'
+             f'All selected states use a common 0–{upper:g} million scale. Male + female estimates reconcile to total.\n'
+             'Published count MOEs are retained in the table; changes are not significance-tested.',fontsize=9)
     slug=state.lower().replace(' ','_')
     plt.rcParams['svg.fonttype']='none'
     fig.savefig(out/f'stacked_area_{slug}.png',dpi=170)

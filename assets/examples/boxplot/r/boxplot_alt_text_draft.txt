@@ -1,0 +1,1 @@
+County median household-income estimates, 2020 to 2024 ACS 5-Year. Boxes show type-7 25th and 75th percentiles; central lines show medians. Whiskers end at observed values within 1.5 IQR; circles show outlier counties. One county is one observation, not one household. Quartiles are not uncertainty intervals; source MOEs are retained in the table.

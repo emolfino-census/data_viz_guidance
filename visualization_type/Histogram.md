@@ -162,7 +162,23 @@ Inspect `toolkit_runs/histogram/outputs/histogram/` and `execution_status.csv`. 
 
 ### 8.3 R
 
-The analytical definitions and output checks on this page also specify the requirements for an R counterpart. A verified R implementation is not bundled in this combined package. Retain R execution and Python/R agreement as outstanding validation tasks; do not describe them as completed.
+The [R Histogram implementation]({{ '/ACS_Examples_Builder/examples/r/04_distributions/histogram.R' | relative_url }}) reads the same saved county CSV and applies the Python normalization, exclusions, bin edges, and endpoint rules. It produces the same eight output filenames in its own selected folder. Read the [R reproduction and verification guide]({{ '/histogram-r.html' | relative_url }}) for dependencies, input schemas, output contracts, and the exact scope of the checks.
+
+View the [saved R figure]({{ '/assets/examples/histogram/r/histogram_acs.png' | relative_url }}) and [matching R data tables]({{ '/assets/examples/histogram/r/histogram_data_table.html' | relative_url }}). These supplement the existing Python illustrations.
+
+From the repository root, with R installed:
+
+```bash
+Rscript ACS_Examples_Builder/examples/r/04_distributions/histogram.R --source csv --input-file assets/examples/histogram/histogram_county_data.csv --states Florida Georgia Virginia --year 2024 --bin-width 10000 --output-dir toolkit_runs/r_histogram
+```
+
+Compare both implementations using:
+
+```bash
+python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
+```
+
+The verifier executes Python and R for the saved 359 observations at three bin widths, compares the CSVs and shared manifest fields, and exercises boundary and invalid-input cases. Read the actual `histogram-r-parity` workflow result and retained `verification.json` before reporting a pass. R output styling may differ; the analytical values must agree. This R counterpart supports CSV and R data.frame input. The other nine verified R counterparts are documented in the [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}). R API/Excel acquisition, manual accessibility review, and sponsor acceptance remain separate.
 
 ### 8.4 Reproducibility and Adaptation
 

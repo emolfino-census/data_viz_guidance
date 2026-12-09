@@ -1,0 +1,5 @@
+"state","median_household_income_usd","income_moe_90_usd","poverty_universe","below_poverty_count","below_poverty_count_moe_90","total_population","poverty_percent","year","source_dataset"
+"Florida",77735,564,22898322,2758614,58688,23372215,12.047232107226,2024,"2024 ACS 1-year Detailed Tables"
+"Georgia",79991,633,10910197,1373284,36640,11180878,12.5871604334917,2024,"2024 ACS 1-year Detailed Tables"
+"Texas",79721,564,30642632,4108899,76334,31290831,13.4090929264823,2024,"2024 ACS 1-year Detailed Tables"
+"Virginia",92090,831,8570581,835556,26795,8811195,9.74911735855481,2024,"2024 ACS 1-year Detailed Tables"

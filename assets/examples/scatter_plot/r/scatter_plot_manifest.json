@@ -1,0 +1,39 @@
+{
+  "source": "analyst-provided dataset (metadata must be verified)",
+  "year": 2024,
+  "variables": [
+    "NAME",
+    "B19013_001E",
+    "B19013_001M",
+    "B17001_001E",
+    "B17001_002E",
+    "B17001_002M",
+    "B01003_001E"
+  ],
+  "states": [
+    "Florida",
+    "Georgia",
+    "Texas",
+    "Virginia"
+  ],
+  "point_estimate_definition": "100 * B17001_002E / B17001_001E",
+  "size_encoding": "constant marker size; no third variable encoded",
+  "moe_note": "No derived poverty percentage MOE computed; published count and income MOEs retained.",
+  "r": "R version 4.5.0 (2025-04-11)",
+  "checks": {
+    "required_state_rows": true,
+    "one_row_per_state": true,
+    "nonnegative_population": true,
+    "valid_poverty_fraction": true,
+    "uniform_point_size": true,
+    "moe_for_derived_ratio_claimed": false
+  },
+  "manual_accessibility_verification": "NOT PERFORMED",
+  "live_census_api_execution": "requires analyst run",
+  "input_mode": "csv",
+  "source_file": "relationships.csv",
+  "api_used": false,
+  "user_provided_data": true,
+  "input_schema": "Census raw or normalized",
+  "publication_metadata_note": "Runtime input/output paths are presented relative to the repository; analytical values are unchanged."
+}

@@ -1,0 +1,1 @@
+Small-multiple ACS 1-Year poverty count areas begin at zero and share one vertical scale. Panels are not additive. Published 90% MOEs and poverty universes accompany the counts; changes have not been significance-tested.

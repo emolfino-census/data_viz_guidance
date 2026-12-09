@@ -1,0 +1,26 @@
+{
+  "source": "U.S. Census Bureau ACS 1-Year Detailed Table B01001",
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "states": [
+    "Florida",
+    "Georgia"
+  ],
+  "categories": "male/female; exclusive, exhaustive partition of total",
+  "total_reconciliation": "passed",
+  "unit": "population count, millions for chart",
+  "api_key_saved": false,
+  "input_metadata": {
+    "input_mode": "csv",
+    "local_input": "ACS_Examples_Builder/examples/r/data/stacked_area.csv",
+    "credentials_saved": false,
+    "source_provenance": "Analyst-provided; verify metadata for local inputs"
+  },
+  "note": "All outputs require source and accessibility review before publication.",
+  "r": "R version 4.5.0 (2025-04-11)",
+  "publication_metadata_note": "Runtime input/output paths are presented relative to the repository; analytical values are unchanged."
+}

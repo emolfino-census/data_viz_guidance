@@ -1,0 +1,1 @@
+Bubble chart of 2024 ACS state income and poverty. The poverty percentage is 100 times the below-poverty count divided by its poverty-status universe. Bubble area is proportional to total population. State labels identify observations; the table retains published income and count MOEs. No MOE for the derived ratio, causal conclusion, or significance test is asserted.

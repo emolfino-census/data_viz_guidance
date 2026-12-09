@@ -1,0 +1,26 @@
+{
+  "visualization": "histogram",
+  "input_mode": "csv",
+  "input_file": "assets/examples/histogram/histogram_county_data.csv",
+  "source_metadata": "Analyst-provided local dataset; provenance must be verified",
+  "dataset_year": 2024,
+  "states": [
+    "Florida",
+    "Georgia",
+    "Virginia"
+  ],
+  "observation_unit": "county",
+  "metric": "county median household income estimate (not individual household income)",
+  "county_rows": 359,
+  "valid_county_rows": 359,
+  "excluded_count": 0,
+  "r": "R version 4.5.0 (2025-04-11)",
+  "timestamp_utc": "2026-12-07T17:00:44Z",
+  "api_key_saved": false,
+  "manual_section_508_verification": "not performed",
+  "bin_width_usd": 10000,
+  "bin_count_reconciled": true,
+  "common_bins_all_states": true,
+  "last_bin_right_endpoint_included": true,
+  "publication_metadata_note": "Runtime input/output paths are presented relative to the repository; analytical values are unchanged."
+}

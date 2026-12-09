@@ -1,0 +1,19 @@
+{
+  "source_mode": "csv",
+  "year": 2024,
+  "states": [
+    "Florida",
+    "Georgia",
+    "Texas",
+    "Virginia"
+  ],
+  "variables": [
+    "B19013_001E",
+    "B19013_001M"
+  ],
+  "confidence_level": "90%",
+  "api_key_saved": false,
+  "note": "Manual Section 508/WCAG testing required; statistical results require source review.",
+  "r": "R version 4.5.0 (2025-04-11)",
+  "publication_metadata_note": "Runtime input/output paths are presented relative to the repository; analytical values are unchanged."
+}

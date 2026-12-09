@@ -1,0 +1,201 @@
+{
+  "numerical_tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-08
+  },
+  "examples": [
+    {
+      "chart": "area_chart",
+      "python": "ACS_Examples_Builder/examples/python/02_time_series/area_chart.py",
+      "r": "ACS_Examples_Builder/examples/r/02_time_series/area_chart.R",
+      "input": "ACS_Examples_Builder/examples/r/data/area_chart.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/area_chart.csv",
+        "--states",
+        "Florida,Georgia,Virginia",
+        "--years",
+        "2021,2022,2023,2024"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "boxplot",
+      "python": "ACS_Examples_Builder/examples/python/04_distributions/boxplot.py",
+      "r": "ACS_Examples_Builder/examples/r/04_distributions/boxplot.R",
+      "input": "assets/examples/boxplot/boxplot_county_data.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "assets/examples/boxplot/boxplot_county_data.csv",
+        "--states",
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "output_flag": "--output-dir"
+    },
+    {
+      "chart": "bubble_chart",
+      "python": "ACS_Examples_Builder/examples/python/01_bubble_scatter/bubble_chart.py",
+      "r": "ACS_Examples_Builder/examples/r/01_bubble_scatter/bubble_chart.R",
+      "input": "ACS_Examples_Builder/examples/r/data/relationships.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input",
+        "ACS_Examples_Builder/examples/r/data/relationships.csv",
+        "--states",
+        "Florida,Georgia,Texas,Virginia"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "line_graph",
+      "python": "ACS_Examples_Builder/examples/python/02_time_series/line_graph.py",
+      "r": "ACS_Examples_Builder/examples/r/02_time_series/line_graph.R",
+      "input": "ACS_Examples_Builder/examples/r/data/line_graph.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/line_graph.csv",
+        "--states",
+        "Florida,Georgia,Texas,Virginia",
+        "--years",
+        "2021,2022,2023,2024"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "population_pyramid",
+      "python": "ACS_Examples_Builder/examples/python/03_components/population_pyramid.py",
+      "r": "ACS_Examples_Builder/examples/r/03_components/population_pyramid.R",
+      "input": "ACS_Examples_Builder/examples/r/data/population_pyramid.csv",
+      "states": [
+        "Florida",
+        "Georgia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/population_pyramid.csv",
+        "--states",
+        "Florida,Georgia",
+        "--mode",
+        "percent"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "scatter_plot",
+      "python": "ACS_Examples_Builder/examples/python/01_bubble_scatter/scatter_plot.py",
+      "r": "ACS_Examples_Builder/examples/r/01_bubble_scatter/scatter_plot.R",
+      "input": "ACS_Examples_Builder/examples/r/data/relationships.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input",
+        "ACS_Examples_Builder/examples/r/data/relationships.csv",
+        "--states",
+        "Florida,Georgia,Texas,Virginia"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "stacked_area",
+      "python": "ACS_Examples_Builder/examples/python/02_time_series/stacked_area.py",
+      "r": "ACS_Examples_Builder/examples/r/02_time_series/stacked_area.R",
+      "input": "ACS_Examples_Builder/examples/r/data/stacked_area.csv",
+      "states": [
+        "Florida",
+        "Georgia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/stacked_area.csv",
+        "--states",
+        "Florida,Georgia",
+        "--years",
+        "2021,2022,2023,2024"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "uncertainty",
+      "python": "ACS_Examples_Builder/examples/python/03_components/uncertainty.py",
+      "r": "ACS_Examples_Builder/examples/r/03_components/uncertainty.R",
+      "input": "ACS_Examples_Builder/examples/r/data/uncertainty.csv",
+      "states": [
+        "Florida",
+        "Georgia",
+        "Texas",
+        "Virginia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/uncertainty.csv",
+        "--states",
+        "Florida,Georgia,Texas,Virginia"
+      ],
+      "output_flag": "--out"
+    },
+    {
+      "chart": "nested_categories",
+      "python": "ACS_Examples_Builder/examples/python/03_components/nested_categories.py",
+      "r": "ACS_Examples_Builder/examples/r/03_components/nested_categories.R",
+      "input": "ACS_Examples_Builder/examples/r/data/nested_categories.csv",
+      "states": [
+        "Florida",
+        "Georgia"
+      ],
+      "args": [
+        "--source",
+        "csv",
+        "--input-file",
+        "ACS_Examples_Builder/examples/r/data/nested_categories.csv",
+        "--states",
+        "Florida,Georgia"
+      ],
+      "output_flag": "--out"
+    }
+  ]
+}
