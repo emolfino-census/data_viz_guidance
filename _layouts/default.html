@@ -1,267 +1,2025 @@
-
 ---
 ---
 <!DOCTYPE html>
 <html lang="en-US">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-    
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-    
-    <style>
-      /* Sidebar styles that complement Cayman */
+<head>
+  <!-- =====================================================
+       1. WEBSITE METADATA AND STYLESHEET
+       =====================================================
+       Defines the document character encoding, responsive
+       viewport, website title, and primary stylesheet.
+       The relative_url filter ensures that stylesheet links
+       work correctly when the website is hosted under a
+       GitHub Pages project repository.
+       Example: https://emolfino-census.github.io/data_viz_guidance/
+       ===================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>
+    {% if page.title and page.title != site.title %}
+      {{ page.title | escape }} |
+    {% endif %}
+    {{ site.title | escape }}
+  </title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <!-- =====================================================
+       2. WEBSITE AND CHATBOT STYLING
+       ===================================================== -->
+  <style>
+    /* -----------------------------------------------------
+       EXISTING WEBSITE LAYOUT
+       ----------------------------------------------------- */
+    body {
+      margin-left: 240px;
+      background-color: #fff;
+    }
+    .custom-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #f4f7f6;
+      border-right: 1px solid #e5e5e5;
+      padding: 30px 20px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .custom-sidebar h3 {
+      font-size: 1.1rem;
+      color: #159957;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .custom-sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .custom-sidebar li {
+      margin-bottom: 15px;
+    }
+    .custom-sidebar a {
+      text-decoration: none;
+      color: #1e6bb8;
+      font-size: 0.95rem;
+    }
+    .custom-sidebar a:hover {
+      text-decoration: underline;
+    }
+    .category-title {
+      color: #2e3532;
+      font-weight: bold;
+      display: block;
+      margin-top: 25px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .sub-menu {
+      margin-left: 15px !important;
+      margin-top: 5px !important;
+    }
+    .main-content table th {
+      background-color: #f1f5f4;
+      color: #1b1b1b;
+      font-weight: 700;
+    }
+    .main-content ul.task-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .main-content li.task-list-item {
+      list-style: none;
+    }
+    .main-content .task-list-item-checkbox {
+      margin-right: 0.5rem;
+    }
+    /* -----------------------------------------------------
+       HORIZONTAL TAG NAVIGATION
+       ----------------------------------------------------- */
+    .tag-bar {
+      background-color: #f9f9f9;
+      border-bottom: 1px solid #eee;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tag-bar-label {
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #606c71;
+      margin-right: 15px;
+      text-transform: uppercase;
+    }
+    .tag-link {
+      display: inline-block;
+      background: #159957;
+      color: #fff !important;
+      padding: 4px 12px;
+      border-radius: 3px;
+      margin-right: 8px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      text-decoration: none !important;
+      transition: background 0.2s;
+    }
+    .tag-link:hover {
+      background: #1e6bb8;
+    }
+    /* =====================================================
+       CHATBOT INTERFACE STYLING
+       =====================================================
+       The following styles control the custom chatbot
+       interface displayed on the website.
+       The chatbot is separate from the main website content
+       and appears as a floating button in the bottom-right
+       corner of the browser.
+       The interface is designed to resemble a conversational
+       AI assistant while maintaining the website's branding.
+       Primary chatbot color: #1F4E79
+       ===================================================== */
+    /* -----------------------------------------------------
+       CHATBOT POSITIONING
+       ----------------------------------------------------- */
+    #docsgpt-chat {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      z-index: 2000;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    /* -----------------------------------------------------
+       CHATBOT LAUNCHER BUTTON
+       -----------------------------------------------------
+       This button opens the chatbot window.
+       To change its appearance, modify the background,
+       padding, border radius, and font properties below.
+       ----------------------------------------------------- */
+    .chat-launcher {
+      background: #1F4E79;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 14px 21px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    }
+    .chat-launcher:hover {
+      background: #163b5c;
+    }
+    .chat-launcher.is-hidden {
+      display: none;
+    }
+    /* -----------------------------------------------------
+       CHAT WINDOW
+       -----------------------------------------------------
+       Controls the size and appearance of the main chatbot.
+       width:
+       Controls the chatbot's horizontal dimensions.
+       height:
+       Controls the chatbot's vertical dimensions.
+       max-height:
+       Prevents the chatbot from exceeding the browser
+       viewport on smaller screens.
+       ----------------------------------------------------- */
+    .chat-window {
+      display: none;
+      flex-direction: column;
+      width: min(440px, calc(100vw - 30px));
+      height: min(650px, calc(100vh - 100px));
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 15px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.22);
+      overflow: hidden;
+    }
+    .chat-window.open {
+      display: flex;
+    }
+    /* Expanded view uses most of the available browser window. */
+    .chat-window.expanded {
+      position: fixed;
+      inset: 3vh 3vw;
+      width: 94vw;
+      height: 94vh;
+      max-width: none;
+      max-height: none;
+      z-index: 10001;
+      border-radius: 12px;
+    }
+    .chat-message.assistant {
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+    .chat-message.assistant .markdown-body > :first-child { margin-top: 0; }
+    .chat-message.assistant .markdown-body > :last-child { margin-bottom: 0; }
+    .chat-message.assistant .markdown-body h1,
+    .chat-message.assistant .markdown-body h2,
+    .chat-message.assistant .markdown-body h3,
+    .chat-message.assistant .markdown-body h4 {
+      line-height: 1.3;
+      margin: 1.1em 0 .45em;
+      color: #202124;
+    }
+    .chat-message.assistant .markdown-body p { margin: .65em 0; }
+    .chat-message.assistant .markdown-body ul,
+    .chat-message.assistant .markdown-body ol { padding-left: 1.5rem; margin: .55em 0; }
+    .chat-message.assistant .markdown-body li { margin: .25em 0; }
+    .chat-message.assistant .markdown-body blockquote {
+      border-left: 4px solid #1F4E79;
+      margin: .8em 0;
+      padding: .2em .9em;
+      color: #555;
+      background: #f7f9fb;
+    }
+    .chat-message.assistant .markdown-body table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+      margin: .8em 0;
+      font-size: .92em;
+    }
+    .chat-message.assistant .markdown-body th,
+    .chat-message.assistant .markdown-body td {
+      border: 1px solid #d8dee4;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .chat-message.assistant .markdown-body th { background: #f1f5f9; }
+    .chat-message.assistant .markdown-body pre {
+      position: relative;
+      overflow-x: auto;
+      background: #f4f6f8;
+      border: 1px solid #e1e5e9;
+      border-radius: 7px;
+      padding: 14px;
+      margin: .8em 0;
+      white-space: pre;
+    }
+    .chat-message.assistant .markdown-body pre code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: .88em;
+      line-height: 1.5;
+      background: transparent;
+      padding: 0;
+    }
+    .chat-message.assistant .markdown-body :not(pre) > code {
+      background: #f1f3f5;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: .9em;
+    }
+    .chat-code-copy {
+      float: right;
+      margin: 0 0 6px 8px;
+      border: 1px solid #c7d0d9;
+      border-radius: 5px;
+      background: #fff;
+      color: #294b68;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .chat-code-copy:hover { background: #edf3f8; }
+    @media (max-width: 600px) {
+      .chat-window.expanded { inset: 0; width: 100vw; height: 100dvh; border-radius: 0; }
+    }
+    /* -----------------------------------------------------
+       CHAT HEADER
+       ----------------------------------------------------- */
+    .chat-header {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 17px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chat-header-title {
+      color: #202124;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .chat-header-subtitle {
+      color: #70757a;
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-icon-button {
+      border: none;
+      background: transparent;
+      color: #666;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 5px;
+    }
+    .chat-icon-button:hover {
+      color: #1F4E79;
+    }
+
+    .chat-icon-button,
+    .chat-message-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      padding: 7px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #737373;
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: color .15s ease, background-color .15s ease;
+    }
+    .chat-icon-button:hover,
+    .chat-message-action:hover {
+      color: #1F4E79;
+      background: #f1f5f9;
+    }
+    .chat-icon-button:focus-visible,
+    .chat-message-action:focus-visible,
+    .chat-launcher:focus-visible,
+    #chat-send:focus-visible {
+      outline: 2px solid #6ba3d6;
+      outline-offset: 2px;
+    }
+    .chat-icon-button svg,
+    .chat-message-action svg,
+    .chat-launcher svg,
+    .chat-artifact-download svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+    }
+    #chat-new {
+      width: 38px;
+      height: 38px;
+      padding: 7px;
+    }
+    #chat-new svg { width: 24px; height: 24px; flex-basis: 24px; }
+    .chat-header-actions { gap: 5px; }
+    .chat-launcher {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+    }
+    .chat-launcher svg { width: 23px; height: 23px; flex-basis: 23px; }
+    .chat-message {
+      position: relative;
+    }
+    .chat-message-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 3px;
+      margin-top: 7px;
+      opacity: .78;
+    }
+    .chat-message-action {
+      width: 30px;
+      height: 30px;
+      padding: 6px;
+    }
+    .chat-message-action svg { width: 17px; height: 17px; flex-basis: 17px; }
+    .chat-message-action span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .chat-artifact-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e6bb8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .chat-artifact-download svg { width: 21px; height: 21px; flex-basis: 21px; }
+    .chat-artifact-download:hover { text-decoration: underline; }
+    .chat-editing-note {
+      margin: 0 0 7px 4px;
+      color: #6b7280;
+      font-size: 11px;
+    }
+
+    /* Icon-only New Chat button, with a transparent background. */
+    #chat-new {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 5px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #666;
+      cursor: pointer;
+    }
+    #chat-new:hover {
+      background: transparent;
+      color: #1F4E79;
+    }
+    #chat-new svg {
+      display: block;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+    }
+    #chat-new:focus-visible {
+      outline: 2px solid #6ba3d6;
+      outline-offset: 3px;
+    }
+    /* -----------------------------------------------------
+       CHAT MESSAGE AREA
+       -----------------------------------------------------
+       The message area displays the user's questions and
+       the assistant's responses.
+       overflow-y: auto allows visitors to scroll through
+       longer conversations without expanding the window.
+       ----------------------------------------------------- */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      background: #fff;
+    }
+    /* -----------------------------------------------------
+       WELCOME SCREEN
+       -----------------------------------------------------
+       Displays the assistant introduction and suggested
+       questions before the user begins a conversation.
+       ----------------------------------------------------- */
+    .chat-welcome {
+      text-align: center;
+      padding: 35px 15px 20px;
+    }
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1F4E79;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin: 0 auto 15px;
+    }
+    .chat-welcome h3 {
+      color: #202124;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .chat-welcome p {
+      color: #6b7280;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    /* -----------------------------------------------------
+       SUGGESTED QUESTIONS
+       -----------------------------------------------------
+       These prompts give visitors examples of questions
+       they can ask the Data Visualization Knowledge
+       Assistant.
+       To add or modify suggested questions, update the
+       corresponding buttons in the chatbot HTML section.
+       ----------------------------------------------------- */
+    .suggested-questions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .suggested-question {
+      text-align: left;
+      background: #f5f7fb;
+      border: 1px solid #e3e8ef;
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: #1F4E79;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .suggested-question:hover {
+      background: #eaf1f8;
+    }
+    /* -----------------------------------------------------
+       MESSAGE BUBBLES
+       -----------------------------------------------------
+       User messages appear on the right side.
+       Assistant responses appear on the left side.
+       white-space: pre-wrap preserves line breaks in
+       responses returned by the assistant.
+       ----------------------------------------------------- */
+    .chat-message {
+      margin: 12px 0;
+      max-width: 92%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .chat-message.user {
+      margin-left: auto;
+      background: #f0ebfa;
+      color: #202124;
+      border-bottom-right-radius: 4px;
+    }
+    .chat-message.assistant {
+      margin-right: auto;
+      background: #f6f7f8;
+      color: #202124;
+      border-bottom-left-radius: 4px;
+    }
+    .chat-message.error {
+      background: #fff1f0;
+      color: #a12622;
+      border: 1px solid #f2c4c0;
+    }
+    .chat-status {
+      color: #777;
+      font-size: 12px;
+      padding: 4px 2px 10px;
+    }
+    /* -----------------------------------------------------
+       SOURCE REFERENCES
+       -----------------------------------------------------
+       Source information returned by DocsGPT is displayed
+       underneath the assistant's response.
+       Each source may include:
+       - Document or webpage title
+       - Source URL
+       - Filename
+       The source URLs are displayed as clickable links
+       when a valid HTTP or HTTPS address is available.
+       ----------------------------------------------------- */
+    .chat-sources {
+      border-top: 1px solid #e6e6e6;
+      margin-top: 10px;
+      padding-top: 10px;
+      font-size: 12px;
+    }
+    .chat-sources strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+    }
+    .chat-source-link {
+      display: block;
+      margin: 5px 0;
+      color: #1e6bb8;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .chat-source-link:hover {
+      text-decoration: underline;
+    }
+    /* -----------------------------------------------------
+       GENERATED FILES AND ARTIFACTS
+       -----------------------------------------------------
+       Creates a separate download card for files generated
+       by DocsGPT's enabled tools.
+       Examples:
+       - CSV datasets
+       - Excel workbooks
+       - Python scripts
+       - Jupyter notebooks
+       The download link points to the Cloudflare Worker,
+       which retrieves the actual file from DocsGPT.
+       ----------------------------------------------------- */
+    .chat-artifact {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #d9e2ec;
+      border-radius: 9px;
+      background: #fff;
+    }
+    .chat-artifact a {
+      color: #1e6bb8;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .chat-artifact a:hover {
+      text-decoration: underline;
+    }
+    .chat-artifact small {
+      display: block;
+      margin-top: 5px;
+      color: #777;
+    }
+    /* -----------------------------------------------------
+       CHAT INPUT AREA
+       ----------------------------------------------------- */
+    .chat-input-area {
+      border-top: 1px solid #e5e5e5;
+      padding: 12px;
+      background: #fff;
+    }
+    .chat-input-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border: 1px solid #d7d7d7;
+      border-radius: 25px;
+      padding: 7px 8px 7px 15px;
+    }
+    #chat-question {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.4;
+      max-height: 100px;
+      padding: 7px 0;
+      background: transparent;
+    }
+    #chat-send {
+      background: #1F4E79;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 19px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    #chat-send:disabled {
+      background: #b9c2ca;
+      cursor: not-allowed;
+    }
+    .chat-footer {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      padding-top: 9px;
+    }
+    /* -----------------------------------------------------
+       RESPONSIVE DESIGN
+       -----------------------------------------------------
+       Adjusts the website and chatbot layout for mobile
+       devices and smaller browser windows.
+       ----------------------------------------------------- */
+    @media (max-width: 800px) {
       body {
-        margin-left: 240px;
-        background-color: #fff;
+        margin-left: 0;
       }
-
       .custom-sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 220px;
-        height: 100%;
-        background-color: #f4f7f6;
-        border-right: 1px solid #e5e5e5;
-        padding: 30px 20px;
-        z-index: 1000;
-        overflow-y: auto;
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #e5e5e5;
       }
-      .main-content table th {
-  background-color: #f1f5f4;
-  color: #1b1b1b;
-  font-weight: 700;
-}
-      .main-content ul.task-list {
-  list-style: none;
-  padding-left: 0;
-}
-.main-content li.task-list-item {
-  list-style: none;
-}
-.main-content .task-list-item-checkbox {
-  margin-right: 0.5rem;
-}
-      .custom-sidebar h3 { font-size: 1.1rem; color: #159957; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
-      .custom-sidebar ul { list-style: none; margin: 0; padding: 0; }
-      .custom-sidebar li { margin-bottom: 15px; }
-      .custom-sidebar a { text-decoration: none; color: #1e6bb8; font-size: 0.95rem; }
-      .custom-sidebar a:hover { text-decoration: underline; }
-      
-      .category-title { color: #2e3532; font-weight: bold; display: block; margin-top: 25px; margin-bottom: 8px; font-size: 0.9rem; }
-      .sub-menu { margin-left: 15px !important; margin-top: 5px !important; }
-
-      /* Horizontal Tag Bar Styles */
+      .main-content {
+        padding: 2rem 1rem;
+      }
       .tag-bar {
-        background-color: #f9f9f9;
-        border-bottom: 1px solid #eee;
-        padding: 10px 20px;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
+        justify-content: center;
       }
-
-      .tag-bar-label {
-        font-size: 0.8rem;
-        font-weight: bold;
-        color: #606c71;
-        margin-right: 15px;
-        text-transform: uppercase;
+      #docsgpt-chat {
+        right: 12px;
+        bottom: 12px;
       }
-
-      .tag-link {
-        display: inline-block;
-        background: #159957;
-        color: #fff !important;
-        padding: 4px 12px;
-        border-radius: 3px;
-        margin-right: 8px;
-        font-size: 0.75rem;
-        font-weight: bold;
-        text-transform: uppercase;
-        text-decoration: none !important;
-        transition: background 0.2s;
+      .chat-window {
+        width: calc(100vw - 24px);
+        height: min(650px, calc(100vh - 85px));
       }
+      .chat-header { padding: 13px 12px; }
+      .chat-header-title { font-size: 15px; }
+      .chat-header-actions { gap: 2px; }
+      .chat-icon-button { width: 34px; height: 34px; }
+      .chat-message { max-width: 96%; }
 
-      .tag-link:hover {
-        background: #1e6bb8;
-      }
-
-      /* Responsiveness for mobile */
-      @media (max-width: 800px) {
-        body {
-          margin-left: 0;
-        }
-
-        .custom-sidebar {
-          position: relative;
-          width: 100%;
-          height: auto;
-          border-right: none;
-          border-bottom: 1px solid #e5e5e5;
-        }
-
-        .main-content {
-          padding: 2rem 1rem;
-        }
-
-        .tag-bar {
-          justify-content: center;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-
-    <!-- Sidebar Navigation -->
-    <div class="custom-sidebar">
-      <h3>Menu</h3>
-      <ul>
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================
+       3. SIDEBAR NAVIGATION
+       =====================================================
+       Uses the site's navigation configuration to generate
+       the sidebar menu.
+       The navigation categories and their subpages are
+       managed through the Jekyll site configuration.
+       This keeps the navigation centralized instead of
+       requiring every menu link to be manually maintained
+       in this layout.
+       ===================================================== -->
+  <div class="custom-sidebar">
+    <h3>Menu</h3>
+    <ul>
+      <li>
+        <a href="{{ site.baseurl }}/" style="font-weight: bold;">
+          Home
+        </a>
+      </li>
+      {% for category in site.navigation %}
         <li>
-          <a href="{{ site.baseurl }}/" style="font-weight: bold;">Home</a>
+          <span class="category-title">
+            {{ category.title }}
+          </span>
+          <ul class="sub-menu">
+            {% for link in category.sub_pages %}
+              <li>
+                <a href="{{ site.baseurl }}/{{ link.url }}.html">
+                  {{ link.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
         </li>
-
-        {% for category in site.navigation %}
-          <li>
-            <span class="category-title">{{ category.title }}</span>
-            <ul class="sub-menu">
-              {% for link in category.sub_pages %}
-                <li>
-                  <a href="{{ site.baseurl }}/{{ link.url }}.html">
-                    {{ link.title }}
-                  </a>
-                </li>
-              {% endfor %}
-            </ul>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-
-    <!-- Main Website Header -->
-    <header class="page-header" role="banner">
-      <h1 class="project-name">
-        {{ site.title | default: site.github.repository_name }}
-      </h1>
-
-      <h2 class="project-tagline">
-        {{ site.description | default: site.github.project_tagline }}
-      </h2>
-    </header>
-
-    <!-- Horizontal Tag Bar -->
-    <nav class="tag-bar">
-  <span class="tag-bar-label">Explore Tags:</span>
-  
-  {% comment %} 
-    Initialize an empty array and cleanly concatenate every page's tags to it.
-  {% endcomment %}
-  {% assign all_tags = "" | split: "" %}
-  
-  {% for p in site.pages %}
-    {% if p.tags %}
-      {% assign all_tags = all_tags | concat: p.tags %}
-    {% endif %}
-  {% endfor %}
-  
-  {% comment %} 
-    Now deduplicate and sort the cleanly flattened array.
-  {% endcomment %}
-  {% assign all_tags = all_tags | uniq | sort_natural %}
-  
-  {% for tag_name in all_tags %}
-    {% if tag_name != "" and tag_name != nil %}
-      <a href="{{ site.baseurl }}/tags/{{ tag_name | slugify }}/" class="tag-link">
-        {{ tag_name }}
-      </a>
-    {% endif %}
-  {% endfor %}
-</nav>
-
-    <!-- Main Content -->
-    <main id="content" class="main-content" role="main">
-
-      <!-- Individual Page Tags -->
-      {% if page.tags %}
-        <div class="page-tags"
-             style="margin-bottom: 20px; font-style: italic; font-size: 0.9rem;">
-          Tagged as: {{ page.tags | join: ", " }}
-        </div>
+      {% endfor %}
+    </ul>
+  </div>
+  <!-- =====================================================
+       4. WEBSITE HEADER
+       ===================================================== -->
+  <header class="page-header" role="banner">
+    <h1 class="project-name">
+      {{ site.title | default: site.github.repository_name }}
+    </h1>
+    <h2 class="project-tagline">
+      {{ site.description | default: site.github.project_tagline }}
+    </h2>
+  </header>
+  <!-- =====================================================
+       5. HORIZONTAL TAG NAVIGATION
+       =====================================================
+       Automatically collects tags assigned to website pages.
+       The tags are:
+       1. Collected from the site's pages.
+       2. Combined into one array.
+       3. Deduplicated.
+       4. Sorted alphabetically.
+       5. Displayed as clickable navigation links.
+       This allows developers to add tags to documentation
+       pages without manually updating the tag navigation.
+       ===================================================== -->
+  <nav class="tag-bar">
+    <span class="tag-bar-label">
+      Explore Tags:
+    </span>
+    {% assign all_tags = "" | split: "" %}
+    {% for p in site.pages %}
+      {% if p.tags %}
+        {% assign all_tags = all_tags | concat: p.tags %}
       {% endif %}
+    {% endfor %}
+    {% assign all_tags = all_tags | uniq | sort_natural %}
+    {% for tag_name in all_tags %}
+      {% if tag_name != "" and tag_name != nil %}
+        <a
+          href="{{ site.baseurl }}/tags/{{ tag_name | slugify }}/"
+          class="tag-link"
+        >
+          {{ tag_name }}
+        </a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  <!-- =====================================================
+       6. MAIN WEBSITE CONTENT
+       =====================================================
+       The content variable inserts the individual page
+       content into the shared website layout.
+       This allows documentation pages to reuse the same
+       sidebar, header, tag navigation, and footer.
+       ===================================================== -->
+  <main id="content" class="main-content" role="main">
+    {% if page.tags %}
+      <div
+        class="page-tags"
+        style="margin-bottom: 20px; font-style: italic; font-size: 0.9rem;"
+      >
+        Tagged as: {{ page.tags | join: ", " }}
+      </div>
+    {% endif %}
+    {{ content }}
+    <!-- WEBSITE FOOTER -->
+    <footer class="site-footer">
+      <span class="site-footer-owner">
+        Site maintained by the Quality Program Staff
+      </span>
+    </footer>
+  </main>
+  <!-- =====================================================
+       7. EXISTING DOWNLOAD FUNCTIONALITY
+       =====================================================
+       Loads the existing JavaScript file responsible for
+       downloading Python scripts, Jupyter notebooks, and
+       other downloadable resources.
+       The relative_url filter ensures that the script
+       loads correctly from the GitHub Pages project site.
+       This functionality is separate from the chatbot's
+       generated artifact downloads.
+       ===================================================== -->
+  <script
+    src="{{ '/assets/js/download.js' | relative_url }}"
+    defer
+  ></script>
+  <!-- =====================================================
+       8. DOCSGPT CHATBOT HTML INTERFACE
+       =====================================================
+       Creates the visible chatbot interface.
+       The interface contains:
+       - Floating launcher button
+       - Chat window
+       - Assistant title and description
+       - New conversation button
+       - Close button
+       - Welcome message
+       - Suggested questions
+       - Conversation message area
+       - User input field
+       - Send button
+       The HTML defines the interface structure. The
+       JavaScript below controls its behavior and connects
+       it to the Cloudflare Worker.
+       ===================================================== -->
+  <div id="docsgpt-chat">
+    <!-- CHAT LAUNCHER -->
+    <button class="chat-launcher" id="chat-launcher" type="button"
+      aria-label="Open Visualization Guidance Assistant">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="7" width="16" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 3.5V7M9 13h.01M15 13h.01M9 16.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="12" cy="3" r="1.4" fill="currentColor"/>
+      </svg>
+      <span>Ask the AI Assistant</span>
+    </button>
+    <!-- MAIN CHAT WINDOW -->
+    <section
+      class="chat-window"
+      id="chat-window"
+      aria-label="Visualization Guidance Assistant"
+    >
+      <!-- CHAT HEADER -->
+      <header class="chat-header">
+        <div>
+          <h2 class="chat-header-title">
+            Visualization Guidance Assistant
+          </h2>
+          <p class="chat-header-subtitle">
+            AI assistance for Census data visualization
+          </p>
+        </div>
+        <div class="chat-header-actions">
+          <!-- NEW CONVERSATION BUTTON -->
+          <button
+            class="chat-icon-button"
+            id="chat-new"
+            type="button"
+            title="Start a new conversation"
+            aria-label="New chat"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m10 14 1-.2 8.2-8.2a2.1 2.1 0 0 0-3-3L8 11l-.2 3 2.2 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <!-- EXPAND / RESTORE CHAT BUTTON -->
+          <button
+            class="chat-icon-button"
+            id="chat-expand"
+            title="Expand assistant"
+            aria-label="Expand assistant"
+            aria-pressed="false"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <!-- CLOSE CHAT BUTTON -->
+          <button
+            class="chat-icon-button"
+            id="chat-close"
+            title="Close assistant"
+            aria-label="Close assistant"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <!-- CONVERSATION MESSAGE AREA -->
+      <div class="chat-messages" id="chat-messages">
+        <!-- WELCOME SCREEN -->
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="chat-avatar" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="30" height="30" fill="none">
+              <path d="M24 7V12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="24" cy="5" r="2.5" fill="currentColor"/>
+              <rect x="9" y="13" width="30" height="24" rx="8" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M9 21H5.5V29H9M39 21H42.5V29H39" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="19" cy="24" r="2.5" fill="currentColor"/>
+              <circle cx="29" cy="24" r="2.5" fill="currentColor"/>
+              <path d="M18 31H30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>
+            How can I help you visualize your data?
+          </h3>
+          <p>
+            Ask about visualization standards, Census data,
+            Python, R, accessibility, or chart selection.
+          </p>
+          <!--
+            SUGGESTED QUESTIONS
+            These buttons provide example questions for
+            website visitors.
+            To modify the examples, change the text inside
+            each button. The JavaScript automatically uses
+            the button text as the submitted question.
+          -->
+          <div class="suggested-questions">
+            <button class="suggested-question">
+              Which visualization is best for my analytical question?
+            </button>
+            <button class="suggested-question">
+              How do I create a choropleth map using Census data?
+            </button>
+            <button class="suggested-question">
+              Show me an example using Python.
+            </button>
+            <button class="suggested-question">
+              What accessibility standards should I follow?
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- CHAT INPUT AREA -->
+      <div class="chat-input-area">
+        <div class="chat-input-row">
+          <!--
+            USER INPUT
+            Visitors enter their questions in this field.
+            Pressing Enter submits the question.
+            Pressing Shift + Enter creates a new line.
+          -->
+          <textarea
+            id="chat-question"
+            rows="1"
+            placeholder="Ask your question..."
+            aria-label="Ask your question"
+          ></textarea>
+          <!-- SEND MESSAGE BUTTON -->
+          <button
+            id="chat-send"
+            aria-label="Send message"
+          >
+            ↑
+          </button>
+        </div>
+        <div class="chat-footer">
+          Powered by DocsGPT
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- =====================================================
+       9. CHATBOT JAVASCRIPT CONFIGURATION AND FUNCTIONALITY
+       =====================================================
+       This section controls the chatbot's interaction with
+       the Cloudflare Worker and DocsGPT AI agent.
+       The frontend does not communicate directly with the
+       DocsGPT API using a public API key.
+       Instead, requests are routed through Cloudflare.
+       This separates the public website interface from
+       the credentials and backend configuration required
+       to access the AI agent.
+       ===================================================== -->
+  <!-- Markdown parser and HTML sanitizer for readable assistant responses. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script>
+    (() => {
+      /* =====================================================
+         9.1 CHATBOT CONFIGURATION
+         =====================================================
+         PURPOSE:
+         Stores the primary connection settings used by
+         the chatbot interface.
+         These settings identify the Cloudflare Worker
+         endpoints responsible for processing chat requests
+         and retrieving generated files.
+         APPLICATION ARCHITECTURE:
+         GITHUB PAGES
+         Hosts the website and displays the chatbot interface.
+                   |
+                   v
+         CUSTOM CHATBOT FRONTEND
+         Captures user questions and displays responses.
+                   |
+                   v
+         CLOUDFLARE WORKER
+         Acts as the backend proxy and securely forwards
+         requests to DocsGPT.
+                   |
+                   v
+         DOCSGPT AI AGENT
+         Processes questions using its configured system
+         prompt, knowledge sources, MCP tools, and other
+         enabled capabilities.
+         IMPORTANT SECURITY CONFIGURATION:
+         The DocsGPT API key must be stored as a Cloudflare
+         Worker secret.
+         It must NOT be stored in:
+         - This HTML file
+         - Public JavaScript
+         - GitHub repository files
+         - Browser local storage
+         - Public configuration files
+         The Worker is responsible for retrieving the secret
+         and using it when communicating with DocsGPT.
+         ===================================================== */
+      /* -----------------------------------------------------
+         A. CLOUDFLARE WORKER URL
+         -----------------------------------------------------
+         PURPOSE:
+         Identifies the Cloudflare Worker that acts as the
+         secure backend for the chatbot.
+         CURRENT WORKER:
+         https://census-viz-docsgpt-proxy.melissajr19.workers.dev
+         The Worker receives requests from the website and
+         communicates with the DocsGPT API.
+         WHEN TO CHANGE:
+         Update this URL if the Worker is renamed, redeployed
+         under another account, or assigned a custom domain.
+         IMPORTANT:
+         Do not include a trailing slash in this URL.
+         ----------------------------------------------------- */
+      /*
+       * The Worker URL is supplied through the Jekyll site
+       * configuration (_config.yml), not hardcoded here.
+       *
+       * Each repository owner can configure their own Worker
+       * without changing this shared layout file.
+       * The URL is public configuration; the DocsGPT API key
+       * remains private in the Cloudflare Worker secret store.
+       */
+      const WORKER_URL = {{ site.docsgpt_worker_url | default: "" | jsonify }};
+      /* -----------------------------------------------------
+         B. CHAT API ENDPOINT
+         -----------------------------------------------------
+         PURPOSE:
+         Defines the endpoint used to submit user questions.
+         ENDPOINT:
+         /chat
+         FUNCTION:
+         1. Receives the user's question.
+         2. Includes the conversation ID when continuing
+            an existing conversation.
+         3. Forwards the request to DocsGPT.
+         4. Returns the assistant response as a stream.
+         STREAMING:
+         Streaming allows the assistant's response to appear
+         progressively as it is generated rather than waiting
+         for the entire response to finish.
+         WHEN TO CHANGE:
+         Update this endpoint if the Worker route changes.
+         ----------------------------------------------------- */
+      const CHAT_ENDPOINT = `${WORKER_URL}/chat`;
+      /* -----------------------------------------------------
+         C. ARTIFACT DOWNLOAD ENDPOINT
+         -----------------------------------------------------
+         PURPOSE:
+         Defines the endpoint used to retrieve files generated
+         by DocsGPT.
+         ENDPOINT:
+         /artifact
+         SUPPORTED OUTPUTS MAY INCLUDE:
+         - CSV files
+         - Excel workbooks
+         - Python scripts
+         - Jupyter notebooks
+         - Other generated file types supported by DocsGPT
+         HOW IT WORKS:
+         1. DocsGPT generates a file through an enabled tool.
+         2. The response stream returns artifact metadata.
+         3. The chatbot identifies the generated file.
+         4. A download URL is created using the Worker.
+         5. The Worker retrieves the file from DocsGPT.
+         SECURITY:
+         The Worker should validate the upstream URL and
+         restrict downloads to the intended DocsGPT host
+         and artifact paths.
+         WHEN TO CHANGE:
+         Update this endpoint if the Worker artifact route
+         changes.
+         ----------------------------------------------------- */
+      const ARTIFACT_ENDPOINT = `${WORKER_URL}/artifact`;
+      /* =====================================================
+         9.2 CHATBOT ELEMENT REFERENCES
+         =====================================================
+         PURPOSE:
+         Connects JavaScript to the HTML elements defined
+         in the chatbot interface.
+         Each variable references a specific element so
+         JavaScript can respond to user interactions.
+         These references allow the script to:
+         - Open and close the chatbot.
+         - Capture user questions.
+         - Display assistant responses.
+         - Submit new conversations.
+         - Disable controls while requests are processing.
+         ===================================================== */
+      const launcher = document.getElementById("chat-launcher");
+      const chatWindow = document.getElementById("chat-window");
+      const closeButton = document.getElementById("chat-close");
+      const expandButton = document.getElementById("chat-expand");
+      const newButton = document.getElementById("chat-new");
+      const messages = document.getElementById("chat-messages");
+      const welcome = document.getElementById("chat-welcome");
+      const questionInput = document.getElementById("chat-question");
+      const sendButton = document.getElementById("chat-send");
+      /* =====================================================
+         9.3 CONVERSATION STATE MANAGEMENT
+         =====================================================
+         PURPOSE:
+         Maintains information about the active conversation.
+         conversationId:
+         Stores the conversation identifier returned by
+         DocsGPT. It is included with subsequent questions
+         so the agent can continue the existing conversation.
+         isSending:
+         Tracks whether a request is currently being processed.
+         This prevents visitors from submitting multiple
+         overlapping messages.
+         IMPORTANT:
+         These variables exist only in the current browser
+         page session. Conversation history is not saved
+         across page refreshes in this implementation.
+         ===================================================== */
+      let conversationId = null;
+      let isSending = false;
+      /* =====================================================
+         9.4 OPEN AND CLOSE CHATBOT
+         =====================================================
+         PURPOSE:
+         Controls the visibility of the chatbot window.
+         OPEN:
+         Displays the chatbot and hides the floating launcher.
+         CLOSE:
+         Hides the chatbot and restores the launcher.
+         Closing the chatbot does not automatically end
+         the current conversation.
+         ===================================================== */
+      launcher.addEventListener("click", () => {
+        chatWindow.classList.add("open");
+        launcher.classList.add("is-hidden");
+        questionInput.focus();
+      });
+      expandButton.addEventListener("click", () => {
+        const expanded = chatWindow.classList.toggle("expanded");
+        expandButton.setAttribute("aria-pressed", String(expanded));
+        expandButton.setAttribute("aria-label", expanded ? "Restore assistant size" : "Expand assistant");
+        expandButton.title = expanded ? "Restore assistant size" : "Expand assistant";
+        expandButton.innerHTML = expanded
+          ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+      });
+      closeButton.addEventListener("click", () => {
+        chatWindow.classList.remove("expanded");
+        expandButton.setAttribute("aria-pressed", "false");
+        expandButton.setAttribute("aria-label", "Expand assistant");
+        expandButton.title = "Expand assistant";
+        expandButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+        chatWindow.classList.remove("open");
+        launcher.classList.remove("is-hidden");
+      });
+      /* =====================================================
+         9.5 START A NEW CONVERSATION
+         =====================================================
+         PURPOSE:
+         Resets the current chatbot conversation.
+         FUNCTION:
+         1. Clears the stored conversation ID.
+         2. Removes existing messages.
+         3. Restores the welcome screen.
+         4. Clears the input field.
+         The next submitted question starts a new DocsGPT
+         conversation because no previous conversation ID
+         is included in the request.
+         ===================================================== */
+      newButton.addEventListener("click", () => {
+        if (isSending) return;
+        conversationId = null;
+        messages.innerHTML = "";
+        messages.appendChild(welcome);
+        welcome.style.display = "block";
+        questionInput.value = "";
+        questionInput.focus();
+      });
+      /* =====================================================
+         9.6 SUGGESTED QUESTION HANDLING
+         =====================================================
+         PURPOSE:
+         Allows visitors to submit one of the example
+         questions displayed on the chatbot welcome screen.
+         HOW IT WORKS:
+         The JavaScript identifies each suggested-question
+         button and uses its displayed text as the user's
+         submitted question.
+         To change the suggested questions, edit the button
+         text in the HTML section above.
+         ===================================================== */
+      document.querySelectorAll(".suggested-question")
+        .forEach(button => {
+          button.addEventListener("click", () => {
+            questionInput.value = button.textContent.trim();
+            sendMessage();
+          });
+        });
+      /* =====================================================
+         9.7 MESSAGE CREATION
+         =====================================================
+         PURPOSE:
+         Creates and displays new message elements inside
+         the chatbot conversation window.
+         PARAMETERS:
+         text:
+         The message content to display.
+         type:
+         Identifies whether the message is from the user,
+         assistant, or an error.
+         SECURITY:
+         textContent is used instead of innerHTML so that
+         response text is treated as text rather than
+         executable HTML.
+         NOTE:
+         This basic implementation displays plain text.
+         It does not currently render Markdown formatting
+         such as headings, tables, or code blocks.
+         ===================================================== */
+      function renderAssistantMarkdown(element, markdown) {
+        // Fall back to safe plain text if either CDN library is unavailable.
+        if (!window.marked || !window.DOMPurify) {
+          element.textContent = markdown;
+          return;
+        }
+        const html = window.marked.parse(markdown, {
+          gfm: true,
+          breaks: true
+        });
+        element.innerHTML = window.DOMPurify.sanitize(html, {
+          USE_PROFILES: { html: true }
+        });
+        // Add copy controls to fenced code blocks.
+        element.querySelectorAll("pre").forEach(pre => {
+          if (pre.querySelector(".chat-code-copy")) return;
+          const code = pre.querySelector("code");
+          if (!code) return;
+          const copyButton = document.createElement("button");
+          copyButton.type = "button";
+          copyButton.className = "chat-code-copy";
+          copyButton.textContent = "Copy code";
+          copyButton.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(code.innerText);
+              copyButton.textContent = "Copied";
+              setTimeout(() => { copyButton.textContent = "Copy code"; }, 1500);
+            } catch {
+              copyButton.textContent = "Copy unavailable";
+            }
+          });
+          pre.insertBefore(copyButton, pre.firstChild);
+        });
+      }
+      function addMessageActions(element, text, type) {
+        const toolbar = document.createElement("div");
+        toolbar.className = "chat-message-toolbar";
 
-      {{ content }}
+        const copyButton = document.createElement("button");
+        copyButton.type = "button";
+        copyButton.className = "chat-message-action";
+        copyButton.title = "Copy message";
+        copyButton.setAttribute("aria-label", "Copy message");
+        copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+        copyButton.addEventListener("click", async () => {
+          const content = type === "assistant"
+            ? (element.querySelector(".markdown-body")?.innerText || text)
+            : (element.querySelector(".chat-message-text")?.innerText || text);
+          try {
+            await navigator.clipboard.writeText(content);
+            copyButton.title = "Copied";
+            copyButton.setAttribute("aria-label", "Copied");
+            copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            setTimeout(() => {
+              copyButton.title = "Copy message";
+              copyButton.setAttribute("aria-label", "Copy message");
+              copyButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+            }, 1400);
+          } catch {
+            copyButton.title = "Clipboard unavailable";
+          }
+        });
+        toolbar.appendChild(copyButton);
 
-      <!-- Website Footer -->
-      <footer class="site-footer">
-        <span class="site-footer-owner">
-          Site maintained by the Quality Program Staff
-        </span>
-      </footer>
+        if (type === "user") {
+          const editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "chat-message-action";
+          editButton.title = "Edit and resend as a follow-up";
+          editButton.setAttribute("aria-label", "Edit message");
+          editButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m16.5 3.5 4 4L8 20l-5 1 1-5L16.5 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          editButton.addEventListener("click", () => {
+            questionInput.value = element.querySelector(".chat-message-text")?.innerText || text;
+            questionInput.focus();
+            questionInput.setSelectionRange(questionInput.value.length, questionInput.value.length);
+            const note = document.createElement("div");
+            note.className = "chat-editing-note";
+            note.textContent = "Edit your message below. Sending it will submit it as a follow-up in this conversation.";
+            const existing = document.querySelector(".chat-editing-note");
+            if (existing) existing.remove();
+            document.querySelector(".chat-input-area").prepend(note);
+          });
+          toolbar.appendChild(editButton);
+        }
+        element.appendChild(toolbar);
+      }
 
-    </main>
+      function createMessage(text, type) {
+        const element = document.createElement("div");
+        element.className = `chat-message ${type}`;
+        if (type === "assistant") {
+          const markdownContainer = document.createElement("div");
+          markdownContainer.className = "markdown-body";
+          element.appendChild(markdownContainer);
+          if (text) renderAssistantMarkdown(markdownContainer, text);
+        } else {
+          const textContainer = document.createElement("div");
+          textContainer.className = "chat-message-text";
+          textContainer.textContent = text;
+          element.appendChild(textContainer);
+        }
+        addMessageActions(element, text, type);
+        messages.appendChild(element);
+        messages.scrollTop = messages.scrollHeight;
+        return element;
+      }
+      /* =====================================================
+         9.8 STATUS MESSAGE
+         =====================================================
+         PURPOSE:
+         Displays temporary status information while the
+         chatbot is processing a request.
+         EXAMPLES:
+         - Connecting to the assistant...
+         - Assistant is responding...
+         The status message is removed when the request
+         finishes or an error occurs.
+         ===================================================== */
+      function updateAssistantAnswer(element, text) {
+        let body = element.querySelector(".markdown-body");
+        if (!body) {
+          body = document.createElement("div");
+          body.className = "markdown-body";
+          element.replaceChildren(body);
+        }
+        renderAssistantMarkdown(body, text);
+      }
+      function addStatus(text) {
+        const element = document.createElement("div");
+        element.className = "chat-status";
+        element.textContent = text;
+        messages.appendChild(element);
+        messages.scrollTop = messages.scrollHeight;
+        return element;
+      }
+      /* =====================================================
+         9.9 SOURCE REFERENCE DISPLAY
+         =====================================================
+         PURPOSE:
+         Displays source references returned by DocsGPT.
+         SOURCE INFORMATION MAY INCLUDE:
+         - Source title
+         - Filename
+         - Source URL
+         - Supporting text
+         HOW IT WORKS:
+         1. Receives the source array from the DocsGPT stream.
+         2. Creates a Sources section below the response.
+         3. Displays each source title.
+         4. Makes valid HTTP and HTTPS URLs clickable.
+         SECURITY:
+         Only HTTP and HTTPS links are allowed. Links open
+         in a new tab with additional browser protections.
+         NOTE:
+         This displays source references, not a complete
+         citation-management system.
+         ===================================================== */
+      function addSources(container, sourceList) {
+        if (!Array.isArray(sourceList) || sourceList.length === 0) {
+          return;
+        }
+        const wrapper = document.createElement("div");
+        wrapper.className = "chat-sources";
+        const heading = document.createElement("strong");
+        heading.textContent = "Sources";
+        wrapper.appendChild(heading);
+        sourceList.forEach(source => {
+          const title =
+            source.title || source.filename || "Source";
+          const url =
+            source.source || source.url;
+          const item = document.createElement("div");
+          if (url) {
+            try {
+              const parsed = new URL(url);
+              if (
+                parsed.protocol === "https:" ||
+                parsed.protocol === "http:"
+              ) {
+                const link = document.createElement("a");
+                link.className = "chat-source-link";
+                link.href = parsed.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = title;
+                item.appendChild(link);
+              } else {
+                item.textContent = title;
+              }
+            } catch {
+              item.textContent = title;
+            }
+          } else {
+            item.textContent = title;
+          }
+          wrapper.appendChild(item);
+        });
+        container.appendChild(wrapper);
+      }
+      /* =====================================================
+         9.10 GENERATED FILE AND ARTIFACT HANDLING
+         =====================================================
+         PURPOSE:
+         Detects files generated by DocsGPT and displays
+         downloadable links in the chatbot response.
+         ARTIFACT METADATA MAY INCLUDE:
+         - Artifact ID
+         - Filename
+         - File version
+         - MIME type
+         - File size
+         - Download URL
+         HOW IT WORKS:
+         1. Receives the artifact metadata from the stream.
+         2. Identifies the generated file.
+         3. Uses the returned download URL when available.
+         4. Creates a download card in the response.
+         5. Routes the download through the Cloudflare Worker.
+         IMPORTANT:
+         The Worker must be configured to authenticate with
+         DocsGPT and retrieve the artifact successfully.
+         The frontend does not contain the DocsGPT API key.
+         ===================================================== */
+      function addArtifact(artifact, container) {
+        if (!artifact || !container) return;
 
-    <!-- Download functionality for Python, Jupyter, and other files -->
-    <script src="{{ '/assets/js/download.js' | relative_url }}" defer></script>
+        /* DocsGPT artifact tools may return artifact_id rather than id. */
+        const artifactId = artifact.artifact_id || artifact.id;
+        const filename =
+          artifact.filename ||
+          artifact.title ||
+          "Download file";
+        const version = artifact.version || 1;
+        let downloadUrl = artifact.download_url || artifact.url;
 
-    <!-- ====================================================== -->
-    <!-- DocsGPT AI Visualization Guidance Assistant              -->
-    <!-- ====================================================== -->
+        /*
+         * DocsGPT's confirmed native download endpoint:
+         * /api/artifacts/{artifact_id}/download?version=1&disposition=url
+         * The Cloudflare Worker adds the DocsGPT Bearer token server-side.
+         */
+        if (!downloadUrl && artifactId) {
+          const upstreamUrl =
+            `https://gptcloud.arc53.com/api/artifacts/${encodeURIComponent(artifactId)}/download` +
+            `?version=${encodeURIComponent(version)}&disposition=url`;
+          downloadUrl =
+            `${ARTIFACT_ENDPOINT}?url=${encodeURIComponent(upstreamUrl)}`;
+        }
 
-    <!-- DocsGPT Widget Container -->
-    <div id="docsgpt-chat"></div>
+        if (!downloadUrl) return;
 
-    <!-- Load DocsGPT Widget Library -->
-    <script src="https://unpkg.com/docsgpt@0.13.0/dist/legacy/browser.js"></script>
-
-    <!-- Initialize DocsGPT Widget -->
-    <script>
-      window.addEventListener("load", function () {
-
-        if (typeof renderDocsGPTWidget !== "function") {
-          console.error("DocsGPT widget library failed to load.");
+        /* Route native DocsGPT URLs through the Cloudflare Worker. */
+        try {
+          const candidate = new URL(downloadUrl, WORKER_URL);
+          if (candidate.origin === new URL(WORKER_URL).origin) {
+            downloadUrl = candidate.href;
+          } else if (
+            candidate.origin === "https://gptcloud.arc53.com" &&
+            /^\/api\/artifacts\/[^/]+\/download$/.test(candidate.pathname)
+          ) {
+            downloadUrl = `${ARTIFACT_ENDPOINT}?url=${encodeURIComponent(candidate.href)}`;
+          } else {
+            console.error("Rejected artifact URL from an unexpected origin.");
+            return;
+          }
+        } catch (error) {
+          console.error("Invalid artifact download URL.", error);
           return;
         }
 
-        renderDocsGPTWidget("docsgpt-chat", {
-          apiHost: "https://gptcloud.arc53.com",
+        /* Avoid adding the same artifact card more than once. */
+        if (container.querySelector(`[data-artifact-id="${CSS.escape(String(artifactId || filename))}"]`)) {
+          return;
+        }
 
-          // Use your rotated, published DocsGPT agent API key
-          apiKey: "eb6dfca4-cf2f-43a1-9b41-af6b37b6d86d",
+        const card = document.createElement("div");
+        card.className = "chat-artifact";
+        if (artifactId) card.dataset.artifactId = String(artifactId);
 
-          title: "Visualization Guidance Assistant",
-          description: "AI assistance for Census data visualization",
+        const link = document.createElement("a");
+        link.href = downloadUrl;
+        link.className = "chat-artifact-download";
+        link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+        link.querySelector("span").textContent = `Download ${filename}`;
+        link.setAttribute("download", filename);
+        link.setAttribute("rel", "noopener");
 
-          heroTitle: "How can I help you visualize your data?",
-          heroDescription:
-            "Ask about visualization standards, Census data, Python, R, accessibility, or chart selection.",
+        const details = document.createElement("small");
+        const fileType = artifact.mime_type
+          ? artifact.mime_type.split("/").pop().toUpperCase()
+          : "Generated file";
+        const fileSize = Number.isFinite(Number(artifact.size))
+          ? ` · ${Math.max(1, Math.round(Number(artifact.size) / 1024))} KB`
+          : "";
+        details.textContent = `${fileType}${fileSize}`;
 
-          suggestedQuestions: [
-            "Which visualization is best for my analytical question?",
-            "How do I create a choropleth map using Census data?",
-            "Show me an example using Python",
-            "What accessibility standards should I follow?"
-          ],
+        card.appendChild(link);
+        card.appendChild(details);
+        container.appendChild(card);
+      }
 
-          suggestedQuestionsLabel: "Try asking",
+      function findArtifacts(event) {
+        if (!event || typeof event !== "object") return [];
+        const candidates = [
+          event.artifacts,
+          event.data?.artifacts,
+          event.result?.artifacts,
+          event.data?.result?.artifacts
+        ];
+        for (const candidate of candidates) {
+          if (Array.isArray(candidate)) return candidate;
+        }
+        /* Some artifact tool responses return one metadata object. */
+        const single = event.artifact || event.data?.artifact || event.result;
+        if (single && typeof single === "object" && (single.artifact_id || single.id)) {
+          return [single];
+        }
+        if (event.artifact_id || event.id) return [event];
+        return [];
+      }
 
-          theme: "light",
-          buttonText: "Ask the AI Assistant",
-          buttonBg: "#1F4E79",
-
-          size: "medium",
-          layout: "floating",
-
-          showSources: true,
-          collectFeedback: true,
-          persistConversations: true,
-          poweredBy: true
-        });
-
+      /* =====================================================
+         9.11 SERVER-SENT EVENT (SSE) PARSER
+         =====================================================
+         PURPOSE:
+         Interprets the streamed response returned by DocsGPT.
+         DocsGPT sends responses using Server-Sent Events
+         (SSE). Each event contains a data field with a JSON
+         object describing the event type and its content.
+         EXAMPLE EVENT:
+         id: 1
+         data: {"type":"answer","answer":"A choropleth map"}
+         The parser extracts the JSON data so the chatbot
+         can determine what action to take.
+         EVENT TYPES HANDLED BY THIS IMPLEMENTATION:
+         message_id:
+         Provides message and conversation identifiers.
+         id:
+         Provides the conversation identifier.
+         answer:
+         Contains a portion of the assistant's response.
+         source:
+         Contains source references associated with the
+         assistant's answer.
+         end:
+         Indicates that the response has completed and may
+         contain generated artifact metadata.
+         thought and tool_calls:
+         These events are intentionally not displayed to
+         website visitors.
+         IMPORTANT:
+         The parser is based on the DocsGPT stream event
+         structure observed during testing. If DocsGPT
+         changes its response format, this function may
+         need to be updated.
+         ===================================================== */
+      function parseSSEBlock(block) {
+        const lines = block.split(/\r?\n/);
+        let data = "";
+        for (const line of lines) {
+          if (line.startsWith("data:")) {
+            data += line.slice(5).trimStart();
+          }
+        }
+        if (!data) return null;
+        try {
+          return JSON.parse(data);
+        } catch {
+          console.warn("Unable to parse DocsGPT stream event.");
+          return null;
+        }
+      }
+      /* =====================================================
+         9.12 SEND MESSAGE AND PROCESS RESPONSE
+         =====================================================
+         PURPOSE:
+         Handles the complete process of submitting a
+         question to the DocsGPT AI agent.
+         PROCESS:
+         STEP 1:
+         Retrieve the user's question.
+         STEP 2:
+         Display the question in the conversation window.
+         STEP 3:
+         Send the question to the Cloudflare Worker.
+         STEP 4:
+         Include the conversation ID when continuing an
+         existing conversation.
+         STEP 5:
+         Read the streamed response from DocsGPT.
+         STEP 6:
+         Interpret the incoming event types.
+         STEP 7:
+         Display assistant responses and source references.
+         STEP 8:
+         Display generated files when artifacts are returned.
+         STEP 9:
+         Handle errors and restore the input controls.
+         STREAMING:
+         The response is read progressively using the browser
+         ReadableStream API. Each incoming event is processed
+         as it arrives.
+         SECURITY:
+         The frontend does not send the DocsGPT API key.
+         Authentication is handled by the Cloudflare Worker.
+         ===================================================== */
+      async function sendMessage() {
+        /* -----------------------------------------------
+           STEP 1: VALIDATE USER INPUT
+           ----------------------------------------------- */
+        const question = questionInput.value.trim();
+        if (!question || isSending) return;
+        document.querySelector(".chat-editing-note")?.remove();
+        /* Stop cleanly when a fork has not configured a backend. */
+        if (!WORKER_URL) {
+          createMessage(
+            "The AI assistant has not been configured for this website yet. Please add your Cloudflare Worker URL to the docsgpt_worker_url setting in _config.yml.",
+            "error"
+          );
+          return;
+        }
+        /* -----------------------------------------------
+           STEP 2: UPDATE REQUEST STATUS
+           ----------------------------------------------- */
+        isSending = true;
+        sendButton.disabled = true;
+        questionInput.disabled = true;
+        /* -----------------------------------------------
+           STEP 3: REMOVE WELCOME SCREEN
+           ----------------------------------------------- */
+        if (welcome.parentNode) {
+          welcome.remove();
+        }
+        /* -----------------------------------------------
+           STEP 4: DISPLAY USER QUESTION
+           ----------------------------------------------- */
+        createMessage(question, "user");
+        questionInput.value = "";
+        /* -----------------------------------------------
+           STEP 5: PREPARE ASSISTANT RESPONSE CONTAINER
+           -----------------------------------------------
+           Create the assistant bubble only when actual
+           response text or a downloadable artifact arrives.
+           This prevents an empty bubble during processing.
+           ----------------------------------------------- */
+        let answerElement = null;
+        const ensureAnswerElement = () => {
+          if (!answerElement) {
+            answerElement = createMessage("", "assistant");
+          }
+          return answerElement;
+        };
+        const statusElement = addStatus("Connecting to the assistant...");
+        /*
+         * Variables used to collect information returned
+         * by the DocsGPT streaming response.
+         */
+        let answerText = "";
+        let sourceList = [];
+        let completed = false;
+        try {
+          /* ---------------------------------------------
+             STEP 6: BUILD REQUEST PAYLOAD
+             ---------------------------------------------
+             The question is always included.
+             The conversation ID is included only when an
+             existing conversation is being continued.
+             --------------------------------------------- */
+          const payload = {
+            question: question
+          };
+          if (conversationId) {
+            payload.conversation_id = conversationId;
+          }
+          /* ---------------------------------------------
+             STEP 7: SEND REQUEST TO CLOUDFLARE WORKER
+             ---------------------------------------------
+             The Worker handles authentication and forwards
+             the request to the DocsGPT API.
+             The frontend sends only the question and
+             optional conversation identifier.
+             --------------------------------------------- */
+          const response = await fetch(CHAT_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          /* ---------------------------------------------
+             STEP 8: CHECK HTTP RESPONSE
+             ---------------------------------------------
+             A successful HTTP response is required before
+             attempting to read the response stream.
+             --------------------------------------------- */
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(
+              `The assistant returned HTTP ${response.status}: ${errorText}`
+            );
+          }
+          if (!response.body) {
+            throw new Error(
+              "The response did not contain a readable stream."
+            );
+          }
+          statusElement.textContent = "Assistant is responding...";
+          /* ---------------------------------------------
+             STEP 9: INITIALIZE STREAM READER
+             ---------------------------------------------
+             The browser reads the response as it arrives.
+             TextDecoder converts incoming byte data into
+             readable text.
+             The buffer stores incomplete events until
+             a complete event block is received.
+             --------------------------------------------- */
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          /* ---------------------------------------------
+             STEP 10: PROCESS STREAMED EVENTS
+             --------------------------------------------- */
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            /*
+             * SSE events are separated by blank lines.
+             * Split complete events from the remaining
+             * incomplete buffer.
+             */
+            const blocks = buffer.split(/\r?\n\r?\n/);
+            buffer = blocks.pop() || "";
+            for (const block of blocks) {
+              const event = parseSSEBlock(block);
+              if (!event) continue;
+              switch (event.type) {
+                /* -------------------------------------
+                   MESSAGE ID EVENT
+                   -------------------------------------
+                   DocsGPT returns a message identifier
+                   and conversation identifier.
+                   The conversation identifier is saved
+                   so subsequent questions can continue
+                   the same conversation.
+                   ------------------------------------- */
+                case "message_id":
+                  if (event.conversation_id) {
+                    conversationId = event.conversation_id;
+                  }
+                  break;
+                /* -------------------------------------
+                   CONVERSATION ID EVENT
+                   ------------------------------------- */
+                case "id":
+                  if (event.id) {
+                    conversationId = event.id;
+                  }
+                  break;
+                /* -------------------------------------
+                   ANSWER EVENT
+                   -------------------------------------
+                   DocsGPT sends the answer in individual
+                   text segments.
+                   Each segment is appended to the existing
+                   answer so the response appears gradually.
+                   ------------------------------------- */
+                case "answer":
+                  if (typeof event.answer === "string") {
+                    answerText += event.answer;
+                    updateAssistantAnswer(ensureAnswerElement(), answerText);
+                    messages.scrollTop = messages.scrollHeight;
+                  }
+                  break;
+                /* -------------------------------------
+                   SOURCE EVENT
+                   -------------------------------------
+                   Stores source references returned by
+                   DocsGPT for display after the answer.
+                   ------------------------------------- */
+                case "source":
+                  if (Array.isArray(event.source)) {
+                    sourceList = event.source;
+                  }
+                  break;
+                /* -------------------------------------
+                   END EVENT
+                   -------------------------------------
+                   Indicates that the response has finished.
+                   The event may include generated artifacts.
+                   Each artifact is passed to the download
+                   display function.
+                   ------------------------------------- */
+                case "end":
+                  completed = true;
+                  findArtifacts(event).forEach(artifact => {
+                    addArtifact(artifact, ensureAnswerElement());
+                  });
+                  break;
+                /* -------------------------------------
+                   ERROR EVENT
+                   ------------------------------------- */
+                case "error":
+                  throw new Error(
+                    event.error ||
+                    event.message ||
+                    "The assistant returned an error."
+                  );
+                /* -------------------------------------
+                   OTHER EVENT TYPES
+                   -------------------------------------
+                   Thought and tool-call events are not
+                   displayed in the public chatbot interface.
+                   They may contain internal processing
+                   information and are not needed to show
+                   the final response to website visitors.
+                   ------------------------------------- */
+                default:
+                  break;
+              }
+            }
+          }
+          /* ---------------------------------------------
+             STEP 11: PROCESS FINAL BUFFER
+             ---------------------------------------------
+             Handles any remaining event data that was
+             received after the final complete event block.
+             --------------------------------------------- */
+          if (buffer.trim()) {
+            const finalEvent = parseSSEBlock(buffer);
+            if (finalEvent) {
+              if (
+                finalEvent.type === "answer" &&
+                typeof finalEvent.answer === "string"
+              ) {
+                answerText += finalEvent.answer;
+                updateAssistantAnswer(ensureAnswerElement(), answerText);
+              }
+              if (
+                finalEvent.type === "source" &&
+                Array.isArray(finalEvent.source)
+              ) {
+                sourceList = finalEvent.source;
+              }
+              if (finalEvent.type === "end") {
+                completed = true;
+                findArtifacts(finalEvent).forEach(artifact => {
+                  addArtifact(artifact, ensureAnswerElement());
+                });
+              }
+            }
+          }
+          /* ---------------------------------------------
+             STEP 12: HANDLE EMPTY RESPONSES
+             ---------------------------------------------
+             If DocsGPT completes the request without
+             returning readable text, display a message
+             instead of leaving an empty response bubble.
+             --------------------------------------------- */
+          if (!answerElement) {
+            answerElement = createMessage(
+              completed
+                ? "The assistant completed the request but did not return a text response."
+                : "The assistant did not return a readable answer.",
+              "assistant"
+            );
+          }
+          /* ---------------------------------------------
+             STEP 13: DISPLAY SOURCE REFERENCES
+             --------------------------------------------- */
+          if (sourceList.length) {
+            addSources(answerElement, sourceList);
+          }
+          /* Remove temporary status message. */
+          statusElement.remove();
+        } catch (error) {
+          /* ---------------------------------------------
+             STEP 14: ERROR HANDLING
+             ---------------------------------------------
+             Logs the error for developers and displays
+             a readable error message to website visitors.
+             Examples of potential errors:
+             - Worker connection failure
+             - CORS rejection
+             - Authentication failure
+             - DocsGPT API error
+             - Interrupted response stream
+             --------------------------------------------- */
+          console.error("DocsGPT chat error:", error);
+          statusElement.remove();
+          if (answerElement && !answerText) {
+            answerElement.remove();
+          }
+          createMessage(
+            error.message ||
+            "Something went wrong while contacting the assistant.",
+            "error"
+          );
+        } finally {
+          /* ---------------------------------------------
+             STEP 15: RESTORE CHAT INPUT
+             ---------------------------------------------
+             Runs whether the request succeeds or fails.
+             Re-enables the input and send button so the
+             visitor can submit another question.
+             --------------------------------------------- */
+          isSending = false;
+          sendButton.disabled = false;
+          questionInput.disabled = false;
+          questionInput.focus();
+          messages.scrollTop = messages.scrollHeight;
+        }
+      }
+      /* =====================================================
+         9.13 SEND BUTTON AND KEYBOARD INTERACTION
+         =====================================================
+         PURPOSE:
+         Connects the send button and keyboard shortcuts
+         to the sendMessage() function.
+         SEND BUTTON:
+         Submits the question when clicked.
+         ENTER:
+         Submits the question.
+         SHIFT + ENTER:
+         Adds a new line without submitting.
+         This provides a familiar chat experience for
+         website visitors.
+         ===================================================== */
+      sendButton.addEventListener("click", sendMessage);
+      questionInput.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage();
+        }
       });
-    </script>
-
-  </body>
+    })();
+  </script>
+</body>
 </html>

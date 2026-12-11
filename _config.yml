@@ -1,11 +1,14 @@
-
 #### IMPORTANT #####
 # You will need to change url and potentially baseurl after cloning repository and trying to run the site from your account. Remember to changeback to the original url and baseurl before pushing revisions.
 
 title:  Data Visualization Guidance
 description: Draft guidance developed to help devopers create high-quality data visualization.
-url: "https://emolfino-census.github.io/"
+url: "https://emolfino-census.github.io"
 baseurl: "/data_viz_guidance"
+
+# Cloudflare Worker URL for the embedded DocsGPT chatbot
+docsgpt_worker_url: "https://census-viz-docsgpt-proxy.melissajr19.workers.dev"
+
 remote_theme: pages-themes/cayman@v0.2.0
 plugins:
   - jekyll-remote-theme
@@ -66,7 +69,6 @@ navigation:
       - title: Tree Map
         url: treemap
 
-
   - title: Components
     sub_pages:
       - title: 508 Compliance
@@ -105,10 +107,12 @@ navigation:
         url: typography
       - title: Visualizing Uncertainty
         url: uncertainty
+
   - title: Additional Information
     sub_pages:
       - title: References
         url: references
+
 exclude:
   - review/baseline_originals
   - review/proposed_before_combination
