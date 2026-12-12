@@ -237,13 +237,28 @@
       color: #555;
       background: #f7f9fb;
     }
-    .chat-message.assistant .markdown-body table {
+    .chat-message.assistant .markdown-body .chat-table-wrap {
       display: block;
+      width: 100%;
       max-width: 100%;
       overflow-x: auto;
-      border-collapse: collapse;
       margin: .8em 0;
+      border-radius: 6px;
+    }
+    .chat-message.assistant .markdown-body table {
+      display: table;
+      width: max-content;
+      min-width: 100%;
+      max-width: 100%;
+      border-collapse: collapse;
+      margin: 0;
       font-size: .92em;
+      white-space: normal;
+    }
+    .chat-message.assistant .markdown-body th,
+    .chat-message.assistant .markdown-body td {
+      min-width: 70px;
+      vertical-align: top;
     }
     .chat-message.assistant .markdown-body th,
     .chat-message.assistant .markdown-body td {
@@ -463,10 +478,15 @@
        longer conversations without expanding the window.
        ----------------------------------------------------- */
     .chat-messages {
-      flex: 1;
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
       overflow-y: auto;
       padding: 18px;
       background: #fff;
+      box-sizing: border-box;
     }
     /* -----------------------------------------------------
        WELCOME SCREEN
@@ -513,9 +533,30 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 22px;
+      margin: 22px auto 0;
+      width: 100%;
+      max-width: 720px;
+      text-align: left;
+    }
+    .suggested-questions h4 {
+      margin: 0 0 3px;
+      color: #606c71;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    #suggested-question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
     }
     .suggested-question {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
       text-align: left;
       background: #f5f7fb;
       border: 1px solid #e3e8ef;
@@ -523,10 +564,38 @@
       padding: 11px 13px;
       color: #1F4E79;
       font-size: 13px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
       cursor: pointer;
     }
     .suggested-question:hover {
       background: #eaf1f8;
+    }
+    .suggested-error {
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 6px 0;
+    }
+    .suggested-retry {
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: #fff;
+      color: #1F4E79;
+      padding: 7px 11px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .suggested-retry:hover {
+      background: #f1f5f9;
+    }
+    .suggested-loading,
+    .suggested-error {
+      margin: 4px 0;
+      color: #6b7280;
+      font-size: 12px;
+      line-height: 1.4;
     }
     /* -----------------------------------------------------
        MESSAGE BUBBLES
@@ -537,13 +606,16 @@
        responses returned by the assistant.
        ----------------------------------------------------- */
     .chat-message {
+      position: relative;
+      box-sizing: border-box;
+      min-width: 0;
       margin: 12px 0;
       max-width: 92%;
       padding: 12px 14px;
       border-radius: 13px;
       font-size: 14px;
       line-height: 1.55;
-      white-space: pre-wrap;
+      white-space: normal;
       overflow-wrap: anywhere;
     }
     .chat-message.user {
@@ -553,7 +625,10 @@
       border-bottom-right-radius: 4px;
     }
     .chat-message.assistant {
-      margin-right: auto;
+      align-self: stretch;
+      width: 100%;
+      max-width: 100%;
+      margin-right: 0;
       background: #f6f7f8;
       color: #202124;
       border-bottom-left-radius: 4px;
@@ -569,6 +644,102 @@
       padding: 4px 2px 10px;
     }
     /* -----------------------------------------------------
+       LIVE DOCSGPT ACTIVITY PANEL
+       ----------------------------------------------------- */
+    .chat-activity {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border: 1px solid #dfe4ea;
+      border-radius: 10px;
+      background: #fff;
+      color: #384454;
+      font-size: 12px;
+    }
+    .chat-activity summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      color: #294b68;
+      user-select: none;
+    }
+    .chat-activity summary::-webkit-details-marker { display: none; }
+    .chat-activity summary::before {
+      content: "▸";
+      color: #1F4E79;
+      transition: transform .15s ease;
+    }
+    .chat-activity[open] summary::before { transform: rotate(90deg); }
+    .chat-activity-status {
+      margin-left: auto;
+      color: #687586;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .chat-activity-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 2px;
+      padding: 0;
+      list-style: none;
+    }
+    .chat-activity-item {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 8px;
+      min-width: 0;
+      line-height: 1.45;
+    }
+    .chat-activity-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 4px;
+      border-radius: 50%;
+      background: #9aa5b1;
+    }
+    .chat-activity-dot.chat-thought-icon {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      width: 16px;
+      height: 18px;
+      margin-top: 0;
+      border-radius: 0;
+      background: transparent !important;
+      box-shadow: none !important;
+      animation: none !important;
+      color: #7b63a9;
+    }
+    .chat-thought-icon svg { width: 16px; height: 16px; }
+    .chat-activity-item[data-status="active"] .chat-thought-icon { color: #1e6bb8; }
+    .chat-activity-item[data-status="active"] .chat-activity-dot {
+      background: #1e6bb8;
+      box-shadow: 0 0 0 3px rgba(30,107,184,.13);
+      animation: chat-activity-pulse 1.4s ease-in-out infinite;
+    }
+    .chat-activity-item[data-status="completed"] .chat-activity-dot { background: #27945f; }
+    .chat-activity-item[data-status="error"] .chat-activity-dot { background: #c43d3d; }
+    .chat-activity-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .chat-activity-state {
+      color: #77818e;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    @keyframes chat-activity-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+
+    /* -----------------------------------------------------
        SOURCE REFERENCES
        -----------------------------------------------------
        Source information returned by DocsGPT is displayed
@@ -581,10 +752,118 @@
        when a valid HTTP or HTTPS address is available.
        ----------------------------------------------------- */
     .chat-sources {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       border-top: 1px solid #e6e6e6;
       margin-top: 10px;
       padding-top: 10px;
       font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+    .chat-sources details > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 38px;
+      padding: 3px 8px;
+      border: 0;
+      border-radius: 24px;
+      background: transparent;
+      cursor: pointer;
+      list-style: none;
+      color: #555b65;
+      font-weight: 700;
+      user-select: none;
+      transition: background .15s ease;
+    }
+    .chat-sources details > summary:hover { background: #f4f1fa; }
+    .chat-sources-icon {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      color: #68717d;
+    }
+    .chat-source-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 22px;
+      background: #eee8fa;
+      color: #7955bd;
+      font-size: 14px;
+      font-weight: 700;
+      box-sizing: border-box;
+    }
+    .chat-sources details > summary::-webkit-details-marker { display: none; }
+    .chat-sources details > summary::after {
+      content: "›";
+      margin-left: 2px;
+      color: #777;
+      font-size: 22px;
+      line-height: 1;
+      transform: rotate(0deg);
+      transition: transform .15s ease;
+    }
+    .chat-sources details[open] > summary::after {
+      transform: rotate(90deg);
+    }
+    .chat-source-item {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      margin: 7px 0;
+      padding: 8px 9px;
+      border: 1px solid #e2e7ec;
+      border-radius: 7px;
+      background: rgba(255,255,255,.72);
+      scroll-margin: 90px;
+    }
+    .chat-source-item.is-highlighted {
+      outline: 2px solid #6ba3d6;
+      background: #edf5fc;
+    }
+    .chat-source-snippet,
+    .chat-source-location {
+      display: block;
+      margin: 5px 0 0;
+      color: #65717e;
+      line-height: 1.45;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .chat-source-location { font-size: 11px; }
+    .chat-citation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 25px;
+      height: 23px;
+      margin: 0 3px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 20px;
+      background: #eee8fa;
+      color: #7955bd;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+    .chat-citation:hover,
+    .chat-citation:focus-visible {
+      background: #ded2f3;
+      color: #56358f;
+      outline: 2px solid #bba5e3;
+      outline-offset: 1px;
     }
     .chat-sources strong {
       display: block;
@@ -651,18 +930,23 @@
       padding: 7px 8px 7px 15px;
     }
     #chat-question {
-      flex: 1;
+      display: block;
+      flex: 1 1 auto;
       min-width: 0;
+      min-height: 24px;
+      max-height: min(220px, 35vh);
       border: none;
       outline: none;
       resize: none;
+      overflow-y: hidden;
       font-family: inherit;
       font-size: 14px;
-      line-height: 1.4;
-      max-height: 100px;
+      line-height: 1.45;
       padding: 7px 0;
       background: transparent;
+      box-sizing: border-box;
     }
+    #chat-question.has-overflow { overflow-y: auto; }
     #chat-send {
       background: #1F4E79;
       color: white;
@@ -684,6 +968,127 @@
       color: #888;
       padding-top: 9px;
     }
+    /* -----------------------------------------------------
+       OPTIONAL DOCSGPT DARK THEME
+       The site uses the light theme by default. The dark theme
+       styles remain available for an intentional future switch.
+       ----------------------------------------------------- */
+    #docsgpt-chat[data-theme="dark"] .chat-window {
+      background: #202124;
+      border-color: #383a3f;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-header,
+    #docsgpt-chat[data-theme="dark"] .chat-input-area {
+      background: #202124;
+      border-color: #383a3f;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-header-title,
+    #docsgpt-chat[data-theme="dark"] .chat-welcome h3 {
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-header-subtitle,
+    #docsgpt-chat[data-theme="dark"] .chat-welcome p,
+    #docsgpt-chat[data-theme="dark"] .chat-footer {
+      color: #b8bdc4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-messages {
+      background: #202124;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant {
+      background: #292a2d;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.user {
+      background: #343746;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body h1,
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body h2,
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body h3,
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body h4 {
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body th {
+      background: #34363b;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body td,
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body th {
+      border-color: #50535a;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body pre {
+      background: #17181a;
+      border-color: #45484f;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-message.assistant .markdown-body :not(pre) > code {
+      background: #3a3d42;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-activity {
+      background: #25272b;
+      border-color: #41444b;
+      color: #d5d9df;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-activity summary {
+      color: #e1e6ec;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-activity-status,
+    #docsgpt-chat[data-theme="dark"] .chat-activity-state {
+      color: #aab2bd;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-sources {
+      border-color: #41444b;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-sources summary {
+      color: #e1e6ec;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-source-item {
+      background: #25272b;
+      border-color: #41444b;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-source-snippet,
+    #docsgpt-chat[data-theme="dark"] .chat-source-location {
+      color: #b8c0ca;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-source-item.is-highlighted {
+      background: #263749;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-input-row {
+      background: #292a2d;
+      border-color: #50535a;
+    }
+    #docsgpt-chat[data-theme="dark"] #chat-question {
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] #chat-question::placeholder {
+      color: #aeb4bc;
+    }
+    #docsgpt-chat[data-theme="dark"] .suggested-questions h4 {
+      color: #dfe3e8;
+    }
+    #docsgpt-chat[data-theme="dark"] .suggested-question {
+      background: #25272b;
+      border-color: #41444b;
+      color: #f1f3f4;
+    }
+    #docsgpt-chat[data-theme="dark"] .suggested-question:hover {
+      background: #30343a;
+      border-color: #68717d;
+    }
+    #docsgpt-chat[data-theme="dark"] .suggested-loading,
+    #docsgpt-chat[data-theme="dark"] .suggested-error {
+      color: #b8c0ca;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-icon-button {
+      color: #c3c8d0;
+    }
+    #docsgpt-chat[data-theme="dark"] .chat-icon-button:hover {
+      color: #fff;
+      background: #34363b;
+    }
+
     /* -----------------------------------------------------
        RESPONSIVE DESIGN
        -----------------------------------------------------
@@ -719,8 +1124,28 @@
       .chat-header-title { font-size: 15px; }
       .chat-header-actions { gap: 2px; }
       .chat-icon-button { width: 34px; height: 34px; }
-      .chat-message { max-width: 96%; }
+      .chat-message.user { max-width: 96%; }
+      .chat-message.assistant { width: 100%; max-width: 100%; }
+      .chat-input-row { border-radius: 18px; }
+      #chat-question { max-height: min(180px, 30vh); }
 
+    }
+    /* Expanded mode uses the full available message width; collapsed mode
+       remains constrained by the floating panel's own width. */
+    .chat-window.expanded .chat-messages {
+      padding: 24px clamp(18px, 3vw, 48px);
+    }
+    .chat-window.expanded .chat-message.assistant {
+      align-self: stretch;
+      width: 100%;
+      max-width: 100%;
+    }
+    .chat-window.expanded .chat-message .markdown-body,
+    .chat-window.expanded .chat-activity,
+    .chat-window.expanded .chat-sources {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
   </style>
 </head>
@@ -867,7 +1292,7 @@
        JavaScript below controls its behavior and connects
        it to the Cloudflare Worker.
        ===================================================== -->
-  <div id="docsgpt-chat">
+  <div id="docsgpt-chat" data-theme="light">
     <!-- CHAT LAUNCHER -->
     <button class="chat-launcher" id="chat-launcher" type="button"
       aria-label="Open Visualization Guidance Assistant">
@@ -959,26 +1384,17 @@
           </p>
           <!--
             SUGGESTED QUESTIONS
-            These buttons provide example questions for
-            website visitors.
-            To modify the examples, change the text inside
-            each button. The JavaScript automatically uses
-            the button text as the submitted question.
+            This list is loaded from the DocsGPT agent's
+            configured starters through the Cloudflare
+            Worker /starters route. Update starters in
+            DocsGPT instead of hard-coding duplicates here.
           -->
-          <div class="suggested-questions">
-            <button class="suggested-question">
-              Which visualization is best for my analytical question?
-            </button>
-            <button class="suggested-question">
-              How do I create a choropleth map using Census data?
-            </button>
-            <button class="suggested-question">
-              Show me an example using Python.
-            </button>
-            <button class="suggested-question">
-              What accessibility standards should I follow?
-            </button>
-          </div>
+          <section class="suggested-questions" aria-labelledby="suggested-questions-label">
+            <h4 id="suggested-questions-label">Suggested questions</h4>
+            <div id="suggested-question-list" aria-live="polite">
+              <p class="suggested-loading">Loading the questions configured in DocsGPT...</p>
+            </div>
+          </section>
         </div>
       </div>
       <!-- CHAT INPUT AREA -->
@@ -1091,7 +1507,8 @@
        * The URL is public configuration; the DocsGPT API key
        * remains private in the Cloudflare Worker secret store.
        */
-      const WORKER_URL = {{ site.docsgpt_worker_url | default: "" | jsonify }};
+      const WORKER_URL_CONFIG = {{ site.docsgpt_worker_url | default: "" | jsonify }};
+      const WORKER_URL = String(WORKER_URL_CONFIG || "").replace(/\/+$/, "");
       /* -----------------------------------------------------
          B. CHAT API ENDPOINT
          -----------------------------------------------------
@@ -1113,6 +1530,15 @@
          Update this endpoint if the Worker route changes.
          ----------------------------------------------------- */
       const CHAT_ENDPOINT = `${WORKER_URL}/chat`;
+      /*
+       * Required Cloudflare Worker route:
+       *   GET /starters
+       * The Worker should POST { api_key: env.DOCSGPT_API_KEY } to
+       * https://gptcloud.arc53.com/api/agent_starters and return
+       * the resulting { starters: [...] } JSON. Add the same CORS
+       * headers used by /chat. Keep the agent key as a Worker secret.
+       */
+      const STARTERS_ENDPOINT = `${WORKER_URL}/starters`;
       /* -----------------------------------------------------
          C. ARTIFACT DOWNLOAD ENDPOINT
          -----------------------------------------------------
@@ -1166,6 +1592,7 @@
       const welcome = document.getElementById("chat-welcome");
       const questionInput = document.getElementById("chat-question");
       const sendButton = document.getElementById("chat-send");
+      const suggestedQuestionList = document.getElementById("suggested-question-list");
       /* =====================================================
          9.3 CONVERSATION STATE MANAGEMENT
          =====================================================
@@ -1186,6 +1613,8 @@
          ===================================================== */
       let conversationId = null;
       let isSending = false;
+      let startersLoaded = false;
+      let startersLoading = false;
       /* =====================================================
          9.4 OPEN AND CLOSE CHATBOT
          =====================================================
@@ -1201,7 +1630,9 @@
       launcher.addEventListener("click", () => {
         chatWindow.classList.add("open");
         launcher.classList.add("is-hidden");
+        loadAgentStarters();
         questionInput.focus();
+        autoResizeQuestionInput();
       });
       expandButton.addEventListener("click", () => {
         const expanded = chatWindow.classList.toggle("expanded");
@@ -1242,6 +1673,8 @@
         messages.appendChild(welcome);
         welcome.style.display = "block";
         questionInput.value = "";
+        autoResizeQuestionInput();
+        loadAgentStarters();
         questionInput.focus();
       });
       /* =====================================================
@@ -1257,13 +1690,114 @@
          To change the suggested questions, edit the button
          text in the HTML section above.
          ===================================================== */
-      document.querySelectorAll(".suggested-question")
-        .forEach(button => {
-          button.addEventListener("click", () => {
-            questionInput.value = button.textContent.trim();
-            sendMessage();
-          });
+      suggestedQuestionList?.addEventListener("click", event => {
+        const button = event.target.closest(".suggested-question");
+        if (!button || isSending) return;
+        questionInput.value = button.textContent.trim();
+        autoResizeQuestionInput();
+        sendMessage();
+      });
+
+      /*
+       * Populate the welcome screen from the agent's configured
+       * DocsGPT starters. Do not maintain a duplicate static list here.
+       */
+      function renderSuggestedQuestions(starters) {
+        if (!suggestedQuestionList) return;
+        suggestedQuestionList.replaceChildren();
+
+        const validStarters = Array.isArray(starters)
+          ? starters.filter(item => typeof item === "string" && item.trim())
+          : [];
+
+        if (!validStarters.length) {
+          const empty = document.createElement("p");
+          empty.className = "suggested-loading";
+          empty.textContent = "No suggested questions are configured for this assistant.";
+          suggestedQuestionList.appendChild(empty);
+          return;
+        }
+
+        validStarters.forEach(question => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "suggested-question";
+          button.textContent = question.trim();
+          suggestedQuestionList.appendChild(button);
         });
+      }
+
+      async function loadAgentStarters() {
+        if (startersLoaded || startersLoading || !suggestedQuestionList) return;
+        if (!WORKER_URL) {
+          suggestedQuestionList.textContent =
+            "Suggested questions are unavailable because the Cloudflare Worker URL is not configured. You can still type a question below.";
+          console.error("DocsGPT starters: docsgpt_worker_url is missing from _config.yml.");
+          return;
+        }
+
+        startersLoading = true;
+
+        try {
+          const response = await fetch(STARTERS_ENDPOINT, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+          });
+
+          const responseText = await response.text();
+          let payload = {};
+          try {
+            payload = responseText ? JSON.parse(responseText) : {};
+          } catch {
+            throw new Error(`Worker returned a non-JSON response (HTTP ${response.status}).`);
+          }
+
+          if (!response.ok) {
+            const detail = payload.details || payload.error || response.statusText;
+            throw new Error(`Starter request failed (HTTP ${response.status}): ${detail}`);
+          }
+
+          if (!Array.isArray(payload.starters)) {
+            throw new Error("The Worker response did not include a starters array.");
+          }
+
+          renderSuggestedQuestions(payload.starters);
+          startersLoaded = true;
+        } catch (error) {
+          console.error("DocsGPT starter questions:", error);
+          suggestedQuestionList.replaceChildren();
+
+          const note = document.createElement("p");
+          note.className = "suggested-error";
+          note.textContent = "Suggested questions could not be loaded. You can still type a question below.";
+          suggestedQuestionList.appendChild(note);
+
+          const retryButton = document.createElement("button");
+          retryButton.type = "button";
+          retryButton.className = "suggested-retry";
+          retryButton.textContent = "Try again";
+          retryButton.addEventListener("click", () => {
+            loadAgentStarters();
+          });
+          suggestedQuestionList.appendChild(retryButton);
+        } finally {
+          startersLoading = false;
+        }
+      }
+
+      /* Grow the message composer as the visitor types. */
+      function autoResizeQuestionInput() {
+        if (!questionInput) return;
+        questionInput.style.height = "auto";
+        const maxHeight = Math.min(220, Math.floor(window.innerHeight * 0.35));
+        const nextHeight = Math.min(questionInput.scrollHeight, maxHeight);
+        questionInput.style.height = `${Math.max(24, nextHeight)}px`;
+        questionInput.classList.toggle("has-overflow", questionInput.scrollHeight > maxHeight);
+      }
+
+      questionInput.addEventListener("input", autoResizeQuestionInput);
+      window.addEventListener("resize", autoResizeQuestionInput);
       /* =====================================================
          9.7 MESSAGE CREATION
          =====================================================
@@ -1277,32 +1811,168 @@
          Identifies whether the message is from the user,
          assistant, or an error.
          SECURITY:
-         textContent is used instead of innerHTML so that
-         response text is treated as text rather than
-         executable HTML.
+         User-submitted text is added with textContent.
+         Assistant Markdown is sanitized with DOMPurify
+         before it is inserted into the response container.
          NOTE:
-         This basic implementation displays plain text.
-         It does not currently render Markdown formatting
-         such as headings, tables, or code blocks.
+         GFM tables are normalized before parsing, and
+         numbered citations are linked to their sources.
          ===================================================== */
-      function renderAssistantMarkdown(element, markdown) {
+      function normalizeMarkdownTables(markdown) {
+        const lines = String(markdown || "").split(/\r?\n/);
+        const output = [];
+        let insideFence = false;
+
+        const isFence = line => /^\s*(```|~~~)/.test(line);
+        const looksLikeTableRow = line => line.trim().includes("|");
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (isFence(line)) {
+            insideFence = !insideFence;
+            output.push(line);
+            continue;
+          }
+
+          if (!insideFence && line.trim() === "") {
+            const previous = output.length ? output[output.length - 1] : "";
+            let nextIndex = i + 1;
+            while (nextIndex < lines.length && lines[nextIndex].trim() === "") nextIndex++;
+            const next = lines[nextIndex] || "";
+
+            // Remove blank lines only when they split adjacent Markdown table rows.
+            if (looksLikeTableRow(previous) && looksLikeTableRow(next)) continue;
+          }
+          output.push(line);
+        }
+
+        return output.join("\n");
+      }
+
+      function wrapMarkdownTables(container) {
+        container.querySelectorAll("table").forEach(table => {
+          if (table.parentElement?.classList.contains("chat-table-wrap")) return;
+          const wrapper = document.createElement("div");
+          wrapper.className = "chat-table-wrap";
+          table.parentNode.insertBefore(wrapper, table);
+          wrapper.appendChild(table);
+        });
+      }
+
+      function linkifyCitations(container, sourceList) {
+        if (!Array.isArray(sourceList) || !sourceList.length) return;
+
+        const walker = document.createTreeWalker(
+          container,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode(node) {
+              const parent = node.parentElement;
+              if (!parent || !/\[\d+(?:\s*,\s*\d+)*\]/.test(node.nodeValue || "")) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              if (parent.closest("pre, code, a, button, script, style")) {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          }
+        );
+
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(node => {
+          const text = node.nodeValue;
+          const pattern = /\[(\d+(?:\s*,\s*\d+)*)\]/g;
+          let match;
+          let lastIndex = 0;
+          let changed = false;
+          const fragment = document.createDocumentFragment();
+
+          while ((match = pattern.exec(text)) !== null) {
+            const indexes = match[1].split(",").map(value => Number(value.trim()));
+            if (!indexes.some(index => index >= 1 && index <= sourceList.length)) continue;
+
+            changed = true;
+            if (match.index > lastIndex) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            }
+
+            indexes.forEach((index, position) => {
+              if (position) fragment.appendChild(document.createTextNode(" "));
+              if (index < 1 || index > sourceList.length) {
+                fragment.appendChild(document.createTextNode(`[${index}]`));
+                return;
+              }
+
+              // DocsGPT citation numbers are 1-based and follow the ordered
+              // source-passage list. mergeSources() intentionally preserves
+              // every passage, including repeated URLs/titles.
+              const source = sourceList[index - 1] || {};
+              const sourceTitle = source.title || source.filename || source.name || `Source ${index}`;
+              const snippet = source.text || source.content || source.snippet || source.chunk || "";
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "chat-citation";
+              button.dataset.sourceIndex = String(index - 1);
+              button.textContent = String(index);
+              button.title = snippet
+                ? `${sourceTitle}: ${String(snippet).slice(0, 240)}`
+                : `Show ${sourceTitle}`;
+              button.setAttribute("aria-label", `Show source ${index}: ${sourceTitle}`);
+              button.addEventListener("click", () => {
+                const message = container.closest(".chat-message");
+                const sourceItem = message?.querySelector(`.chat-source-item[data-source-index="${index - 1}"]`);
+                const details = message?.querySelector(".chat-sources details");
+                if (details) details.open = true;
+                if (sourceItem) {
+                  sourceItem.scrollIntoView({ behavior: "smooth", block: "center" });
+                  sourceItem.classList.add("is-highlighted");
+                  window.setTimeout(() => sourceItem.classList.remove("is-highlighted"), 1800);
+                }
+              });
+              fragment.appendChild(button);
+            });
+
+            lastIndex = match.index + match[0].length;
+          }
+
+          if (changed) {
+            if (lastIndex < text.length) {
+              fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+            }
+            node.parentNode.replaceChild(fragment, node);
+          }
+        });
+      }
+
+      function renderAssistantMarkdown(element, markdown, sourceList = []) {
         // Fall back to safe plain text if either CDN library is unavailable.
         if (!window.marked || !window.DOMPurify) {
           element.textContent = markdown;
           return;
         }
-        const html = window.marked.parse(markdown, {
+
+        const normalized = normalizeMarkdownTables(markdown);
+        const html = window.marked.parse(normalized, {
           gfm: true,
-          breaks: true
+          breaks: true,
+          tables: true
         });
         element.innerHTML = window.DOMPurify.sanitize(html, {
           USE_PROFILES: { html: true }
         });
+
+        wrapMarkdownTables(element);
+        linkifyCitations(element, sourceList);
+
         // Add copy controls to fenced code blocks.
         element.querySelectorAll("pre").forEach(pre => {
           if (pre.querySelector(".chat-code-copy")) return;
           const code = pre.querySelector("code");
           if (!code) return;
+
           const copyButton = document.createElement("button");
           copyButton.type = "button";
           copyButton.className = "chat-code-copy";
@@ -1319,6 +1989,7 @@
           pre.insertBefore(copyButton, pre.firstChild);
         });
       }
+
       function addMessageActions(element, text, type) {
         const toolbar = document.createElement("div");
         toolbar.className = "chat-message-toolbar";
@@ -1372,10 +2043,103 @@
         element.appendChild(toolbar);
       }
 
+      function createActivityPanel(element) {
+        const panel = document.createElement("details");
+        panel.className = "chat-activity";
+        panel.open = false;
+
+        const summary = document.createElement("summary");
+        const reasoningIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        reasoningIcon.setAttribute("viewBox", "0 0 24 24");
+        reasoningIcon.setAttribute("fill", "none");
+        reasoningIcon.setAttribute("stroke", "currentColor");
+        reasoningIcon.setAttribute("stroke-width", "1.8");
+        reasoningIcon.setAttribute("stroke-linecap", "round");
+        reasoningIcon.setAttribute("stroke-linejoin", "round");
+        reasoningIcon.setAttribute("aria-hidden", "true");
+        reasoningIcon.style.width = "22px";
+        reasoningIcon.style.height = "22px";
+        reasoningIcon.innerHTML = '<path d="M7 18h11a4 4 0 0 0 .5-8A6 6 0 0 0 7 8a5 5 0 0 0 0 10Z"></path>';
+        summary.appendChild(reasoningIcon);
+        summary.appendChild(document.createTextNode("Reasoning"));
+
+        const status = document.createElement("span");
+        status.className = "chat-activity-status";
+        status.textContent = "Starting";
+        summary.appendChild(status);
+
+        const list = document.createElement("ol");
+        list.className = "chat-activity-list";
+        panel.appendChild(summary);
+        panel.appendChild(list);
+
+        element._chatActivity = {
+          panel,
+          list,
+          status,
+          items: new Map()
+        };
+        element.appendChild(panel);
+        return element._chatActivity;
+      }
+
+      function updateActivity(element, key, label, state = "completed") {
+        if (!element) return;
+        const activity = element._chatActivity || createActivityPanel(element);
+        let item = activity.items.get(key);
+
+        if (!item) {
+          item = document.createElement("li");
+          item.className = "chat-activity-item";
+          item.dataset.status = state;
+
+          const dot = document.createElement("span");
+          dot.className = "chat-activity-dot";
+          dot.setAttribute("aria-hidden", "true");
+          if (key === "reasoning") {
+            dot.classList.add("chat-thought-icon");
+            dot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"></path><path d="M8 14c-1.3-1.1-2-2.7-2-4.5a6 6 0 1 1 12 0c0 1.8-.7 3.4-2 4.5-.7.6-1 1.3-1 2h-6c0-.7-.3-1.4-1-2Z"></path></svg>';
+          }
+
+          const title = document.createElement("span");
+          title.className = "chat-activity-label";
+
+          const stateLabel = document.createElement("span");
+          stateLabel.className = "chat-activity-state";
+
+          item.append(dot, title, stateLabel);
+          activity.list.appendChild(item);
+          activity.items.set(key, item);
+        }
+
+        item.dataset.status = state;
+        item.querySelector(".chat-activity-label").textContent = label;
+
+        const stateText = {
+          active: "In progress",
+          completed: "Completed",
+          error: "Failed",
+          waiting: "Waiting"
+        }[state] || state;
+
+        item.querySelector(".chat-activity-state").textContent = stateText;
+        activity.status.textContent = state === "completed" ? "Updated" :
+          state === "error" ? "Needs attention" :
+          state === "waiting" ? "Waiting" : "Working";
+      }
+
+      function setActivityComplete(element, label = "Response complete") {
+        if (!element?._chatActivity) return;
+        updateActivity(element, "turn-complete", label, "completed");
+        element._chatActivity.status.textContent = "Complete";
+      }
+
       function createMessage(text, type) {
         const element = document.createElement("div");
         element.className = `chat-message ${type}`;
+
         if (type === "assistant") {
+          createActivityPanel(element);
           const markdownContainer = document.createElement("div");
           markdownContainer.className = "markdown-body";
           element.appendChild(markdownContainer);
@@ -1386,11 +2150,13 @@
           textContainer.textContent = text;
           element.appendChild(textContainer);
         }
+
         addMessageActions(element, text, type);
         messages.appendChild(element);
         messages.scrollTop = messages.scrollHeight;
         return element;
       }
+
       /* =====================================================
          9.8 STATUS MESSAGE
          =====================================================
@@ -1403,14 +2169,14 @@
          The status message is removed when the request
          finishes or an error occurs.
          ===================================================== */
-      function updateAssistantAnswer(element, text) {
+      function updateAssistantAnswer(element, text, sourceList = []) {
         let body = element.querySelector(".markdown-body");
         if (!body) {
           body = document.createElement("div");
           body.className = "markdown-body";
-          element.replaceChildren(body);
+          element.appendChild(body);
         }
-        renderAssistantMarkdown(body, text);
+        renderAssistantMarkdown(body, text, sourceList);
       }
       function addStatus(text) {
         const element = document.createElement("div");
@@ -1442,48 +2208,177 @@
          This displays source references, not a complete
          citation-management system.
          ===================================================== */
-      function addSources(container, sourceList) {
-        if (!Array.isArray(sourceList) || sourceList.length === 0) {
-          return;
+      function getSourceTitle(source, index) {
+        if (typeof source === "string") {
+          return source.split("/").filter(Boolean).pop() || source;
         }
+        return source?.title || source?.filename || source?.name ||
+          source?.metadata?.title || `Source ${index + 1}`;
+      }
+
+      function getSourceUrl(source) {
+        const candidates = [
+          typeof source === "string" ? source : "",
+          source?.url, source?.link, source?.href, source?.source_url, source?.source
+        ];
+        for (const candidate of candidates) {
+          if (typeof candidate !== "string" || !candidate.trim()) continue;
+          try {
+            const parsed = new URL(candidate);
+            if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+              return parsed.href;
+            }
+          } catch {
+            // A source path is descriptive metadata, not a browser URL.
+          }
+        }
+        return "";
+      }
+
+      function getSourceSnippet(source) {
+        const value = source?.text || source?.content || source?.snippet ||
+          source?.chunk || source?.page_content || source?.metadata?.text || "";
+        return typeof value === "string" ? value : "";
+      }
+
+      function addSources(container, sourceList) {
+        if (!Array.isArray(sourceList) || sourceList.length === 0) return;
+
+        const oldWrapper = container.querySelector(".chat-sources");
+        if (oldWrapper) oldWrapper.remove();
+
         const wrapper = document.createElement("div");
         wrapper.className = "chat-sources";
-        const heading = document.createElement("strong");
-        heading.textContent = "Sources";
-        wrapper.appendChild(heading);
-        sourceList.forEach(source => {
-          const title =
-            source.title || source.filename || "Source";
-          const url =
-            source.source || source.url;
-          const item = document.createElement("div");
+
+        const details = document.createElement("details");
+        // Match the DocsGPT widget pattern: keep the source list
+        // collapsed initially while showing its total count.
+        details.open = false;
+
+        const summary = document.createElement("summary");
+        summary.setAttribute("aria-label", `Show ${sourceList.length} sources`);
+
+        const databaseIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        databaseIcon.setAttribute("viewBox", "0 0 24 24");
+        databaseIcon.setAttribute("fill", "none");
+        databaseIcon.setAttribute("stroke", "currentColor");
+        databaseIcon.setAttribute("stroke-width", "1.8");
+        databaseIcon.setAttribute("stroke-linecap", "round");
+        databaseIcon.setAttribute("stroke-linejoin", "round");
+        databaseIcon.setAttribute("aria-hidden", "true");
+        databaseIcon.classList.add("chat-sources-icon");
+        databaseIcon.innerHTML = '<ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path>';
+
+        const sourcesLabel = document.createElement("span");
+        sourcesLabel.textContent = "Sources";
+
+        const countBadge = document.createElement("span");
+        countBadge.className = "chat-source-count";
+        countBadge.textContent = String(sourceList.length);
+
+        summary.append(databaseIcon, sourcesLabel, countBadge);
+        details.appendChild(summary);
+
+        const list = document.createElement("div");
+        list.className = "chat-source-list";
+
+        sourceList.forEach((source, index) => {
+          const item = document.createElement("article");
+          item.className = "chat-source-item";
+          item.dataset.sourceIndex = String(index);
+
+          const title = getSourceTitle(source, index);
+          const url = getSourceUrl(source);
+          const titleElement = url
+            ? document.createElement("a")
+            : document.createElement("strong");
+
           if (url) {
-            try {
-              const parsed = new URL(url);
-              if (
-                parsed.protocol === "https:" ||
-                parsed.protocol === "http:"
-              ) {
-                const link = document.createElement("a");
-                link.className = "chat-source-link";
-                link.href = parsed.href;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-                link.textContent = title;
-                item.appendChild(link);
-              } else {
-                item.textContent = title;
-              }
-            } catch {
-              item.textContent = title;
-            }
-          } else {
-            item.textContent = title;
+            titleElement.href = url;
+            titleElement.target = "_blank";
+            titleElement.rel = "noopener noreferrer";
+            titleElement.className = "chat-source-link";
           }
-          wrapper.appendChild(item);
+          titleElement.textContent = `${index + 1}. ${title}`;
+          item.appendChild(titleElement);
+
+          const snippet = getSourceSnippet(source);
+          if (snippet) {
+            const excerpt = document.createElement("span");
+            excerpt.className = "chat-source-snippet";
+            excerpt.textContent = snippet.length > 900
+              ? `${snippet.slice(0, 900).trim()}…`
+              : snippet;
+            item.appendChild(excerpt);
+          }
+
+          const location = typeof source === "string"
+            ? (url ? "" : source)
+            : source?.source || source?.path || source?.file_path;
+          if (typeof location === "string" && location && location !== url) {
+            const locationElement = document.createElement("span");
+            locationElement.className = "chat-source-location";
+            locationElement.textContent = location;
+            item.appendChild(locationElement);
+          }
+
+          list.appendChild(item);
         });
-        container.appendChild(wrapper);
+
+        details.appendChild(list);
+        wrapper.appendChild(details);
+
+        // Place Sources before the activity panel and answer, as in
+        // the DocsGPT widget. Citation buttons still open and highlight
+        // the matching source item inside this accordion.
+        const activityPanel = container._chatActivity?.panel;
+        container.insertBefore(wrapper, activityPanel || container.firstChild);
       }
+
+      function normalizeSourcePayload(event) {
+        if (!event || typeof event !== "object") return [];
+        const candidates = [
+          event.source,
+          event.sources,
+          event.data?.source,
+          event.data?.sources,
+          event.data?.source_list
+        ];
+        for (const candidate of candidates) {
+          if (Array.isArray(candidate)) return candidate;
+          if (candidate && typeof candidate === "object") return [candidate];
+          if (typeof candidate === "string" && candidate.trim()) return [candidate];
+        }
+        return [];
+      }
+
+      function mergeSources(existing, incoming) {
+        // IMPORTANT: Do not deduplicate sources by URL, path, or title.
+        // DocsGPT numbers the individual retrieved document passages in the
+        // order they are supplied to the model. Multiple passages can come
+        // from the same file or webpage but still have different citation
+        // numbers, such as [8], [13], and [16]. Deduplicating by URL/title
+        // shifts the array positions and breaks those citation links.
+        const merged = Array.isArray(existing) ? [...existing] : [];
+        if (!Array.isArray(incoming)) {
+          if (incoming && typeof incoming === "object") merged.push(incoming);
+          else if (typeof incoming === "string" && incoming.trim()) merged.push(incoming);
+          return merged;
+        }
+
+        for (const source of incoming) {
+          if (Array.isArray(source)) {
+            merged.push(...source);
+          } else if (source && typeof source === "object") {
+            merged.push(source);
+          } else if (typeof source === "string" && source.trim()) {
+            merged.push(source);
+          }
+        }
+
+        return merged;
+      }
+
       /* =====================================================
          9.10 GENERATED FILE AND ARTIFACT HANDLING
          =====================================================
@@ -1631,9 +2526,10 @@
          end:
          Indicates that the response has completed and may
          contain generated artifact metadata.
-         thought and tool_calls:
-         These events are intentionally not displayed to
-         website visitors.
+         thought, tool_call, research and workflow events:
+         These update the public activity timeline. Raw
+         reasoning text is not displayed verbatim; the UI
+         shows high-level progress and tool status.
          IMPORTANT:
          The parser is based on the DocsGPT stream event
          structure observed during testing. If DocsGPT
@@ -1641,21 +2537,129 @@
          need to be updated.
          ===================================================== */
       function parseSSEBlock(block) {
-        const lines = block.split(/\r?\n/);
-        let data = "";
-        for (const line of lines) {
+        const dataLines = [];
+        for (const line of String(block || "").split(/\r?\n/)) {
+          if (!line || line.startsWith(":")) continue; // SSE comment / keepalive.
           if (line.startsWith("data:")) {
-            data += line.slice(5).trimStart();
+            dataLines.push(line.slice(5).replace(/^ /, ""));
           }
         }
-        if (!data) return null;
+        if (!dataLines.length) return null;
+
         try {
-          return JSON.parse(data);
-        } catch {
-          console.warn("Unable to parse DocsGPT stream event.");
+          return JSON.parse(dataLines.join("\n"));
+        } catch (error) {
+          console.warn("Unable to parse DocsGPT stream event.", error);
           return null;
         }
       }
+
+      function eventPayload(event) {
+        return event?.data && typeof event.data === "object"
+          ? event.data
+          : event || {};
+      }
+
+      function toolStatusToUi(status) {
+        if (["completed", "success", "done"].includes(status)) return "completed";
+        if (["error", "failed", "denied", "skipped"].includes(status)) return "error";
+        if (["awaiting_approval", "awaiting_answer", "requires_client_execution"].includes(status)) return "waiting";
+        return "active";
+      }
+
+      function handleActivityEvent(event, answerElement) {
+        const data = eventPayload(event);
+        if (!answerElement) return;
+
+        switch (event.type) {
+          case "thought":
+            // Show high-level progress without displaying private reasoning text verbatim.
+            updateActivity(answerElement, "reasoning", "Analyzing the request and available context", "active");
+            break;
+
+          case "tool_call": {
+            const toolName = data.tool_name || event.tool_name || "Assistant tool";
+            const actionName = data.action_name || event.action_name;
+            const callId = data.call_id || event.call_id || `${toolName}-${actionName || "call"}`;
+            const label = actionName ? `${toolName} · ${actionName}` : toolName;
+            updateActivity(answerElement, `tool-${callId}`, label, toolStatusToUi(data.status || event.status));
+            break;
+          }
+
+          case "tool_calls": {
+            const calls = event.tool_calls || data.tool_calls || [];
+            if (Array.isArray(calls)) {
+              calls.forEach((call, index) => {
+                const callData = call.data || call;
+                const toolName = callData.tool_name || callData.tool || "Assistant tool";
+                const actionName = callData.action_name;
+                const label = actionName ? `${toolName} · ${actionName}` : toolName;
+                const callId = callData.call_id || call.id || `final-tool-${index}`;
+                updateActivity(
+                  answerElement,
+                  `tool-${callId}`,
+                  label,
+                  toolStatusToUi(callData.status || "completed")
+                );
+              });
+            }
+            break;
+          }
+
+          case "research_plan":
+            updateActivity(answerElement, "research-plan", "Planning the research steps", "completed");
+            break;
+
+          case "research_progress":
+            updateActivity(answerElement, "research-progress", "Research in progress", "active");
+            break;
+
+          case "workflow_run": {
+            const steps = event.step_total ?? data.step_total;
+            updateActivity(
+              answerElement,
+              "workflow-run",
+              Number.isFinite(steps) ? `Workflow started (${steps} steps)` : "Workflow started",
+              "active"
+            );
+            break;
+          }
+
+          case "workflow_step": {
+            const title = data.node_title || event.node_title || data.node_type || event.node_type || "Workflow step";
+            const workflowStatus = data.status || event.status;
+            const state = workflowStatus === "failed" ? "error" :
+              workflowStatus === "completed" ? "completed" : "active";
+            updateActivity(answerElement, `workflow-${data.node_id || event.node_id || title}`, title, state);
+            break;
+          }
+
+          case "tool_calls_pending":
+            updateActivity(
+              answerElement,
+              "pending-tools",
+              "An action is paused and requires approval or client-side input",
+              "waiting"
+            );
+            break;
+
+          case "notice":
+            if (event.notice) {
+              updateActivity(answerElement, `notice-${Date.now()}`, String(event.notice), "completed");
+            }
+            break;
+
+          case "guardrail":
+            updateActivity(
+              answerElement,
+              "quality-check",
+              "The response is being checked against configured safeguards",
+              "completed"
+            );
+            break;
+        }
+      }
+
       /* =====================================================
          9.12 SEND MESSAGE AND PROCESS RESPONSE
          =====================================================
@@ -1691,13 +2695,10 @@
          Authentication is handled by the Cloudflare Worker.
          ===================================================== */
       async function sendMessage() {
-        /* -----------------------------------------------
-           STEP 1: VALIDATE USER INPUT
-           ----------------------------------------------- */
         const question = questionInput.value.trim();
         if (!question || isSending) return;
         document.querySelector(".chat-editing-note")?.remove();
-        /* Stop cleanly when a fork has not configured a backend. */
+
         if (!WORKER_URL) {
           createMessage(
             "The AI assistant has not been configured for this website yet. Please add your Cloudflare Worker URL to the docsgpt_worker_url setting in _config.yml.",
@@ -1705,298 +2706,199 @@
           );
           return;
         }
-        /* -----------------------------------------------
-           STEP 2: UPDATE REQUEST STATUS
-           ----------------------------------------------- */
+
         isSending = true;
         sendButton.disabled = true;
         questionInput.disabled = true;
-        /* -----------------------------------------------
-           STEP 3: REMOVE WELCOME SCREEN
-           ----------------------------------------------- */
-        if (welcome.parentNode) {
-          welcome.remove();
-        }
-        /* -----------------------------------------------
-           STEP 4: DISPLAY USER QUESTION
-           ----------------------------------------------- */
+        if (welcome.parentNode) welcome.remove();
+
         createMessage(question, "user");
         questionInput.value = "";
-        /* -----------------------------------------------
-           STEP 5: PREPARE ASSISTANT RESPONSE CONTAINER
-           -----------------------------------------------
-           Create the assistant bubble only when actual
-           response text or a downloadable artifact arrives.
-           This prevents an empty bubble during processing.
-           ----------------------------------------------- */
-        let answerElement = null;
-        const ensureAnswerElement = () => {
-          if (!answerElement) {
-            answerElement = createMessage("", "assistant");
-          }
-          return answerElement;
-        };
-        const statusElement = addStatus("Connecting to the assistant...");
-        /*
-         * Variables used to collect information returned
-         * by the DocsGPT streaming response.
-         */
+        autoResizeQuestionInput();
+
         let answerText = "";
         let sourceList = [];
         let completed = false;
+        const answerElement = createMessage("", "assistant");
+
+        updateActivity(answerElement, "connection", "Connecting to DocsGPT", "active");
+
         try {
-          /* ---------------------------------------------
-             STEP 6: BUILD REQUEST PAYLOAD
-             ---------------------------------------------
-             The question is always included.
-             The conversation ID is included only when an
-             existing conversation is being continued.
-             --------------------------------------------- */
-          const payload = {
-            question: question
-          };
-          if (conversationId) {
-            payload.conversation_id = conversationId;
-          }
-          /* ---------------------------------------------
-             STEP 7: SEND REQUEST TO CLOUDFLARE WORKER
-             ---------------------------------------------
-             The Worker handles authentication and forwards
-             the request to the DocsGPT API.
-             The frontend sends only the question and
-             optional conversation identifier.
-             --------------------------------------------- */
+          const payload = { question };
+          if (conversationId) payload.conversation_id = conversationId;
+
           const response = await fetch(CHAT_ENDPOINT, {
             method: "POST",
             headers: {
-              "Content-Type": "application/json"
+              "Content-Type": "application/json",
+              "Accept": "text/event-stream"
             },
             body: JSON.stringify(payload)
           });
-          /* ---------------------------------------------
-             STEP 8: CHECK HTTP RESPONSE
-             ---------------------------------------------
-             A successful HTTP response is required before
-             attempting to read the response stream.
-             --------------------------------------------- */
+
           if (!response.ok) {
             const errorText = await response.text();
-            throw new Error(
-              `The assistant returned HTTP ${response.status}: ${errorText}`
-            );
+            throw new Error(`The assistant returned HTTP ${response.status}: ${errorText}`);
           }
           if (!response.body) {
-            throw new Error(
-              "The response did not contain a readable stream."
-            );
+            throw new Error("The response did not contain a readable stream.");
           }
-          statusElement.textContent = "Assistant is responding...";
-          /* ---------------------------------------------
-             STEP 9: INITIALIZE STREAM READER
-             ---------------------------------------------
-             The browser reads the response as it arrives.
-             TextDecoder converts incoming byte data into
-             readable text.
-             The buffer stores incomplete events until
-             a complete event block is received.
-             --------------------------------------------- */
+
+          updateActivity(answerElement, "connection", "Connected to DocsGPT", "completed");
+          updateActivity(
+            answerElement,
+            "reasoning",
+            "Analyzing the request and available context",
+            "active"
+          );
+
           const reader = response.body.getReader();
           const decoder = new TextDecoder();
           let buffer = "";
-          /* ---------------------------------------------
-             STEP 10: PROCESS STREAMED EVENTS
-             --------------------------------------------- */
+
+          const processEvent = event => {
+            if (!event || typeof event !== "object") return;
+            const data = eventPayload(event);
+
+            switch (event.type) {
+              case "message_id":
+                if (event.conversation_id || data.conversation_id) {
+                  conversationId = event.conversation_id || data.conversation_id;
+                }
+                break;
+
+              case "id":
+                if (event.id || data.id) conversationId = event.id || data.id;
+                break;
+
+              case "thought":
+              case "tool_call":
+              case "tool_calls":
+              case "tool_calls_pending":
+              case "research_plan":
+              case "research_progress":
+              case "workflow_run":
+              case "workflow_step":
+              case "notice":
+              case "guardrail":
+                handleActivityEvent(event, answerElement);
+                break;
+
+              case "answer":
+                if (typeof event.answer === "string") {
+                  answerText += event.answer;
+                  updateActivity(answerElement, "reasoning", "Analysis complete", "completed");
+                  updateActivity(answerElement, "drafting", "Preparing the response", "active");
+                  updateAssistantAnswer(answerElement, answerText, sourceList);
+                  messages.scrollTop = messages.scrollHeight;
+                }
+                break;
+
+              case "structured_answer":
+                if (typeof event.answer === "string") {
+                  answerText += event.answer;
+                  updateActivity(answerElement, "drafting", "Preparing the structured response", "active");
+                  updateAssistantAnswer(answerElement, answerText, sourceList);
+                } else if (event.structured) {
+                  const structuredText = typeof event.structured === "string"
+                    ? event.structured
+                    : "```json\n" + JSON.stringify(event.structured, null, 2) + "\n```";
+                  answerText += structuredText;
+                  updateAssistantAnswer(answerElement, answerText, sourceList);
+                }
+                break;
+
+              case "source": {
+                const incoming = normalizeSourcePayload(event);
+                sourceList = mergeSources(sourceList, incoming);
+                updateActivity(
+                  answerElement,
+                  "sources",
+                  `Retrieved ${sourceList.length} source${sourceList.length === 1 ? "" : "s"}`,
+                  "completed"
+                );
+                if (answerText) updateAssistantAnswer(answerElement, answerText, sourceList);
+                break;
+              }
+
+              case "end":
+                completed = true;
+                const finalSources = event.sources || data.sources || [];
+                sourceList = mergeSources(
+                  sourceList,
+                  Array.isArray(finalSources) ? finalSources : (finalSources ? [finalSources] : [])
+                );
+                findArtifacts(event).forEach(artifact => addArtifact(artifact, answerElement));
+                break;
+
+              case "error":
+                throw new Error(event.error || data.error || event.message || data.message || "The assistant returned an error.");
+
+              default:
+                // DocsGPT may add event types over time; unknown events are safely ignored.
+                break;
+            }
+          };
+
           while (true) {
             const { value, done } = await reader.read();
             if (done) break;
+
             buffer += decoder.decode(value, { stream: true });
-            /*
-             * SSE events are separated by blank lines.
-             * Split complete events from the remaining
-             * incomplete buffer.
-             */
             const blocks = buffer.split(/\r?\n\r?\n/);
             buffer = blocks.pop() || "";
+
             for (const block of blocks) {
               const event = parseSSEBlock(block);
-              if (!event) continue;
-              switch (event.type) {
-                /* -------------------------------------
-                   MESSAGE ID EVENT
-                   -------------------------------------
-                   DocsGPT returns a message identifier
-                   and conversation identifier.
-                   The conversation identifier is saved
-                   so subsequent questions can continue
-                   the same conversation.
-                   ------------------------------------- */
-                case "message_id":
-                  if (event.conversation_id) {
-                    conversationId = event.conversation_id;
-                  }
-                  break;
-                /* -------------------------------------
-                   CONVERSATION ID EVENT
-                   ------------------------------------- */
-                case "id":
-                  if (event.id) {
-                    conversationId = event.id;
-                  }
-                  break;
-                /* -------------------------------------
-                   ANSWER EVENT
-                   -------------------------------------
-                   DocsGPT sends the answer in individual
-                   text segments.
-                   Each segment is appended to the existing
-                   answer so the response appears gradually.
-                   ------------------------------------- */
-                case "answer":
-                  if (typeof event.answer === "string") {
-                    answerText += event.answer;
-                    updateAssistantAnswer(ensureAnswerElement(), answerText);
-                    messages.scrollTop = messages.scrollHeight;
-                  }
-                  break;
-                /* -------------------------------------
-                   SOURCE EVENT
-                   -------------------------------------
-                   Stores source references returned by
-                   DocsGPT for display after the answer.
-                   ------------------------------------- */
-                case "source":
-                  if (Array.isArray(event.source)) {
-                    sourceList = event.source;
-                  }
-                  break;
-                /* -------------------------------------
-                   END EVENT
-                   -------------------------------------
-                   Indicates that the response has finished.
-                   The event may include generated artifacts.
-                   Each artifact is passed to the download
-                   display function.
-                   ------------------------------------- */
-                case "end":
-                  completed = true;
-                  findArtifacts(event).forEach(artifact => {
-                    addArtifact(artifact, ensureAnswerElement());
-                  });
-                  break;
-                /* -------------------------------------
-                   ERROR EVENT
-                   ------------------------------------- */
-                case "error":
-                  throw new Error(
-                    event.error ||
-                    event.message ||
-                    "The assistant returned an error."
-                  );
-                /* -------------------------------------
-                   OTHER EVENT TYPES
-                   -------------------------------------
-                   Thought and tool-call events are not
-                   displayed in the public chatbot interface.
-                   They may contain internal processing
-                   information and are not needed to show
-                   the final response to website visitors.
-                   ------------------------------------- */
-                default:
-                  break;
-              }
+              if (event) processEvent(event);
             }
           }
-          /* ---------------------------------------------
-             STEP 11: PROCESS FINAL BUFFER
-             ---------------------------------------------
-             Handles any remaining event data that was
-             received after the final complete event block.
-             --------------------------------------------- */
+
+          buffer += decoder.decode();
           if (buffer.trim()) {
             const finalEvent = parseSSEBlock(buffer);
-            if (finalEvent) {
-              if (
-                finalEvent.type === "answer" &&
-                typeof finalEvent.answer === "string"
-              ) {
-                answerText += finalEvent.answer;
-                updateAssistantAnswer(ensureAnswerElement(), answerText);
-              }
-              if (
-                finalEvent.type === "source" &&
-                Array.isArray(finalEvent.source)
-              ) {
-                sourceList = finalEvent.source;
-              }
-              if (finalEvent.type === "end") {
-                completed = true;
-                findArtifacts(finalEvent).forEach(artifact => {
-                  addArtifact(artifact, ensureAnswerElement());
-                });
-              }
-            }
+            if (finalEvent) processEvent(finalEvent);
           }
-          /* ---------------------------------------------
-             STEP 12: HANDLE EMPTY RESPONSES
-             ---------------------------------------------
-             If DocsGPT completes the request without
-             returning readable text, display a message
-             instead of leaving an empty response bubble.
-             --------------------------------------------- */
-          if (!answerElement) {
-            answerElement = createMessage(
-              completed
-                ? "The assistant completed the request but did not return a text response."
-                : "The assistant did not return a readable answer.",
-              "assistant"
-            );
+
+          if (!answerText && !completed) {
+            answerText = "The assistant did not return a readable answer.";
+          } else if (!answerText && completed) {
+            answerText = "The assistant completed the request but did not return a text response.";
           }
-          /* ---------------------------------------------
-             STEP 13: DISPLAY SOURCE REFERENCES
-             --------------------------------------------- */
-          if (sourceList.length) {
-            addSources(answerElement, sourceList);
-          }
-          /* Remove temporary status message. */
-          statusElement.remove();
+
+          if (answerText) updateAssistantAnswer(answerElement, answerText, sourceList);
+          if (sourceList.length) addSources(answerElement, sourceList);
+
+          updateActivity(answerElement, "drafting", "Response ready", "completed");
+          setActivityComplete(answerElement);
         } catch (error) {
-          /* ---------------------------------------------
-             STEP 14: ERROR HANDLING
-             ---------------------------------------------
-             Logs the error for developers and displays
-             a readable error message to website visitors.
-             Examples of potential errors:
-             - Worker connection failure
-             - CORS rejection
-             - Authentication failure
-             - DocsGPT API error
-             - Interrupted response stream
-             --------------------------------------------- */
           console.error("DocsGPT chat error:", error);
-          statusElement.remove();
-          if (answerElement && !answerText) {
-            answerElement.remove();
-          }
-          createMessage(
-            error.message ||
-            "Something went wrong while contacting the assistant.",
+          updateActivity(
+            answerElement,
+            "error",
+            error.message || "The assistant request failed",
             "error"
           );
+
+          if (!answerText) {
+            updateAssistantAnswer(
+              answerElement,
+              error.message || "Something went wrong while contacting the assistant.",
+              sourceList
+            );
+          } else {
+            updateAssistantAnswer(answerElement, answerText, sourceList);
+          }
         } finally {
-          /* ---------------------------------------------
-             STEP 15: RESTORE CHAT INPUT
-             ---------------------------------------------
-             Runs whether the request succeeds or fails.
-             Re-enables the input and send button so the
-             visitor can submit another question.
-             --------------------------------------------- */
           isSending = false;
           sendButton.disabled = false;
           questionInput.disabled = false;
           questionInput.focus();
+          autoResizeQuestionInput();
           messages.scrollTop = messages.scrollHeight;
         }
       }
+
       /* =====================================================
          9.13 SEND BUTTON AND KEYBOARD INTERACTION
          =====================================================
